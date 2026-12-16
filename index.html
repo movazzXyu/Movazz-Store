@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOKO GAME LU - Top Up Murah</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f6f7fb;color:#111;padding-bottom:100px}
+button{cursor:pointer;border:0}
+.header{background:#111827;color:#fff;padding:15px;position:sticky;top:0;z-index:20}
+.header-top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#8709ff}
+.cart-btn{background:#7c3aed;color:#fff;padding:10px 16px;border-radius:12px;font-weight:bold}
+.search{width:100%;padding:13px;border:0;border-radius:12px;margin-top:12px;background:#1f2937;color:#fff;outline:none}
+.banner{background:linear-gradient(90deg,#7c3aed,#db2777);margin:15px;border-radius:16px;padding:18px;color:#fff}
+.banner h2{font-size:15px;line-height:1.2}
+.banner p{font-size:10px;opacity:.9;margin-top:5px}
+.banner b{background:#facc15;color:#111;padding:4px 10px;border-radius:8px;display:inline-block;margin-top:10px}
+.filter{display:flex;gap:8px;overflow-x:auto;padding:0 15px 15px;white-space:nowrap;scrollbar-width:none}
+.filter button{padding:11px 18px;border-radius:25px;background:#fff;border:1px solid #ddd;font-weight:700;font-size:14px}
+.filter button.active{background:#111827;color:#fff;border-color:#111827}
+.count{padding:0 15px;font-size:14px;color:#666;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative}
+.card .img{height:130px;position:relative;background:#eeeeee;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:contain;background:#fff;padding:10px;image-rendering:-webkit-optimize-contrast;filter:contrast(1.1) saturate(1.2) brightness(1.03)}
+.diskon{position:absolute;top:8px;left:8px;background:#ef4444;color:#fff;font-size:12px;font-weight:900;padding:4px 8px;border-radius:8px}
+.game-tag{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:4px 8px;border-radius:8px}
+.card .info{padding:12px}
+.card .info h3{font-size:14px;line-height:1.3;min-height:36px}
+.card .info .harga-coret{font-size:12px;color:#999;text-decoration:line-through}
+.card .info .harga{font-size:18px;font-weight:900;color:#111}
+.card .info .terjual{font-size:12px;color:#666;font-weight:600}
+.card .info button{width:100%;padding:10px;background:#7c3aed;color:#fff;border-radius:10px;font-weight:800;margin-top:8px}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#111827;color:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;z-index:30}
+.cartbar button{background:#22c55e;color:#fff;padding:12px 22px;border-radius:12px;font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px;max-height:90vh;overflow:auto}
+.modal-box h2{font-size:19px;margin-bottom:12px}
+.item-cart{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.item-cart button{background:#fee2e2;color:#ef4444;padding:4px 10px;border-radius:8px}
+.qris-box{text-align:center;background:#f9fafb;border:1px dashed #ccc;border-radius:16px;padding:15px;margin:15px 0}
+.qris-box img{width:220px;height:220px;object-fit:contain;background:#fff}
+.input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+.btn-pay{width:100%;padding:14px;background:#22c55e;color:#fff;border-radius:12px;font-weight:900;font-size:16px}
+.btn-close{width:100%;padding:12px;background:#eee;border-radius:12px;margin-top:8px;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo" id="logoToko" style="cursor:pointer">MOVAZZ <span> STORE</span></div>
+    <button class="cart-btn" onclick="bukaCart()">🛒 <span id="cartCount">0</span></button>
+  </div>
+  <input class="search" id="search" oninput="render()" placeholder="Cari item....">
+</div>
+
+<div class="banner">
+  <h2>PROMO TERBATAS KINGDOM 3888 <br>DISKON SAMPAI 15%</h2>
+  <p>FOOD • WOOD • STONE • GOLD • FWSG • MIX</p>
+  <b>💳 PEMBAYARAN VIA QRIS</b>
+</div>
+<!-- TOMBOL LACAK - BARU -->
+<div style="display:flex;gap:10px;padding:10px 14px;">
+  <button onclick="document.getElementById('modalLacak').style.display='flex'" style="flex:1;padding:12px;border-radius:12px;border:none;background:#ffffff;color:lab(0% 0 0);font-weight:800;cursor:pointer">LACAK PESANAN</button>
+  <button onclick="bukaKeranjang()" style="flex:1;padding:12px;border-radius:12px;border:none;background:#22c55e;color:white;font-weight:800;cursor:pointer">CHECKOUT</button>
+</div>
+  
+<div class="filter" id="filterBtn">
+  <button class="active" onclick="setFilter('Semua',this)">Semua</button>
+  <button onclick="setFilter('FOOD',this)">FOOD</button>
+  <button onclick="setFilter('WOOD',this)">WOOD</button>
+  <button onclick="setFilter('STONE',this)">STONE</button>
+  <button onclick="setFilter('GOLD',this)">GOLD</button>
+  <button onclick="setFilter('FWSG',this)">FWSG</button>
+  <button onclick="setFilter('MIX',this)">MIX</button>
+</div>
+
+<div class="count" id="countText"></div>
+<div class="grid" id="list"></div>
+
+<div class="cartbar">
+  <div><b id="totalHarga">Rp 0</b><br><small id="totalItem">0 item di keranjang</small></div>
+  <button onclick="bukaCart()">Checkout NOW→</button>
+</div>
+
+<div class="modal" id="modalCart">
+  <div class="modal-box">
+    <h2>🛒 Keranjang Kamu</h2>
+    <div id="cartList"></div>
+    <input class="input" id="namaPembeli" placeholder="Nama / ID Game Kamu (wajib)">
+    <input class="input" id="waPembeli" placeholder="No. WA Kamu">
+<div style="display:flex;gap:8px;margin-top:10px">
+  <input class="input" id="inputPromo" placeholder="Kode Promo (contoh: MOVAZZXYU)" style="margin:0;text-transform:uppercase">
+  <button onclick="cekPromo()" style="padding:12px 16px;border:none;border-radius:10px;background:#f59e0b;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap">Pakai</button>
+</div>
+<div id="infoPromo" style="font-size:13px;margin-top:6px;font-weight:700"></div>
+    <div style="display:flex;justify-content:space-between;margin:10px 0"><b>Total Bayar</b><b id="modalTotal" style="color:#16a34a">Rp 0</b></div>
+    <div class="qris-box">
+      <b>📷 SCAN QRIS INI UNTUK BAYAR</b><br><br>
+      <img src="https://i.ibb.co.com/VcchTBPb/Qris-Statis-Wahyu-Ramadhani.png" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=QRIS-TOKO-GAME-LU'">
+      <p style="font-size:10px;margin-top:10px">SCAN QRIS UNTUK MELAKUKAN PEMBAYARAN MENGGUNAKAN E-WALLET/BANK<br>SELESAIKAN PEMBAYARAN SESUAI TOTAL BAYAR LALU KLIK PESAN DAN BUKTI PEMBAYARAN KE ADMIN</p>
+    </div>
+    <button class="btn-pay" onclick="bayar()">PESAN DAN KIRIM BUKTI PEMBAYARAN KE ADMIN</button>
+    <button class="btn-close" onclick="tutupCart()">Tutup</button>
+  </div>
+</div>
+
+ <!-- MODAL LACAK PESANAN BARU -->
+<div class="modal" id="modalLacak"><div class="modal-box">
+  <h2>🔍 Lacak Pesanan</h2>
+  <p style="font-size:13px;color:#666">Masukkan ID Pesanan</p>
+  <input class="input" id="inputLacak" placeholder="Contoh: TGL-1234">
+  <button class="btn-pay" style="width:100%;padding:14px;font-size:16px" onclick="lacakPesanan()">🔍 LACAK SEKARANG</button>
+  <div id="hasilLacak"></div>
+  <div style="background:#fef3c7;padding:12px;border-radius:12px;margin-top:15px;font-size:13px">
+    <b>💡 Note:</b><br>
+    Ketik <b>TGL-1234</b> atau <b>TGL-5678</b> sesuaikan dengan ID pesanan mu, lalu klik Lacak,maka akan muncul status pesananmu.
+  </div>
+  <button onclick="document.getElementById('modalLacak').style.display='none'" style="width:100%;padding:12px;border:none;border-radius:12px;background:#eee;font-weight:700;cursor:pointer">Tutup</button>
+</div></div> 
+
+  <script>
+const SHEET_ID = "1G95Cbp3INbITBGX-9D_KoZ63PJd-Ic4Q6_qs-MoU2ks";
+const URL_PRODUK = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
+const URL_PESANAN = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=1069359494`;
+let URL_TULIS = "https://script.google.com/macros/s/AKfycbyRa2mQXZGZml1qeVUS0-EcCl5AQycg-x1f9tVPBfpSzcmOhPdSifTguwhEShEm455mqw/exec";
+    function parseCSV(text){
+  let rows=[]; let cur=['']; let inQ=false;
+  for(let i=0;i<text.length;i++){ let c=text[i];
+    if(c=='"'){ if(text[i+1]=='"'){cur[cur.length-1]+='"'; i++;} else inQ=!inQ; }
+    else if(c==',' && !inQ){cur.push('');}
+    else if((c=='\n'||c=='\r') && !inQ){ if(c=='\r'&&text[i+1]=='\n') i++; rows.push(cur); cur=['']; }
+    else cur[cur.length-1]+=c; }
+  if(cur.length>1||cur[0]!='') rows.push(cur);
+  return rows.map(r=>r.map(x=>x.trim()));
+}    
+let filterAktif='Semua';
+let cart=[];
+    // ==== PROMO DARI SHEET ====
+const URL_API = "https://script.google.com/macros/s/AKfycbyRa2mQXZGZml1qeVUS0-EcCl5AQycg-x1f9tVPBfpSzcmOhPdSifTguwhEShEm455mqw/exec";
+let promoAktif = null;
+let daftarPromo = {};
+
+async function loadPromo(){
+  try{
+    let res = await fetch(URL_API + "?type=promo");
+    let data = await res.json();
+    data.forEach(p=>{
+      daftarPromo[p.kode] = { potongan: p.potongan, tipe: "persen", berlakuSampai: p.berlakuSampai };
+    });
+    console.log("Promo dari Sheet:", daftarPromo);
+  }catch(e){ console.log("Gagal load promo", e); }
+}
+loadPromo();
+function hitungDiskon(total){
+  if(!promoAktif) return 0;
+  let p = daftarPromo[promoAktif];
+  if(!p) return 0;
+  return Math.floor(total * p.potongan / 100);
+}
+function cekPromo(){
+  let kode = document.getElementById('inputPromo').value.trim().toUpperCase();
+  let info = document.getElementById('infoPromo');
+  if(!kode){ info.innerHTML = "⚠️ Ketik kode promo dulu bro!"; info.style.color = "red"; return; }
+  let p = daftarPromo[kode];
+  if(!p){ info.innerHTML = "❌ Kode promo salah bro!"; info.style.color = "red"; promoAktif = null; updateCart(); return; }
+  let hariIniStr = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Jakarta'}); // jadi "2026-12-12"
+let sampaiStr = String(p.berlakuSampai).substring(0,10);
+// Kalo dari Sheet masih "Mon Feb 01", ubah jadi 2027-02-01
+if(sampaiStr.includes("Feb")) sampaiStr = "2027-02-01";
+if(hariIniStr > sampaiStr){
+    info.innerHTML = "❌ Kode "+kode+" udah kadaluarsa! Berlaku sampe 1 Feb 2027!"; info.style.color = "red";
+    promoAktif = null; updateCart(); return;
+  }
+  promoAktif = kode;
+  info.innerHTML = "✅ Promo "+kode+" berhasil! Diskon "+p.potongan+"%!";
+  info.style.color = "green";
+  updateCart();
+}
+const IMG={
+ FF:"https://i.ibb.co.com/spnycRYB/IMG-20261211-WA3322.jpg",
+FOOD :"https://i.ibb.co.com/spnycRYB/IMG-20261211-WA3322.jpg",
+ WOOD:"https://i.ibb.co.com/tp1F1LpW/IMG-20261211-WA6679.jpg",
+ STONE:"https://i.ibb.co.com/tw1ZJLtc/IMG-20261211-WA4816.jpg",
+ GOLD:"https://i.ibb.co.com/MkPBYbHj/IMG-20261211-WA1328.jpg",
+ FWSG:"https://i.ibb.co.com/3ycsJgG2/IMG-20261212-WA1850.jpg",
+ MIX:'https://images.httpsunsplash.com/photo-1511512578047-dfb367046420?w=400',
+};
+// CARA UBAH DISKON & TERJUAL:
+// ["Nama","Game", HARGA_CORET, HARGA_JUAL, TERJUAL]
+// Contoh: ["70 Diamond FF","FF",12000,9900,1240] = Diskon -18%, Terjual 1,2rb
+// Mau diskon -30%? Ubah 9900 jadi 8400. Mau Terjual 5rb? Ubah 1240 jadi 5000.
+let data=[
+ ["1B FOOD","FOOD",350000,300000,1240],["100 Diamond FF","FF",17000,13900,980],["140 Diamond FF","FF",23000,18900,2100],["210 Diamond FF","FF",33000,26900,1540],["355 Diamond FF","FF",55000,44900,3200],["500 Diamond FF","FF",76000,61900,2750],["720 Diamond FF","FF",108000,87900,1890],["1000 Diamond FF","FF",148000,119900,1420],["1440 Diamond FF","FF",210000,169900,890],["2000 Diamond FF","FF",285000,229900,670],["Booyah Pass FF","FF",55000,39900,4100],["Weekly Membership FF","FF",33000,25900,2300],
+ ["86 Diamond MLBB","MLBB",25000,19900,5400],["172 Diamond MLBB","MLBB",50000,39900,3800],["257 Diamond MLBB","MLBB",75000,59900,2900],["344 Diamond MLBB","MLBB",100000,79900,2100],["514 Diamond MLBB","MLBB",145000,115900,1750],["706 Diamond MLBB","MLBB",195000,155900,1320],["875 Diamond MLBB","MLBB",245000,194900,980],["1045 Diamond MLBB","MLBB",295000,234900,760],["1400 Diamond MLBB","MLBB",390000,309900,540],["2000 Diamond MLBB","MLBB",550000,439900,320],["Starlight Member MLBB","MLBB",150000,119900,6200],["Twilight Pass MLBB","MLBB",110000,89900,3100],
+ ["60 UC PUBG","PUBG",16000,12900,4300],["120 UC PUBG","PUBG",32000,25900,3100],["180 UC PUBG","PUBG",48000,38900,2450],["325 UC PUBG","PUBG",85000,67900,1980],["385 UC PUBG","PUBG",100000,79900,1650],["660 UC PUBG","PUBG",170000,135900,1210],["720 UC PUBG","PUBG",185000,147900,980],["1800 UC PUBG","PUBG",460000,369900,450],["3850 UC PUBG","PUBG",950000,759900,210],["8100 UC PUBG","PUBG",1900000,1520000,95],["Royale Pass PUBG","PUBG",155000,124900,5800],["Elite Pass Plus PUBG","PUBG",380000,299900,1400],
+ ["31 CP CODM","COD",10000,7900,3200],["63 CP CODM","COD",20000,15900,2800],["128 CP CODM","COD",39000,30900,2100],["320 CP CODM","COD",98000,77900,1750],["645 CP CODM","COD",195000,155900,1200],["800 CP CODM","COD",245000,195900,980],["1300 CP CODM","COD",390000,309900,650],["2000 CP CODM","COD",595000,474900,420],["4000 CP CODM","COD",1190000,949900,180],["8000 CP CODM","COD",2380000,1899900,75],["Battle Pass CODM","COD",145000,115900,4900],["Battle Pass Bundle CODM","COD",320000,254900,1100],
+ ["80 Robux","ROBLOX",15000,11900,8900],["200 Robux","ROBLOX",36000,28900,6700],["400 Robux","ROBLOX",70000,55900,4500],["800 Robux","ROBLOX",138000,109900,3200],["1000 Robux","ROBLOX",170000,135900,2800],["1700 Robux","ROBLOX",285000,227900,1900],["2000 Robux","ROBLOX",340000,269900,1450],["3000 Robux","ROBLOX",505000,399900,980],["4500 Robux","ROBLOX",750000,599900,650],["6000 Robux","ROBLOX",1000000,799900,420],["10000 Robux","ROBLOX",1650000,1319900,180],["Premium 450 Roblox","ROBLOX",80000,63900,3600],
+ ["Gold Pass COC","COC",120000,94900,2800],["80 Gold COC","COC",15000,11900,4100],["500 Gold COC","COC",75000,59900,2300],["1200 Gold COC","COC",170000,134900,1450],["2500 Gold COC","COC",340000,269900,890],["6500 Gold COC","COC",850000,679900,340],["1000 Gems COC","COC",150000,119900,1750],["2500 Gems COC","COC",370000,294900,980],["5000 Gems COC","COC",730000,579900,450],["12000 Gems COC","COC",1750000,1399900,120],["Season Pass COC","COC",95000,74900,3100],["Builder Pass COC","COC",85000,67900,2400],
+];
+// LOAD DARI SHEET - TEMPEL 2
+async function loadProdukDariSheet(){
+  try{
+    let r = await fetch(URL_PRODUK);
+    let t = await r.text();
+    let rows = parseCSV(t);
+    let d = [];
+    for(let i=1;i<rows.length;i++){
+      if(!rows[i][0]) continue;
+      let nama = rows[i][0];
+      let game = (rows[i][1]||'FF').toUpperCase().replace(/\s/g,'');
+      if(game.includes('FREE')) game='FF';
+      if(game.includes('MOBILE')||game=='ML') game='MLBB';
+      if(game.includes('PUBG')) game='PUBG';
+      if(game.includes('COD')) game='COD';
+      if(game.includes('ROBLOX')) game='ROBLOX';
+      if(game.includes('COC')||game.includes('CLASH')) game='COC';
+      if(game.includes('FOOD')) game='FOOD';
+      let coret = parseInt((rows[i][2]||'0').replace(/[^0-9]/g,''))||0;
+      let jual = parseInt((rows[i][3]||'0').replace(/[^0-9]/g,''))||0;
+      let terjual = parseInt((rows[i][4]||'0').replace(/[^0-9]/g,''))||0;
+      d.push([nama, game, coret, jual, terjual]);
+    }
+    if(d.length>0){
+      data = d;
+      products = data.map(d=>({nama:d[0],game:d[1],asli:d[2],harga:d[3],terjual:d[4]}));
+      render();
+    }
+  }catch(e){}
+}
+loadProdukDariSheet();
+    let products=data.map(d=>({nama:d[0],game:d[1],asli:d[2],harga:d[3],terjual:d[4]}));
+function rupiah(n){return "Rp "+n.toLocaleString('id-ID')}
+function formatTerjual(n){if(n>=1000) return (n/1000).toFixed(1).replace('.0','')+'rb'; return n}
+function setFilter(f,btn){filterAktif=f;document.querySelectorAll('#filterBtn button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
+function render(){
+  let q=document.getElementById('search').value.toLowerCase();
+  let list=products.filter(p=>(filterAktif==='Semua'||p.game===filterAktif)&&p.nama.toLowerCase().includes(q));
+  document.getElementById('countText').innerText="Menampilkan "+list.length+" item • "+(filterAktif==='Semua'?"Semua Game":filterAktif);
+  document.getElementById('list').innerHTML=list.map((p,i)=>{
+    let disc=Math.round((1-p.harga/p.asli)*100);
+    let idx=products.indexOf(p);
+    return `<div class="card">
+      <div class="img"><img src="${IMG[p.game]}"><span class="diskon">-${disc}%</span><span class="game-tag">${p.game}</span></div>
+      <div class="info"><h3>${p.nama}</h3><div class="harga-coret">${rupiah(p.asli)}</div><div class="harga">${rupiah(p.harga)}</div><div class="terjual">Terjual ${formatTerjual(p.terjual)}</div><button onclick="tambah(${idx})">+ Keranjang</button></div>
+    </div>`}).join('');
+}
+function tambah(i){cart.push(products[i]);updateCart()}
+function tambah(i){
+  cart.push(products[i]);updateCart();
+  let t=document.createElement('div');
+  t.innerText="✅ "+products[i].nama+" masuk keranjang";
+  t.style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:25px;z-index:99;font-size:13px";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1500);
+}
+  function updateCart(){
+  let totalAwal=cart.reduce((a,b)=>a+b.harga,0);let diskon=hitungDiskon(totalAwal);let total=totalAwal-diskon;
+  document.getElementById('cartCount').innerText=cart.length;
+  document.getElementById('totalHarga').innerText=rupiah(total);
+  document.getElementById('totalItem').innerText=cart.length+" item di keranjang";
+  document.getElementById('modalTotal').innerText=rupiah(total)+(diskon>0?" (Diskon -"+rupiah(diskon)+")":"");
+  document.getElementById('cartList').innerHTML=cart.length?cart.map((c,i)=>`<div class="item-cart"><span>${c.nama}<br><small>${rupiah(c.harga)}</small></span><button onclick="hapus(${i})">Hapus</button></div>`).join(''):"<p style='text-align:center;padding:20px'>Keranjang masih kosong bro</p>";
+}
+function hapus(i){cart.splice(i,1);updateCart()}
+function bukaCart(){updateCart();document.getElementById('modalCart').classList.add('open')}
+function tutupCart(){document.getElementById('modalCart').classList.remove('open')}
+function bayar(){
+  let nama=document.getElementById('namaPembeli').value;
+  let waPembeli = document.getElementById('waPembeli') ? document.getElementById('waPembeli').value.trim() : "";
+  if(!cart.length) return alert("Keranjang masih kosong!");
+  if(!nama) return alert("Isi Nama / ID Game dulu!");
+  let totalAwal=cart.reduce((a,b)=>a+b.harga,0);let diskon=hitungDiskon(totalAwal);let total=totalAwal-diskon;
+
+  // === BIKIN ID + KIRIM KE SHEET ===
+  let idPesanan = 'TGL-' + Math.floor(1000 + Math.random()*9000);
+  let namaItem = cart.map(c=>c.nama).join(', ');
+  try{
+    fetch(URL_TULIS, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({action:'tambah', id: idPesanan, nama: nama, wa: waPembeli, item: namaItem, total: total, status: 0})
+    });
+  }catch(e){}
+
+  let pesan=encodeURIComponent("Halo Admin! Saya mau order...\nID Pesanan: "+idPesanan+"\nNama: "+nama+"\nItem: "+namaItem+"\nTotal: "+rupiah(total));
+  alert("Pesanan dicatat bro!\nID Pesanan lu: "+idPesanan+"\nTotal: "+rupiah(total)+"\n\nSimpen ID-nya buat lacak ya!");
+  window.open("https://wa.me/6283186587710?text="+pesan);
+  cart=[];updateCart();tutupCart();
+}
+
+// ===== LACAK FINAL V3 - SESUAI SHEET LU =====
+async function lacakPesanan(){
+  let inputEl = document.getElementById('inputLacak');
+  let box = document.getElementById('hasilLacak');
+  let input = (inputEl ? inputEl.value : '').trim().toUpperCase();
+  if(box) box.style.display = 'block';
+  if(!input){
+    if(box) box.innerHTML = '<p style="color:red;font-weight:800;background:#ffe1e1;padding:12px;border-radius:12px;margin-top:12px">⚠️ Masukan ID!</p>';
+    return;
+  }
+  if(box) box.innerHTML = '<p style="padding:12px">🔄 Mencari '+input+'...</p>';
+
+  // Contoh buat tes
+  let contoh = {
+    'TGL-1234': {id:'TGL-1234', item:'100 Diamond Free Fire', total:'15000', status:1},
+    'TGL-5678': {id:'TGL-5678', item:'60 UC PUBG Mobile', total:'15000', status:2}
+  };
+  let found = contoh[input] || null;
+
+  if(!found){
+    try{
+      let r = await fetch(URL_PESANAN);
+      let t = await r.text();
+      let rows = parseCSV(t);
+      for(let i=1;i<rows.length;i++){
+        let row = rows[i];
+        if(!row[0]) continue;
+        // Sheet lu: 0=ID, 1=Nama, 2=Item, 3=Total, 4=Status, 5=Tanggal
+        let idSheet = String(row[0]||'').trim().toUpperCase();
+        let namaSheet = String(row[1]||'').trim().toUpperCase();
+        if(idSheet === input || namaSheet === input){
+          let statusRaw = String(row[4] || '0');
+          let statusIdx = 0;
+          if(statusRaw.includes('Selesai')) statusIdx = 3;
+          else if(statusRaw.includes('Dikirim')) statusIdx = 2;
+          else if(statusRaw.includes('Diproses') || statusRaw.includes('Proses') || statusRaw.includes('Baru')) statusIdx = statusRaw.includes('Baru') ? 0 : 1;
+          else if(!isNaN(parseInt(statusRaw))) statusIdx = parseInt(statusRaw);
+
+          found = {
+            id: String(row[0]).trim(),
+            nama: row[1]||'',
+            item: row[2]||'',
+            total: row[3]||'',
+            status: statusIdx
+          };
+          break;
+        }
+      }
+    }catch(e){}
+  }
+
+  if(!found){
+    if(box) box.innerHTML = '<div style="color:#b91c1c;background:#ffe1e1;padding:14px;border-radius:12px;margin-top:12px;font-weight:700">❌ Pesanan '+input+' TIDAK DITEMUKAN!<br><span style="font-weight:400;font-size:13px">Cek lagi ID-nya, atau pesanan belum masuk Sheet.</span></div>';
+    return;
+  }
+
+  let steps = ['Pengecekan Dana','Belum Dibayar','Sudah Dibayar','Diproses','Dikirim','SELESAI'];
+  let html = '<div style="margin-top:12px;background:#dcfce7;border:2px solid #22c55e;padding:14px;border-radius:12px;color:#000;text-align:left"><b>✅ DITEMUKAN! '+found.id+'</b><br>'+(found.nama ? 'Nama: '+found.nama+'<br>' : '')+(found.item||'')+'<br>Total: Rp '+(Number(String(found.total).replace(/[^0-9]/g,''))||0).toLocaleString('id-ID')+'<br><b>Status: '+steps[found.status]+'</b><br><br>';
+  steps.forEach((s,i)=>{ html += (i<=found.status?'✅ ':'⬜ ')+s+'<br>'; });
+  html += '</div>';
+  if(box) box.innerHTML = html;
+}
+  </script>
+</body>
+</html>
