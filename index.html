@@ -3,14 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOKO GAME LU - Top Up Murah</title>
-<style>
+<title>MOVAZZ STORE - ISI RSS MURAH DI SINI</title>
+<link rel="icon" href="https://i.ibb.co.com/Pv73rPV5/IMG-20261219-WA0004.jpg">
+<meta property="og:title" content="MOVAZZ STORE - ISI RSS MURAH DI SINI">
+<meta property="og:description" content="Food, Wood, Stone, Gold, FWSG & Mix murah, proses cepat via QRIS. Gas order bro!">
+<meta property="og:image" content="https://i.ibb.co.com/Pv73rPV5/IMG-20261219-WA0004.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+  <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#f6f7fb;color:#111;padding-bottom:100px}
+body{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 20px),repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 20px),linear-gradient(180deg,#2d0d4c 0%,#420c65 50%,#9544c8 100%);background-size:auto,auto,100% 100%;background-attachment:fixed;color:#111;padding-bottom:100px}
 button{cursor:pointer;border:0}
 .header{background:#111827;color:#fff;padding:15px;position:sticky;top:0;z-index:20}
 .header-top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900}
+.logo{font-size:25px;font-weight:900;display:flex;align-items:center;gap:8px;line-height:1}
+.logo img{width:44px;height:44px;object-fit:contain;display:block;transform:translateY(-1px);mix-blend-mode:screen;filter:contrast(1.3);-webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
 .logo span{color:#8709ff}
 .cart-btn{background:#7c3aed;color:#fff;padding:10px 16px;border-radius:12px;font-weight:bold}
 .search{width:100%;padding:13px;border:0;border-radius:12px;margin-top:12px;background:#1f2937;color:#fff;outline:none}
@@ -18,12 +25,18 @@ button{cursor:pointer;border:0}
 .banner h2{font-size:15px;line-height:1.2}
 .banner p{font-size:10px;opacity:.9;margin-top:5px}
 .banner b{background:#facc15;color:#111;padding:4px 10px;border-radius:8px;display:inline-block;margin-top:10px}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slider .banner{min-width:calc(100% - 30px);scroll-snap-align:center;box-sizing:border-box}
+.dots{text-align:center;margin-top:-8px}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:99px;background:#ccc;margin:0 3px}
+.dots span.aktif{background:#7c3aed;width:18px}
 .filter{display:flex;gap:8px;overflow-x:auto;padding:0 15px 15px;white-space:nowrap;scrollbar-width:none}
 .filter button{padding:11px 18px;border-radius:25px;background:#fff;border:1px solid #ddd;font-weight:700;font-size:14px}
 .filter button.active{background:#111827;color:#fff;border-color:#111827}
 .count{padding:0 15px;font-size:14px;color:#666;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative}
+.grid{display:grid;min-height:100vh;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative}
 .card .img{height:130px;position:relative;background:#eeeeee;overflow:hidden}
 .card .img img{width:100%;height:100%;object-fit:contain;background:#fff;padding:10px;image-rendering:-webkit-optimize-contrast;filter:contrast(1.1) saturate(1.2) brightness(1.03)}
 .diskon{position:absolute;top:8px;left:8px;background:#ef4444;color:#fff;font-size:12px;font-weight:900;padding:4px 8px;border-radius:8px}
@@ -35,7 +48,7 @@ button{cursor:pointer;border:0}
 .card .info .terjual{font-size:12px;color:#666;font-weight:600}
 .card .info button{width:100%;padding:10px;background:#7c3aed;color:#fff;border-radius:10px;font-weight:800;margin-top:8px}
 .cartbar{position:fixed;bottom:0;left:0;right:0;background:#111827;color:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;z-index:30}
-.cartbar button{background:#22c55e;color:#fff;padding:12px 22px;border-radius:12px;font-weight:900}
+.cartbar button{background:#8822c5;color:#fff;padding:12px 22px;border-radius:12px;font-weight:900}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.open{display:flex}
 .modal-box{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px;max-height:90vh;overflow:auto}
@@ -45,30 +58,31 @@ button{cursor:pointer;border:0}
 .qris-box{text-align:center;background:#f9fafb;border:1px dashed #ccc;border-radius:16px;padding:15px;margin:15px 0}
 .qris-box img{width:220px;height:220px;object-fit:contain;background:#fff}
 .input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
-.btn-pay{width:100%;padding:14px;background:#22c55e;color:#fff;border-radius:12px;font-weight:900;font-size:16px}
+.btn-pay{width:100%;padding:14px;background:#8c22c5;color:#fff;border-radius:12px;font-weight:900;font-size:16px}
 .btn-close{width:100%;padding:12px;background:#eee;border-radius:12px;margin-top:8px;font-weight:700}
-</style>
+.header{padding-bottom:10px}
+.slider img{margin-top:10px !important}
+.count{color:#fff}
+.card .img{height:150px;background:#1e1b4b}
+.card .img img{object-fit:cover;padding:0}
+/* FIX BAR BAWAH BIAR SAYA MUNCUL LAGI */
+div[style*="position:fixed"][style*="bottom:0"]{display:flex!important;gap:0!important}
+div[style*="position:fixed"][style*="bottom:0"] button{flex:1!important;min-width:0!important;padding:6px 2px!important;font-size:10px!important;white-space:nowrap!important}  
+  </style>
 </head>
 <body>
 
 <div class="header">
   <div class="header-top">
-    <div class="logo" id="logoToko" style="cursor:pointer">MOVAZZ <span> STORE</span></div>
+  <div class="logo" id="logoToko" style="cursor:pointer"><img src="https://i.ibb.co.com/Q7vZTMtT/IMG-20261219-WA0011.jpg">MOVAZZ <span>STORE</span></div>
+    <div id="statusToko" style="position:fixed;top:14px;left:50%;transform:translate(-50%,-150%);transition:transform .5s;z-index:1000;padding:12px 20px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:0 8px 25px rgba(0,0,0,.25);white-space:nowrap"></div>
     <button class="cart-btn" onclick="bukaCart()">🛒 <span id="cartCount">0</span></button>
   </div>
   <input class="search" id="search" oninput="render()" placeholder="Cari item....">
 </div>
-
-<div class="banner">
-  <h2>PROMO TERBATAS KINGDOM 3888 <br>DISKON SAMPAI 15%</h2>
-  <p>FOOD • WOOD • STONE • GOLD • FWSG • MIX</p>
-  <b>💳 PEMBAYARAN VIA QRIS</b>
-</div>
-<!-- TOMBOL LACAK - BARU -->
-<div style="display:flex;gap:10px;padding:10px 14px;">
-  <button onclick="document.getElementById('modalLacak').style.display='flex'" style="flex:1;padding:12px;border-radius:12px;border:none;background:#ffffff;color:lab(0% 0 0);font-weight:800;cursor:pointer">LACAK PESANAN</button>
-  <button onclick="bukaKeranjang()" style="flex:1;padding:12px;border-radius:12px;border:none;background:#22c55e;color:white;font-weight:800;cursor:pointer">CHECKOUT</button>
-</div>
+<div class="slider" id="slider">
+   </div>
+<div class="dots" id="dots"><span class="aktif"></span><span></span><span></span></div>
   
 <div class="filter" id="filterBtn">
   <button class="active" onclick="setFilter('Semua',this)">Semua</button>
@@ -119,7 +133,7 @@ button{cursor:pointer;border:0}
   <div id="hasilLacak"></div>
   <div style="background:#fef3c7;padding:12px;border-radius:12px;margin-top:15px;font-size:13px">
     <b>💡 Note:</b><br>
-    Ketik <b>TGL-1234</b> atau <b>TGL-5678</b> sesuaikan dengan ID pesanan mu, lalu klik Lacak,maka akan muncul status pesananmu.
+    Ketik <b>TGL-1234</b> atau <b>TGL-5678</b> sesuaikan dengan ID pesanan Anda, lalu klik Lacak,maka akan muncul status pesanan Anda.
   </div>
   <button onclick="document.getElementById('modalLacak').style.display='none'" style="width:100%;padding:12px;border:none;border-radius:12px;background:#eee;font-weight:700;cursor:pointer">Tutup</button>
 </div></div> 
@@ -163,46 +177,14 @@ function hitungDiskon(total){
   if(!p) return 0;
   return Math.floor(total * p.potongan / 100);
 }
-function cekPromo(){
-  let kode = document.getElementById('inputPromo').value.trim().toUpperCase();
-  let info = document.getElementById('infoPromo');
-  if(!kode){ info.innerHTML = "⚠️ Ketik kode promo dulu bro!"; info.style.color = "red"; return; }
-  let p = daftarPromo[kode];
-  if(!p){ info.innerHTML = "❌ Kode promo salah bro!"; info.style.color = "red"; promoAktif = null; updateCart(); return; }
-  let hariIniStr = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Jakarta'}); // jadi "2026-12-12"
-let sampaiStr = String(p.berlakuSampai).substring(0,10);
-// Kalo dari Sheet masih "Mon Feb 01", ubah jadi 2027-02-01
-if(sampaiStr.includes("Feb")) sampaiStr = "2027-02-01";
-if(hariIniStr > sampaiStr){
-    info.innerHTML = "❌ Kode "+kode+" udah kadaluarsa! Berlaku sampe 1 Feb 2027!"; info.style.color = "red";
-    promoAktif = null; updateCart(); return;
-  }
-  promoAktif = kode;
-  info.innerHTML = "✅ Promo "+kode+" berhasil! Diskon "+p.potongan+"%!";
-  info.style.color = "green";
-  updateCart();
-}
-const IMG={
- FF:"https://i.ibb.co.com/spnycRYB/IMG-20261211-WA3322.jpg",
-FOOD :"https://i.ibb.co.com/spnycRYB/IMG-20261211-WA3322.jpg",
- WOOD:"https://i.ibb.co.com/tp1F1LpW/IMG-20261211-WA6679.jpg",
- STONE:"https://i.ibb.co.com/tw1ZJLtc/IMG-20261211-WA4816.jpg",
- GOLD:"https://i.ibb.co.com/MkPBYbHj/IMG-20261211-WA1328.jpg",
- FWSG:"https://i.ibb.co.com/3ycsJgG2/IMG-20261212-WA1850.jpg",
+  const IMG={
+FOOD :"https://i.ibb.co.com/1JRqtqgR/IMG-20261221-WA0001.jpg",
+ WOOD:"https://i.ibb.co.com/k6ss7cjq/IMG-20261221-WA0003.jpg",
+ STONE:"https://i.ibb.co.com/rKXBdCKd/IMG-20261221-WA0004.jpg",
+ GOLD:"https://i.ibb.co.com/4ZLRS4Rh/IMG-20261221-WA0005.jpg",
+ FWSG:"https://i.ibb.co.com/bM3DBHPn/IMG-20261221-WA0006.jpg",
  MIX:'https://images.httpsunsplash.com/photo-1511512578047-dfb367046420?w=400',
 };
-// CARA UBAH DISKON & TERJUAL:
-// ["Nama","Game", HARGA_CORET, HARGA_JUAL, TERJUAL]
-// Contoh: ["70 Diamond FF","FF",12000,9900,1240] = Diskon -18%, Terjual 1,2rb
-// Mau diskon -30%? Ubah 9900 jadi 8400. Mau Terjual 5rb? Ubah 1240 jadi 5000.
-let data=[
- ["1B FOOD","FOOD",350000,300000,1240],["100 Diamond FF","FF",17000,13900,980],["140 Diamond FF","FF",23000,18900,2100],["210 Diamond FF","FF",33000,26900,1540],["355 Diamond FF","FF",55000,44900,3200],["500 Diamond FF","FF",76000,61900,2750],["720 Diamond FF","FF",108000,87900,1890],["1000 Diamond FF","FF",148000,119900,1420],["1440 Diamond FF","FF",210000,169900,890],["2000 Diamond FF","FF",285000,229900,670],["Booyah Pass FF","FF",55000,39900,4100],["Weekly Membership FF","FF",33000,25900,2300],
- ["86 Diamond MLBB","MLBB",25000,19900,5400],["172 Diamond MLBB","MLBB",50000,39900,3800],["257 Diamond MLBB","MLBB",75000,59900,2900],["344 Diamond MLBB","MLBB",100000,79900,2100],["514 Diamond MLBB","MLBB",145000,115900,1750],["706 Diamond MLBB","MLBB",195000,155900,1320],["875 Diamond MLBB","MLBB",245000,194900,980],["1045 Diamond MLBB","MLBB",295000,234900,760],["1400 Diamond MLBB","MLBB",390000,309900,540],["2000 Diamond MLBB","MLBB",550000,439900,320],["Starlight Member MLBB","MLBB",150000,119900,6200],["Twilight Pass MLBB","MLBB",110000,89900,3100],
- ["60 UC PUBG","PUBG",16000,12900,4300],["120 UC PUBG","PUBG",32000,25900,3100],["180 UC PUBG","PUBG",48000,38900,2450],["325 UC PUBG","PUBG",85000,67900,1980],["385 UC PUBG","PUBG",100000,79900,1650],["660 UC PUBG","PUBG",170000,135900,1210],["720 UC PUBG","PUBG",185000,147900,980],["1800 UC PUBG","PUBG",460000,369900,450],["3850 UC PUBG","PUBG",950000,759900,210],["8100 UC PUBG","PUBG",1900000,1520000,95],["Royale Pass PUBG","PUBG",155000,124900,5800],["Elite Pass Plus PUBG","PUBG",380000,299900,1400],
- ["31 CP CODM","COD",10000,7900,3200],["63 CP CODM","COD",20000,15900,2800],["128 CP CODM","COD",39000,30900,2100],["320 CP CODM","COD",98000,77900,1750],["645 CP CODM","COD",195000,155900,1200],["800 CP CODM","COD",245000,195900,980],["1300 CP CODM","COD",390000,309900,650],["2000 CP CODM","COD",595000,474900,420],["4000 CP CODM","COD",1190000,949900,180],["8000 CP CODM","COD",2380000,1899900,75],["Battle Pass CODM","COD",145000,115900,4900],["Battle Pass Bundle CODM","COD",320000,254900,1100],
- ["80 Robux","ROBLOX",15000,11900,8900],["200 Robux","ROBLOX",36000,28900,6700],["400 Robux","ROBLOX",70000,55900,4500],["800 Robux","ROBLOX",138000,109900,3200],["1000 Robux","ROBLOX",170000,135900,2800],["1700 Robux","ROBLOX",285000,227900,1900],["2000 Robux","ROBLOX",340000,269900,1450],["3000 Robux","ROBLOX",505000,399900,980],["4500 Robux","ROBLOX",750000,599900,650],["6000 Robux","ROBLOX",1000000,799900,420],["10000 Robux","ROBLOX",1650000,1319900,180],["Premium 450 Roblox","ROBLOX",80000,63900,3600],
- ["Gold Pass COC","COC",120000,94900,2800],["80 Gold COC","COC",15000,11900,4100],["500 Gold COC","COC",75000,59900,2300],["1200 Gold COC","COC",170000,134900,1450],["2500 Gold COC","COC",340000,269900,890],["6500 Gold COC","COC",850000,679900,340],["1000 Gems COC","COC",150000,119900,1750],["2500 Gems COC","COC",370000,294900,980],["5000 Gems COC","COC",730000,579900,450],["12000 Gems COC","COC",1750000,1399900,120],["Season Pass COC","COC",95000,74900,3100],["Builder Pass COC","COC",85000,67900,2400],
-];
 // LOAD DARI SHEET - TEMPEL 2
 async function loadProdukDariSheet(){
   try{
@@ -223,18 +205,21 @@ async function loadProdukDariSheet(){
       if(game.includes('FOOD')) game='FOOD';
       let coret = parseInt((rows[i][2]||'0').replace(/[^0-9]/g,''))||0;
       let jual = parseInt((rows[i][3]||'0').replace(/[^0-9]/g,''))||0;
-      let terjual = parseInt((rows[i][4]||'0').replace(/[^0-9]/g,''))||0;
-      d.push([nama, game, coret, jual, terjual]);
+            let terjual = parseInt((rows[i][4]||'0').replace(/[^0-9]/g,''))||0;
+      let stok = rows[i][5]===''||rows[i][5]==null ? 999 : parseInt(String(rows[i][5]).replace(/[^0-9]/g,''))||0;
+      d.push([nama, game, coret, jual, terjual, stok]);
     }
     if(d.length>0){
       data = d;
-      products = data.map(d=>({nama:d[0],game:d[1],asli:d[2],harga:d[3],terjual:d[4]}));
+      products = data.map(d=>({nama:d[0],game:d[1],asli:d[2],harga:d[3],terjual:d[4],stok:d[5]??999}));
       render();
     }
   }catch(e){}
 }
-loadProdukDariSheet();
-    let products=data.map(d=>({nama:d[0],game:d[1],asli:d[2],harga:d[3],terjual:d[4]}));
+// loadProdukDariSheet(); // dimatiin, produk dimuat sekali di baris 2405
+    let data=[
+];
+    let products=data.map(d=>({nama:d[0],game:d[1],asli:d[2],harga:d[3],terjual:d[4],stok:d[5]??999}));
 function rupiah(n){return "Rp "+n.toLocaleString('id-ID')}
 function formatTerjual(n){if(n>=1000) return (n/1000).toFixed(1).replace('.0','')+'rb'; return n}
 function setFilter(f,btn){filterAktif=f;document.querySelectorAll('#filterBtn button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
@@ -247,11 +232,10 @@ function render(){
     let idx=products.indexOf(p);
     return `<div class="card">
       <div class="img"><img src="${IMG[p.game]}"><span class="diskon">-${disc}%</span><span class="game-tag">${p.game}</span></div>
-      <div class="info"><h3>${p.nama}</h3><div class="harga-coret">${rupiah(p.asli)}</div><div class="harga">${rupiah(p.harga)}</div><div class="terjual">Terjual ${formatTerjual(p.terjual)}</div><button onclick="tambah(${idx})">+ Keranjang</button></div>
+      <div class="info"><h3>${p.nama}</h3><div class="harga-coret">${rupiah(p.asli)}</div><div class="harga">${rupiah(p.harga)}</div><div class="terjual">Terjual ${formatTerjual(p.terjual)} • ${p.stok>=999?'Stok tersedia':p.stok>0?'Sisa stok '+p.stok:'Stok habis'}</div><button ${p.stok===0?'disabled style="background:#ccc"':''} onclick="tambah(${idx})">${p.stok===0?'Habis':'+ Keranjang'}</button></div>
     </div>`}).join('');
 }
-function tambah(i){cart.push(products[i]);updateCart()}
-function tambah(i){
+function tambah(i){let diCart=cart.filter(c=>c.nama===products[i].nama).length;if(diCart>=products[i].stok)return toast("Maaf stok "+products[i].nama+" saat ini hanya tersisa "+products[i].stok+" kali pembelian saja ");
   cart.push(products[i]);updateCart();
   let t=document.createElement('div');
   t.innerText="✅ "+products[i].nama+" masuk keranjang";
@@ -265,7 +249,7 @@ function tambah(i){
   document.getElementById('totalHarga').innerText=rupiah(total);
   document.getElementById('totalItem').innerText=cart.length+" item di keranjang";
   document.getElementById('modalTotal').innerText=rupiah(total)+(diskon>0?" (Diskon -"+rupiah(diskon)+")":"");
-  document.getElementById('cartList').innerHTML=cart.length?cart.map((c,i)=>`<div class="item-cart"><span>${c.nama}<br><small>${rupiah(c.harga)}</small></span><button onclick="hapus(${i})">Hapus</button></div>`).join(''):"<p style='text-align:center;padding:20px'>Keranjang masih kosong bro</p>";
+  document.getElementById('cartList').innerHTML=cart.length?cart.map((c,i)=>`<div class="item-cart" style="align-items:center;gap:12px"><img src="${IMG[c.game]||IMG.FOOD}" style="width:54px;height:54px;object-fit:cover;border-radius:12px;flex-shrink:0"><span style="flex:1">${c.nama}<br><small>${rupiah(c.harga)}</small></span><button onclick="hapus(${i})">Hapus</button></div>`).join(''):"<p style='text-align:center;padding:20px'>Keranjang masih kosong</p>";
 }
 function hapus(i){cart.splice(i,1);updateCart()}
 function bukaCart(){updateCart();document.getElementById('modalCart').classList.add('open')}
@@ -273,8 +257,8 @@ function tutupCart(){document.getElementById('modalCart').classList.remove('open
 function bayar(){
   let nama=document.getElementById('namaPembeli').value;
   let waPembeli = document.getElementById('waPembeli') ? document.getElementById('waPembeli').value.trim() : "";
-  if(!cart.length) return alert("Keranjang masih kosong!");
-  if(!nama) return alert("Isi Nama / ID Game dulu!");
+  if(!cart.length) return toast("Keranjang masih kosong!");
+  if(!nama) return toast("Isi Nama / ID Game terlebih dahulu!");
   let totalAwal=cart.reduce((a,b)=>a+b.harga,0);let diskon=hitungDiskon(totalAwal);let total=totalAwal-diskon;
 
   // === BIKIN ID + KIRIM KE SHEET ===
@@ -290,7 +274,7 @@ function bayar(){
   }catch(e){}
 
   let pesan=encodeURIComponent("Halo Admin! Saya mau order...\nID Pesanan: "+idPesanan+"\nNama: "+nama+"\nItem: "+namaItem+"\nTotal: "+rupiah(total));
-  alert("Pesanan dicatat bro!\nID Pesanan lu: "+idPesanan+"\nTotal: "+rupiah(total)+"\n\nSimpen ID-nya buat lacak ya!");
+  toast("Pesanan Anda dicatat!\nID Pesanan Anda: "+idPesanan+"\nTotal: "+rupiah(total)+"\n\nSimpan ID-nya untuk lacak ya!");
   window.open("https://wa.me/6283186587710?text="+pesan);
   cart=[];updateCart();tutupCart();
 }
@@ -328,10 +312,13 @@ async function lacakPesanan(){
         if(idSheet === input || namaSheet === input){
           let statusRaw = String(row[4] || '0');
           let statusIdx = 0;
-          if(statusRaw.includes('Selesai')) statusIdx = 3;
-          else if(statusRaw.includes('Dikirim')) statusIdx = 2;
-          else if(statusRaw.includes('Diproses') || statusRaw.includes('Proses') || statusRaw.includes('Baru')) statusIdx = statusRaw.includes('Baru') ? 0 : 1;
-          else if(!isNaN(parseInt(statusRaw))) statusIdx = parseInt(statusRaw);
+                  var st=statusRaw.toLowerCase();
+          if(st.includes('selesai')) statusIdx = 5;
+          else if(st.includes('dikirim')) statusIdx = 4;
+          else if(st.includes('diproses') || st.includes('proses')) statusIdx = 3;
+          else if(st.includes('lunas') || st.includes('sudah bayar')) statusIdx = 2;
+          else if(st.includes('menunggu') || st.includes('belum')) statusIdx = 1;
+          else if(st.includes('baru')) statusIdx = 0;
 
           found = {
             id: String(row[0]).trim(),
@@ -347,7 +334,7 @@ async function lacakPesanan(){
   }
 
   if(!found){
-    if(box) box.innerHTML = '<div style="color:#b91c1c;background:#ffe1e1;padding:14px;border-radius:12px;margin-top:12px;font-weight:700">❌ Pesanan '+input+' TIDAK DITEMUKAN!<br><span style="font-weight:400;font-size:13px">Cek lagi ID-nya, atau pesanan belum masuk Sheet.</span></div>';
+    if(box) box.innerHTML = '<div style="color:#b91c1c;background:#ffe1e1;padding:14px;border-radius:12px;margin-top:12px;font-weight:700">❌ Pesanan '+input+' TIDAK DITEMUKAN!<br><span style="font-weight:400;font-size:13px">Periksa kembali ID-nya, atau pesanan belum masuk Sheet.</span></div>';
     return;
   }
 
@@ -357,6 +344,3252 @@ async function lacakPesanan(){
   html += '</div>';
   if(box) box.innerHTML = html;
 }
+  // ==== SLIDER BANNER OTOMATIS ====
+let slideKe = 0;
+const sliderEl = document.getElementById('slider');
+const dotsEl = document.querySelectorAll('#dots span');
+function pindahSlide(i){
+  slideKe = i;
+  sliderEl.scrollTo({left: i * sliderEl.clientWidth, behavior:'smooth'});
+  dotsEl.forEach((d,x)=>d.classList.toggle('aktif', x===i));
+}
+setInterval(()=>{ pindahSlide((slideKe+1) % 3); }, 3000);
+sliderEl.addEventListener('scroll', ()=>{
+  let i = Math.round(sliderEl.scrollLeft / sliderEl.clientWidth);
+  slideKe = i;
+  dotsEl.forEach((d,x)=>d.classList.toggle('aktif', x===i));
+});
   </script>
+  <div id="modalRoda" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,.85);z-index:999;align-items:center;justify-content:center;padding:20px">
+<div style="background:linear-gradient(180deg,#0b1026,#1e1b4b 60%,#581c87);border-radius:24px;padding:22px;text-align:center;max-width:360px;width:100%;color:#fff;box-shadow:0 0 40px rgba(168,85,247,.5)">
+<h3 style="margin:0;font-size:30px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#67e8f9,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent">SPIN &amp; WIN</h3>
+<p style="font-size:11px;letter-spacing:1px;color:#cbd5e1;margin:6px 0 12px">COBA KEBERUNTUNGANMU! MENANGKAN VOUCHER S/D 15%</p>
+<div style="width:0;height:0;margin:0 auto -14px;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #f97316;filter:drop-shadow(0 0 8px #f97316);position:relative;z-index:2"></div>
+<canvas id="roda" width="600" height="600" style="display:block;margin:0 auto;width:min(300px,100%);height:auto;transition:transform 5s cubic-bezier(.12,.8,.08,1);filter:drop-shadow(0 0 25px rgba(59,130,246,.65))"></canvas>
+<div id="hasilRoda" style="font-weight:900;margin:14px 0;min-height:22px;color:#fde68a"></div>
+<button id="btnPutar" onclick="putarRoda()" style="width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;font-weight:900;font-size:16px;box-shadow:0 0 20px rgba(236,72,153,.6)">PUTAR SEKARANG!</button>
+<button onclick="document.getElementById('modalRoda').style.display='none'" style="width:100%;padding:12px;border:none;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;margin-top:8px">Tutup</button>
+</div>
+</div>
+<script>
+const segmen=[{t:'15%',v:15,c:'#92600a'},{t:'ZONK',v:0,c:'#14101f'},{t:'3%',v:3,c:'#2a0a4a'},{t:'5%',v:5,c:'#3b1166'},{t:'ZONK',v:0,c:'#14101f'},{t:'3%',v:3,c:'#2a0a4a'},{t:'7%',v:7,c:'#3b1166'},{t:'ZONK',v:0,c:'#14101f'},{t:'5%',v:5,c:'#2a0a4a'},{t:'3%',v:3,c:'#3b1166'},{t:'10%',v:10,c:'#5b21b6'},{t:'ZONK',v:0,c:'#14101f'},{t:'3%',v:3,c:'#2a0a4a'},{t:'5%',v:5,c:'#3b1166'},{t:'7%',v:7,c:'#2a0a4a'},{t:'ZONK',v:0,c:'#14101f'},{t:'3%',v:3,c:'#3b1166'},{t:'5%',v:5,c:'#2a0a4a'},{t:'10%',v:10,c:'#5b21b6'},{t:'7%',v:7,c:'#3b1166'}];  
+let rotasiRoda=0;
+function gambarRoda(){
+const ctx=document.getElementById('roda').getContext('2d');
+ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,300,300);
+let rim=ctx.createLinearGradient(0,0,300,300);
+rim.addColorStop(0,'#fde68a');rim.addColorStop(.5,'#b45309');rim.addColorStop(1,'#facc15');
+ctx.beginPath();ctx.arc(150,150,149,0,7);ctx.fillStyle=rim;ctx.fill();
+segmen.forEach((s,i)=>{
+let a=(i*18-90)*Math.PI/180,b=((i+1)*18-90)*Math.PI/180;
+ctx.beginPath();ctx.moveTo(150,150);ctx.arc(150,150,134,a,b);ctx.closePath();
+ctx.fillStyle=s.c;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2;ctx.stroke();
+ctx.save();ctx.translate(150,150);ctx.rotate((i*18-81)*Math.PI/180);
+ctx.fillStyle='#fde68a';ctx.font='900 11px Arial';
+ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=4;
+ctx.fillText(s.t,103,5);ctx.restore();
+});
+for(let i=0;i<20;i++){let a=i*18*Math.PI/180;ctx.beginPath();ctx.arc(150+141*Math.cos(a),150+141*Math.sin(a),4,0,7);ctx.fillStyle=i%2?'#fbbf24':'#f9a8d4';ctx.fill();}
+let tengah=ctx.createLinearGradient(115,115,185,185);
+tengah.addColorStop(0,'#fbbf24');tengah.addColorStop(1,'#ec4899');
+ctx.beginPath();ctx.arc(150,150,35,0,7);ctx.fillStyle=tengah;ctx.fill();
+ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
+ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 14px Arial';ctx.fillText('SPIN',150,155);
+}
+function bukaRoda(){
+document.getElementById('modalRoda').style.display='flex';let r=document.getElementById('roda');r.style.transition='none';rotasiRoda=0;r.style.transform='rotate(0deg)';gambarRoda();
+if(localStorage.getItem('rodaTerakhir')==new Date().toDateString()){
+let btn=document.getElementById('btnPutar');btn.disabled=true;btn.innerText='SUDAH PUTAR HARI INI';
+document.getElementById('hasilRoda').innerText=localStorage.getItem('rodaHasil')||'';
+}
+}
+function putarRoda(){
+let btn=document.getElementById('btnPutar');
+btn.disabled=true;btn.innerText='BERPUTAR... 🎡';
+document.getElementById('hasilRoda').innerText='';
+let acak=Math.random()*100,nilai=acak<35?0:acak<65?3:acak<83?5:acak<93?7:acak<97?10:15;
+let pilihan=segmen.map((s,i)=>s.v==nilai?i:-1).filter(i=>i>=0);
+let idx=pilihan[Math.floor(Math.random()*pilihan.length)];
+rotasiRoda+=2160+((360-(idx*18+9)-rotasiRoda%360)+360)%360;
+let r2=document.getElementById('roda');r2.style.transition='transform 5s cubic-bezier(.12,.8,.08,1)';r2.style.transform='rotate('+rotasiRoda+'deg)';
+setTimeout(()=>{
+let kode={3:'HVGTR39',5:'GMNVT29',7:'KGKAH74',10:'TMVCY74',15:'OKZXCY45'};
+let teks=nilai==0?'Belum beruntung ,silakan coba lagi besok!':'🎉 SELAMAT! Kode voucher Anda: '+kode[nilai];
+document.getElementById('hasilRoda').innerText=teks;
+btn.innerText='SUDAH PUTAR HARI INI';
+localStorage.setItem('rodaTerakhir',new Date().toDateString());
+localStorage.setItem('rodaHasil',teks);
+},5200);
+}
+</script>    
+<script>
+let tokoTutup=false;
+function cekStatusToko(){
+let jamWIB=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+let menit=jamWIB.getHours()*60+jamWIB.getMinutes();
+let el=document.getElementById('statusToko');
+tokoTutup=menit<330;
+if(tokoTutup){
+el.innerText='🔴 TOKO TUTUP — buka kembali jam 05.30 WIB';
+el.style.background='#fee2e2';el.style.color='#991b1b';
+el.style.transform='translate(-50%,0)';
+}else{
+el.innerText='🟢 TOKO BUKA — Silakan order';
+el.style.background='#dcfce7';el.style.color='#166534';
+el.style.transform='translate(-50%,0)';
+setTimeout(()=>{el.style.transform='translate(-50%,-150%)'},2000);
+}
+}
+document.addEventListener('click',function(e){
+if(!tokoTutup)return;
+let btn=e.target.closest('button');
+if(!btn)return;
+let teks=btn.innerText.toLowerCase();
+if(teks.includes('keranjang')||teks.includes('checkout')){
+e.preventDefault();e.stopPropagation();
+toast('🔴 Toko tutup, buka kembali jam 05.30 WIB');
+}
+},true);
+cekStatusToko();
+</script>
+<div style="margin:20px 0">
+<h3 style="text-align:center;margin-bottom:12px"> FAQ / Cara Order</h3>
+
+<details style="background:#fff;border-radius:12px;padding:14px;margin-bottom:10px">
+<summary style="font-weight:800;cursor:pointer">🛒 bagaimana cara ordernya?</summary>
+<p style="margin-top:10px;font-size:14px;line-height:1.6">Pilih item yang ingin dibeli, pencet + Keranjang, Isi Username sesuai dengan nick game kamu,masukkan kode voucher,kamu bisa mendapatkannya dengan melakukan putaran roda keberuntungan,ada di pojok kanan atas sebelah troli,masukin voucher dihalaman checkout supaya dapet diskon potongan harga yaaah. Pembayaran lewat Apa aja bisa,E-wallet bisa,bank pun bisa tinggal scan aja qris yang sudah tersedia,sesuaikan pembayaran dengan total hasil checkout yang sudah menggunakan voucher yah supaya lebih hemat, habis itu kirim bukti transfernya ke WA admin supaya bisa langsung di proses pengiriman oleh operator nya admin.</p>
+</details>
+
+<details style="background:#fff;border-radius:12px;padding:14px;margin-bottom:10px">
+<summary style="font-weight:800;cursor:pointer">⏱️ Berapa lama prosesnya?</summary>
+<p style="margin-top:10px;font-size:14px;line-height:1.6">Estimasi ±5 menit per 1B. Contoh 4B sekitar 20 menit, makin banyak order makin lama tapi aman sampai selesai. jika lagi antre bisa lebih lama sedikit.</p>
+</details>
+
+<details style="background:#fff;border-radius:12px;padding:14px;margin-bottom:10px">
+<summary style="font-weight:800;cursor:pointer">📦 Kenapa stoknya kosong?</summary>
+<p style="margin-top:10px;font-size:14px;line-height:1.6">Stok terbatas, kadang udah dibeli duluan oleh pembeli lain. Sabar ya, stok akan pulih lagi tapi butuh waktu untuk farming dulu,atau jika kamu mau PO juga bisa hubungi adminnya langsung</p>
+</details>
+
+<details style="background:#fff;border-radius:12px;padding:14px;margin-bottom:10px">
+<summary style="font-weight:800;cursor:pointer">🆔 Takut salah username / ID, bagaimana?</summary>
+<p style="margin-top:10px;font-size:14px;line-height:1.6">Tenang saja, admin selalu cek username dan ID secara berkala sebelum kirim, agar aman dari kesalahan kirim.</p>
+</details>
+</div>
+  <a href="https://wa.me/6283186587710?text=Halo%20admin%2C%20mau%20nanya-nanya%20dulu%20soal%20itemnya bisa?" target="_blank" style="position:fixed;bottom:90px;right:16px;z-index:999;width:35px;height:35px;border-radius:40%;background:#833cd9;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.9)">💬</a>
+<div id="toast" style="position:fixed;left:16px;right:16px;bottom:100px;z-index:1000;background:#1e1e2e;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateY(200%);opacity:0;transition:all .45s ease;pointer-events:none"></div>
+<script>
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.transform='translateY(0)';
+  t.style.opacity='1';
+  setTimeout(function(){
+    t.style.transform='translateY(200%)';
+    t.style.opacity='0';
+  },4000);
+}
+</script>
+<style>.cartbar{display:none}body{padding-bottom:110px}</style>
+<div style="position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;display:flex;box-shadow:0 -4px 20px rgba(0,0,0,.12);padding:8px 4px calc(8px + env(safe-area-inset-bottom))">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:1;background:none;border:none;font-size:11px;font-weight:800;color:#7c3aed"><div style="display:flex;justify-content:center;line-height:1.2"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></div><div>Beranda</div></button>
+<button onclick="document.getElementById('filterBtn').scrollIntoView({behavior:'smooth',block:'center'})" style="flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#555"><div style="display:flex;justify-content:center;line-height:1.2"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></div><div>Kategori</div></button>
+<button onclick="bukaRoda()" style="flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#555"><div style="display:flex;justify-content:center;line-height:1.2"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.6 5.6l4.6 4.6M13.8 13.8l4.6 4.6M18.4 5.6l-4.6 4.6M10.2 13.8l-4.6 4.6"/></svg></div><div>Roda</div></button>
+<button onclick="document.getElementById('modalLacak').style.display='flex'" style="flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#555"><div style="display:flex;justify-content:center;line-height:1.2"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div><div>Lacak</div></button>
+<button onclick="bukaCart()" style="flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#555;position:relative"><div style="display:flex;justify-content:center;line-height:1.2"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></div><div>Keranjang</div><span id="navBadge" style="position:absolute;top:-4px;right:14px;background:#ef4444;color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 4px">0</span></button>
+<button id="navAkun" onclick="bukaAkun()" style="flex:1;background:none;border:none;font-size:11px;font-weight:700;color:#555"><div style="display:flex;justify-content:center;line-height:1.2"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></div><div>Akun</div></button>
+</div>
+<script>
+setInterval(function(){
+  var n=document.getElementById('cartCount').innerText;
+  var b=document.getElementById('navBadge');
+  b.innerText=n;
+  b.style.display=(n=='0')?'none':'flex';
+},500);
+</script>
+<script>
+// ==== NAV: saling nutup + warna aktif ====
+var navBtns=[].slice.call(document.querySelectorAll('button')).filter(function(b){
+  return b.parentElement && b.parentElement.style.position=='fixed' && b.parentElement.style.bottom=='0px';
+});
+navBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    // warna: semua abu, yang diklik ungu
+    navBtns.forEach(function(x){x.style.color='#555';x.style.fontWeight='700';});
+    b.style.color='#7c3aed';b.style.fontWeight='800';
+    // tutup modal lain
+    var t=b.innerText;
+       if(t.indexOf('Lacak')<0&&t.indexOf('Track')<0&&t.indexOf('Rastrear')<0) document.getElementById('modalLacak').style.display='none';
+        if(t.indexOf('Keranjang')<0&&t.indexOf('Cart')<0&&t.indexOf('Carrito')<0) document.getElementById('modalCart').classList.remove('open');
+    if(t.indexOf('Roda')<0&&t.indexOf('Wheel')<0&&t.indexOf('Ruleta')<0) document.getElementById('modalRoda').style.display='none'; 
+  });
+});
+</script>
+<style>.modal{z-index:80}</style>
+<script>
+// ==== Tutup modal = ungu balik ke Beranda ====
+function navKeBeranda(){
+  navBtns.forEach(function(x,i){
+    x.style.color = i==0 ? '#7c3aed' : '#555';
+    x.style.fontWeight = i==0 ? '800' : '700';
+  });
+}
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('button');
+  if(btn && /^(Tutup|Cerrar|Close)$/.test(btn.innerText.trim())) setTimeout(navKeBeranda,50);
+  // klik area gelap di luar modal juga nutup + reset
+  if(e.target.classList && e.target.classList.contains('modal')){
+    e.target.style.display='none';
+    e.target.classList.remove('open');
+    navKeBeranda();
+  }
+});
+</script>
+<script>
+// ==== Fix modal keranjang ketahan display:none ====
+bukaCart=function(){
+  updateCart();
+  var m=document.getElementById('modalCart');
+  m.style.display='';
+  m.classList.add('open');
+};
+</script>
+<style>.cart-btn{display:none}</style>
+  <button id="btnMenu" style="position:fixed;top:12px;right:15px;z-index:90;width:42px;height:42px;border:none;border-radius:12px;background:#1f2937;color:#fff;font-size:20px;cursor:pointer">☰</button>
+<div class="modal" id="modalFAQ"><div class="modal-box">
+  <div id="isiFAQ"></div>
+  <button class="btn-close" onclick="document.getElementById('modalFAQ').style.display='none'">Tutup</button>
+</div></div>
+<style>#modalFAQ details{background:#f6f7fb!important}</style>
+<script>
+// pindahin FAQ beranda ke popup
+var judulFAQ=[].slice.call(document.querySelectorAll('h3')).filter(function(h){return h.innerText.indexOf('FAQ')>=0;})[0];
+if(judulFAQ){
+  var wadahFAQ=judulFAQ.parentElement;
+  document.getElementById('isiFAQ').innerHTML=wadahFAQ.innerHTML;
+  wadahFAQ.style.display='none';
+}
+keFAQ=function(){
+  document.getElementById('modalFAQ').style.display='flex';
+};
+</script>
+  <script>
+// sembunyiin WA melayang + tombol Lacak gede
+[].slice.call(document.querySelectorAll('a')).forEach(function(a){
+  if(a.href.indexOf('wa.me')>=0 && a.style.position=='fixed') a.style.display='none';
+});
+[].slice.call(document.querySelectorAll('button')).forEach(function(b){
+  if(/LACAK PESANAN|RASTREAR PEDIDO|TRACK ORDER/.test(b.innerText)) b.parentElement.style.display='none';
+});
+</script>
+  <div id="drawerOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:94"></div>
+<div id="drawer" style="position:fixed;top:0;left:0;bottom:0;width:82%;max-width:340px;background:#fff;z-index:95;transform:translateX(-105%);transition:transform .35s ease;overflow-y:auto;box-shadow:10px 0 40px rgba(0,0,0,.3);font-family:'Segoe UI',sans-serif">
+  <div style="background:linear-gradient(90deg,#111827,#7c3aed);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center">
+    <b style="font-size:20px">Menu</b>
+    <button onclick="tutupDrawer()" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer">✕</button>
+  </div>
+  <div id="drawerIsi"></div>
+<div style="padding:16px 20px;background:#f3f4f6;font-size:15px;color:#333">🌐&nbsp; GANTI BAHASA</div>
+  <button onclick="setLang('id')" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:15px 18px;background:#fff;border:none;border-bottom:1px solid #eee;font-weight:700;font-size:15px">🇮🇩 Indonesia <span class="radioBahasa" data-b="id"></span></button>
+<button onclick="setLang('en')" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:15px 18px;background:#fff;border:none;border-bottom:1px solid #eee;font-weight:700;font-size:15px">🇺🇸 English <span class="radioBahasa" data-b="en"></span></button>
+<button onclick="setLang('es')" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:15px 18px;background:#fff;border:none;border-bottom:1px solid #eee;font-weight:700;font-size:15px">🇪🇸 Español <span class="radioBahasa" data-b="es"></span></button>
+  <div style="padding:16px 20px;font-size:13px;color:#555;line-height:1.7">Transaksi Aman &nbsp;|&nbsp; Garansi 100%<br>Bantuan Admin via WhatsApp</div>
+</div>
+<script>
+function itemDrawer(label,aksi,badge){
+  return '<button onclick="'+aksi+'" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:19px 20px;background:#fff;border:none;border-bottom:1px solid #f0f0f0;font-size:17px;font-weight:500;color:#333;cursor:pointer;text-align:left"><span>'+label+(badge?' <span style="background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;vertical-align:middle">'+badge+'</span>':'')+'</span><span style="color:#999;font-size:20px">›</span></button>';
+}
+var isi=itemDrawer('Akun',"tutupDrawer();toast('👤 Fitur akun sedang disiapkan')",'Baru');
+isi+=itemDrawer('FAQ / Cara Order','tutupDrawer();keFAQ()');
+isi+=itemDrawer('Hubungi Admin',"window.open('https://wa.me/6283186587710?text=Halo%20admin%2C%20mau%20nanya-nanya%20dulu%20soal%20itemnya')");
+isi+='<div style="padding:18px 20px 6px;font-size:13px;font-weight:800;letter-spacing:1px;color:#999">KATEGORI</div>';
+['Semua','FOOD','WOOD','STONE','GOLD','FWSG','MIX'].forEach(function(k){
+  isi+=itemDrawer(k,"pilihKategori('"+k+"')");
+});
+document.getElementById('drawerIsi').innerHTML=isi;
+function bukaDrawer(){
+  document.getElementById('drawer').style.transform='translateX(0)';
+  document.getElementById('drawerOverlay').style.display='block';
+}
+function tutupDrawer(){
+  document.getElementById('drawer').style.transform='translateX(-105%)';
+  document.getElementById('drawerOverlay').style.display='none';
+}
+document.getElementById('drawerOverlay').addEventListener('click',tutupDrawer);
+document.getElementById('btnMenu').addEventListener('click',bukaDrawer);
+function pilihKategori(k){
+  tutupDrawer();
+  [].slice.call(document.querySelectorAll('#filterBtn button')).forEach(function(b){
+    if(b.innerText.trim()==k) b.click();
+  });
+  document.getElementById('filterBtn').scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script> 
+<div class="modal" id="modalAkun"><div class="modal-box">
+</div></div>
+<script>
+// ==== FITUR AKUN ====
+function ambilAkun(){
+  try{return JSON.parse(localStorage.getItem('movazzAkun'))||{}}catch(e){return{}}
+}
+function simpanAkun(){
+  var nama=document.getElementById('akunNama').value.trim();
+  var wa=document.getElementById('akunWA').value.trim();
+  if(!nama) return toast('Isi Nama / ID Game terlebih dahulu!');
+  localStorage.setItem('movazzAkun',JSON.stringify({nama:nama,wa:wa}));
+  document.getElementById('modalAkun').style.display='none';
+  toast('✅ Akun kesimpen, halo '+nama+'!');
+}
+function hapusAkun(){
+  localStorage.removeItem('movazzAkun');
+  document.getElementById('akunNama').value='';
+  document.getElementById('akunWA').value='';
+  toast('Akun dihapus dari HP ini');
+}
+function lacakDariAkun(){
+  document.getElementById('modalAkun').style.display='none';
+  document.getElementById('inputLacak').value=localStorage.getItem('movazzIdTerakhir')||'';
+  document.getElementById('modalLacak').style.display='flex';
+  lacakPesanan();
+}
+// drawer Akun sekarang buka modal beneran
+document.querySelectorAll('#drawerIsi button')[0].setAttribute('onclick','tutupDrawer();bukaAkun()');
+// checkout keisi otomatis dari akun
+var bukaCartLama=bukaCart;
+bukaCart=function(){
+  bukaCartLama();
+  var a=ambilAkun();
+  if(a.nama && !document.getElementById('namaPembeli').value) document.getElementById('namaPembeli').value=a.nama;
+  if(a.wa && !document.getElementById('waPembeli').value) document.getElementById('waPembeli').value=a.wa;
+};
+// ID pesanan kesimpen otomatis pas checkout
+var toastLama=toast;
+toast=function(msg){
+  var m=String(msg).match(/TGL-\d+/);
+  if(m) localStorage.setItem('movazzIdTerakhir',m[0]);
+  toastLama(msg);
+};
+</script>
+  <script>
+// ==== DAFTAR VOUCHER HASIL SPIN DI CHECKOUT ====
+function ambilVoucher(){
+  try{return JSON.parse(localStorage.getItem('movazzVoucher'))||[]}catch(e){return[]}
+}
+function simpanVoucher(kode){
+  var list=ambilVoucher();
+  var hariIni=new Date().toDateString();
+  if(list.some(function(v){return v.kode==kode && v.hari==hariIni;})) return;
+  list.unshift({kode:kode,hari:hariIni,waktu:Date.now()});
+  localStorage.setItem('movazzVoucher',JSON.stringify(list.slice(0,10)));
+}
+// tangkep voucher lama yang udah pernah menang
+(function(){
+  var lama=localStorage.getItem('rodaHasil')||'';
+  var m=lama.match(/[A-Z]{5,}\d{2}/);
+  if(m) simpanVoucher(m[0]);
+})();
+// tangkep voucher baru tiap habis spin
+setInterval(function(){
+  var el=document.getElementById('hasilRoda');
+  if(!el) return;
+  var m=el.innerText.match(/[A-Z]{5,}\d{2}/);
+  if(m) simpanVoucher(m[0]);
+},1000);
+// bikin wadah daftar voucher di atas kolom kode promo
+var wadahVoucher=document.createElement('div');
+wadahVoucher.id='wadahVoucher';
+wadahVoucher.style.cssText='margin-top:12px';
+var kolomPromo=document.getElementById('inputPromo');
+kolomPromo.parentElement.parentElement.insertBefore(wadahVoucher,kolomPromo.parentElement);
+function renderVoucher(){
+  var list=ambilVoucher().filter(function(v){return Date.now()-v.waktu<7*24*60*60*1000;})
+  .filter(function(v,i,a){return a.findIndex(function(x){return x.kode==v.kode;})==i;});
+  if(!list.length){wadahVoucher.innerHTML='';return;}
+  wadahVoucher.innerHTML='<div style="font-size:13px;font-weight:800;margin-bottom:8px">🎟️ Voucher kamu, klik untuk menggunakan:</div>'
+    +list.map(function(v){
+      return '<button onclick="pakaiVoucher(\''+v.kode+'\',this)" style="display:inline-block;margin:0 6px 6px 0;padding:9px 14px;border:2px dashed #f59e0b;background:#fffbeb;color:#92400e;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer">'+v.kode+'</button>';
+    }).join('');
+}
+function pakaiVoucher(kode,btn){
+  document.getElementById('inputPromo').value=kode;
+  [].slice.call(wadahVoucher.querySelectorAll('button')).forEach(function(b){b.style.background='#fffbeb';b.style.color='#92400e';});
+  btn.style.background='#f59e0b';btn.style.color='#fff';
+  cekPromo();
+}
+// daftar voucher muncul tiap buka checkout
+var bukaCartLama2=bukaCart;
+bukaCart=function(){bukaCartLama2();renderVoucher();};
+</script>
+  <script>
+// ==== RAHASIA ADMIN: ketuk logo 50x = reset spin ====
+var ketukLogo=0;
+document.getElementById('logoToko').addEventListener('click',function(){
+  ketukLogo++;
+  if(ketukLogo>=50){
+    ketukLogo=0;
+    localStorage.removeItem('rodaTerakhir');
+    var btn=document.getElementById('btnPutar');
+    btn.disabled=false;
+    btn.innerText='PUTAR SEKARANG!';
+    document.getElementById('hasilRoda').innerText='';
+    toast('🎡 Spin ke-reset bro, gas putar lagi');
+  }
+  setTimeout(function(){ketukLogo=0;},15000);
+});
+</script>
+  <script>
+// ==== VOUCHER SEKALI PAKAI ====
+function ambilTerpakai(){
+  try{return JSON.parse(localStorage.getItem('movazzVoucherTerpakai'))||[]}catch(e){return[]}
+}
+function sudahTerpakai(kode){
+  var hariIni=new Date().toDateString();
+  return ambilTerpakai().some(function(v){return v.kode==kode && v.hari==hariIni;});
+}
+// voucher terpakai jangan ditangkep lagi dari hasil spin
+var simpanVoucherLama=simpanVoucher;
+simpanVoucher=function(kode){
+  if(sudahTerpakai(kode)) return;
+  simpanVoucherLama(kode);
+};
+// ketik manual kode yang udah terpakai = ditolak
+var cekPromoLama=cekPromo;
+cekPromo=function(){
+  var kode=document.getElementById('inputPromo').value.trim().toUpperCase();
+  if(kode && sudahTerpakai(kode)){
+    var info=document.getElementById('infoPromo');
+    info.innerHTML='❌ Voucher '+kode+' sudah pernah digunakan, putar lagi besok ya!';
+    info.style.color='red';
+    promoAktif=null;updateCart();
+    return;
+  }
+  cekPromoLama();
+};
+// habis checkout sukses, voucher dibakar
+var toastLama2=toast;
+toast=function(msg){
+  if(/TGL-\d+/.test(String(msg)) && promoAktif){
+    var terpakai=ambilTerpakai();
+    terpakai.unshift({kode:promoAktif,hari:new Date().toDateString()});
+    localStorage.setItem('movazzVoucherTerpakai',JSON.stringify(terpakai.slice(0,20)));
+    var sisa=ambilVoucher().filter(function(v){return v.kode!=promoAktif;});
+    localStorage.setItem('movazzVoucher',JSON.stringify(sisa));
+    promoAktif=null;
+    document.getElementById('inputPromo').value='';
+    document.getElementById('infoPromo').innerHTML='';
+  }
+  toastLama2(msg);
+};
+</script>
+  <script>
+// ==== AKUN V2: DAFTAR / MASUK / LOGOUT ====
+function hashSandi(s){
+  var h=5381;
+  for(var i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))>>>0;
+  return 'h'+h;
+}
+function akunTersimpan(){
+  try{return JSON.parse(localStorage.getItem('movazzAkun'))||{}}catch(e){return{}}
+}
+function sudahLogin(){return sessionStorage.getItem('movazzLogin')=='1';}
+// checkout cuma keisi otomatis kalo lagi login
+ambilAkun=function(){return sudahLogin()?akunTersimpan():{};};
+function renderAkun(mode){
+  var box=document.querySelector('#modalAkun .modal-box');
+  var a=akunTersimpan();
+  if(sudahLogin() && a.nama){
+    var idTerakhir=localStorage.getItem('movazzIdTerakhir');
+    box.innerHTML='<h2>👤 Halo, '+a.nama+'!</h2>'
+      +'<p style="font-size:14px;color:#555;line-height:1.8">📱 WA: '+(a.wa||'-')+'<br>🧾 Pesanan terakhir: <b>'+(idTerakhir||'belum ada')+'</b>'
+      +(idTerakhir?' &nbsp;<a href="#" onclick="lacakDariAkun();return false" style="color:#7c3aed;font-weight:800">Lacak</a>':'')+'</p>'
+      +'<button class="btn-pay" style="margin-top:14px" onclick="logoutAkun()">LOGOUT</button>'
+      +'<button class="btn-close" onclick="document.getElementById(\'modalAkun\').style.display=\'none\'">Tutup</button>';
+    return;
+  }
+  var daftar=(mode=='daftar');
+  box.innerHTML='<h2>👤 '+(daftar?'Daftar Akun':'Masuk Akun')+'</h2>'
+    +'<div style="display:flex;gap:8px;margin:12px 0">'
+    +'<button onclick="renderAkun(\'masuk\')" style="flex:1;padding:12px;border-radius:10px;border:none;font-weight:800;cursor:pointer;background:'+(!daftar?'#7c3aed':'#eee')+';color:'+(!daftar?'#fff':'#555')+'">Masuk</button>'
+    +'<button onclick="renderAkun(\'daftar\')" style="flex:1;padding:12px;border-radius:10px;border:none;font-weight:800;cursor:pointer;background:'+(daftar?'#7c3aed':'#eee')+';color:'+(daftar?'#fff':'#555')+'">Daftar</button></div>'
+    +'<input class="input" id="akunNama" placeholder="Nama / ID Game Kamu" value="'+(a.nama||'')+'">'
+    +(daftar?'<input class="input" id="akunWA" placeholder="No. WhatsApp Kamu (08xxxx)" inputmode="numeric" value="'+(a.wa||'')+'">':'')
+    +'<input class="input" id="akunSandi" type="password" placeholder="Sandi">'
+    +'<button class="btn-pay" style="margin-top:10px" onclick="'+(daftar?'daftarAkun()':'masukAkun()')+'">'+(daftar?'DAFTAR SEKARANG':'MASUK')+'</button>'
+    +'<button class="btn-close" onclick="document.getElementById(\'modalAkun\').style.display=\'none\'">Tutup</button>';
+}
+function daftarAkun(){
+  var nama=document.getElementById('akunNama').value.trim();
+  var wa=document.getElementById('akunWA').value.trim();
+  var sandi=document.getElementById('akunSandi').value;
+  if(!nama) return toast('Isi nama terlebih dahulu!');
+  if(!wa) return toast('Isi nomor WhatsApp terlebih dahulu!');
+  if(sandi.length<4) return toast('Sandi minimal 4 karakter!');
+  localStorage.setItem('movazzAkun',JSON.stringify({nama:nama,wa:wa,sandi:hashSandi(sandi)}));
+  sessionStorage.setItem('movazzLogin','1');
+  renderAkun();
+  toast('🎉 Akun berhasil dibuat, halo '+nama+'!');
+}
+function masukAkun(){
+  var nama=document.getElementById('akunNama').value.trim();
+  var sandi=document.getElementById('akunSandi').value;
+  var a=akunTersimpan();
+  if(!a.sandi) return toast('Belum ada akun, silakan daftar terlebih dahulu!');
+  if(nama.toLowerCase()!=String(a.nama).toLowerCase() || hashSandi(sandi)!=a.sandi)
+    return toast('❌ Nama atau sandi salah!');
+  sessionStorage.setItem('movazzLogin','1');
+  renderAkun();
+  toast('WELCOME, '+a.nama+'!');
+}
+function logoutAkun(){
+  sessionStorage.removeItem('movazzLogin');
+  cart.length=0; localStorage.removeItem('movazz_troli'); troliTerakhir='[]';
+  promoAktif=null;
+  document.getElementById('namaPembeli').value='';
+  document.getElementById('waPembeli').value='';
+  document.getElementById('inputPromo').value='';
+  updateCart();
+  renderAkun('masuk');
+  toast('LOGOUT, SEE YOU');
+}
+bukaAkun=function(){
+  renderAkun(sudahLogin()?'':'masuk');
+  document.getElementById('modalAkun').style.display='flex';
+};
+</script>
+ <script>
+// ==== AKUN V3: NYAMBUNG KE SERVER SHEET ====
+var URL_AKUN='https://script.google.com/macros/s/AKfycbwTpEWZIeZSOWVBnRKd-_iLGPVNB-mjaf3cwAkT4SJzFOOLAki1v8GaQz8JS8krz5R3/exec';
+function kirimAkun(data,btn,teksAsli){
+  btn.disabled=true;btn.innerText='⏳ Sebentar...';
+  fetch(URL_AKUN,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify(data)
+  }).then(function(r){return r.json();})
+  .then(function(hasil){
+    btn.disabled=false;btn.innerText=teksAsli;
+    if(!hasil.ok) return toast('❌ '+hasil.pesan);
+    localStorage.setItem('movazzAkun',JSON.stringify({nama:hasil.nama,wa:hasil.wa}));
+    sessionStorage.setItem('movazzLogin','1');
+    renderAkun();
+    toast(data.aksi=='daftar'?'🎉 Akun berhasil dibuat, halo '+hasil.nama+'!':'WELCOME, '+hasil.nama+'!');
+  }).catch(function(){
+    btn.disabled=false;btn.innerText=teksAsli;
+    toast('❌ Gagal terhubung ke server, periksa koneksi internet');
+  });
+}
+daftarAkun=function(){
+  var nama=document.getElementById('akunNama').value.trim();
+  var wa=document.getElementById('akunWA').value.trim();
+  var sandi=document.getElementById('akunSandi').value;
+  if(!nama) return toast('Isi nama terlebih dahulu!');
+  if(!wa) return toast('Isi nomor WhatsApp terlebih dahulu!');
+  if(sandi.length<4) return toast('Sandi minimal 4 karakter!');
+  kirimAkun({aksi:'daftar',nama:nama,wa:wa,sandi:sandi},event.target,'DAFTAR SEKARANG');
+};
+masukAkun=function(){
+  var nama=document.getElementById('akunNama').value.trim();
+  var sandi=document.getElementById('akunSandi').value;
+  if(!nama||!sandi) return toast('Isi nama dan kata sandi terlebih dahulu');
+  kirimAkun({aksi:'masuk',nama:nama,sandi:sandi},event.target,'MASUK');
+};
+</script> 
+<script>
+// ==== MATA LIHAT SANDI ====
+setInterval(function(){
+  var inp=document.getElementById('akunSandi');
+  if(!inp || document.getElementById('mataSandi')) return;
+  var bungkus=document.createElement('div');
+  bungkus.style.position='relative';
+  inp.parentNode.insertBefore(bungkus,inp);
+  bungkus.appendChild(inp);
+  inp.style.paddingRight='48px';
+  var mata=document.createElement('button');
+  mata.id='mataSandi';
+  mata.type='button';
+  mata.innerText='👁️';
+  mata.style.cssText='position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:20px;cursor:pointer;padding:4px';
+  mata.onclick=function(){
+    var sembunyi=inp.type=='password';
+    inp.type=sembunyi?'text':'password';
+    mata.innerText=sembunyi?'👁':'👁️';
+    inp.focus();
+  };
+  bungkus.appendChild(mata);
+},1000);
+</script>
+  <script>
+// ==== BANNER MEMBER V3: POSISI BENER ====
+setInterval(function(){
+  var lama=document.getElementById('bannerMember');
+  if(lama) lama.style.display='none';
+  var cari=document.getElementById('search');
+  if(!cari) return;
+  var wadah=cari.parentElement;
+  var kartu=document.getElementById('bannerMemberFix');
+  var a=akunTersimpan();
+  if(sudahLogin() && a.nama){
+    if(kartu && kartu.dataset.nama==a.nama) return;
+    if(!kartu){
+      kartu=document.createElement('div');
+      kartu.id='bannerMemberFix';
+      wadah.parentNode.insertBefore(kartu,wadah.nextSibling);
+    }
+    kartu.dataset.nama=a.nama;
+    kartu.style.cssText='margin:12px 14px 0;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#111827,#3b0764);display:flex;justify-content:space-between;align-items:center;gap:10px';
+    kartu.innerHTML='<div><div style="font-size:11px;letter-spacing:2px;color:#fde68a;font-weight:800">👑 MEMBER MOVAZZ</div>'
+      +'<div style="font-size:19px;font-weight:900;color:#fff;margin-top:3px">Halo, '+a.nama+'! 🔥</div>'
+      +'<div style="font-size:12px;color:#c4b5fd">Jangan lupa spin harian untuk coba keberuntungan</div></div>'
+      +'<button onclick="bukaRoda()" style="background:#facc15;color:#111;border:none;padding:11px 16px;border-radius:999px;font-weight:900;cursor:pointer;white-space:nowrap">🎡 SPIN</button>';
+  }else if(kartu){
+    kartu.remove();
+  }
+},1000);
+</script>
+  <script>
+// ==== CHECKOUT FINAL: GAMBAR + 2 LANGKAH + TROLI AWET + WAJIB LOGIN + CEK STOK ====
+var langkahBayar=1;
+function ambilTroli(){
+  var nama=['cart','keranjang','troli','isiKeranjang','keranjangBelanja'];
+  for(var i=0;i<nama.length;i++){
+    try{ var v=eval(nama[i]); if(Array.isArray(v)) return v; }catch(e){}
+  }
+  return null;
+}
+function ambilProduk(){
+  var nama=['produk','products','dataProduk','semuaProduk','listProduk'];
+  for(var i=0;i<nama.length;i++){
+    try{ var v=eval(nama[i]); if(Array.isArray(v)&&v.length) return v; }catch(e){}
+  }
+  return [];
+}
+function gambarUlangTroli(){
+  ['renderCart','updateCart','updateCartUI','tampilKeranjang','renderKeranjang','updateKeranjang'].forEach(function(f){
+    try{ if(typeof eval(f)=='function') eval(f+'()'); }catch(e){}
+  });
+}
+function stokProduk(p){
+  if(!p) return 1;
+  if(p.habis===true||p.soldOut===true) return 0;
+  var s=(p.stok!==undefined?p.stok:(p.stock!==undefined?p.stock:p.sisa));
+  return s===undefined?1:Number(s);
+}
+function adaYangHabis(){
+  var troli=ambilTroli(); if(!troli) return false;
+  return troli.some(function(item){
+    var p=ambilProduk().filter(function(x){
+      return x.nama==item.nama;
+    })[0];
+    var qty=item.qty||item.jumlah||item.quantity||1;
+    return p && stokProduk(p)<qty;
+  });
+}
+
+// troli dibalikin dari simpanan pas web dibuka
+(function(){
+  var troli=ambilTroli(), simpan=localStorage.getItem('movazz_troli');
+  if(troli && simpan && troli.length===0){
+    try{ JSON.parse(simpan).forEach(function(x){troli.push(x);}); }catch(e){}
+    setTimeout(gambarUlangTroli,300);
+  }
+})();
+
+var troliTerakhir='';
+setInterval(function(){
+  // simpan troli tiap berubah
+  var troli=ambilTroli();
+  if(troli){
+    var sekarang=JSON.stringify(troli);
+    if(sekarang!=troliTerakhir){
+      troliTerakhir=sekarang;
+      localStorage.setItem('movazz_troli',sekarang);
+    }
+  }
+  var inputPromo=document.getElementById('inputPromo');
+  if(!inputPromo) return;
+  var box=inputPromo.closest('.modal-box')||inputPromo.parentElement.parentElement;
+  var modal=box.parentElement;
+  if(modal.style.display=='none' || box.offsetParent===null){ langkahBayar=1; return; }
+
+  // gambar produk + label stok habis di keranjang
+  [].slice.call(box.querySelectorAll('button')).forEach(function(btn){
+    if(!/^(Hapus|Eliminar|Delete)$/.test(btn.textContent.trim())) return;
+    var baris=btn.parentElement;
+    var nama=baris.textContent.replace('Hapus','').replace('STOK HABIS','').trim().split('Rp')[0].trim();
+    if(false){
+      var gambar=null;
+      [].slice.call(document.querySelectorAll('img')).forEach(function(img){
+        if(gambar||box.contains(img)) return;
+        var kartu=img.parentElement.parentElement;
+        if(kartu && kartu.textContent.indexOf(nama)>-1) gambar=img.src;
+      });
+      if(gambar){
+        baris.dataset.adaGambar='1';
+        var thumb=document.createElement('img');
+        thumb.src=gambar;
+        thumb.style.cssText='width:54px;height:54px;object-fit:cover;border-radius:12px;margin-right:12px;flex-shrink:0';
+        baris.style.display='flex'; baris.style.alignItems='center';
+        baris.insertBefore(thumb,baris.firstChild);
+      }
+    }
+    var p=ambilProduk().filter(function(x){return (x.nama||x.name)==nama;})[0];
+    var habis=p && stokProduk(p)<=0;
+    var label=baris.querySelector('.label-habis');
+    if(habis && !label){
+      label=document.createElement('span');
+      label.className='label-habis'; label.innerText='STOK HABIS';
+      label.style.cssText='background:#dc2626;color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;margin-left:8px;white-space:nowrap';
+      baris.appendChild(label); baris.style.opacity='0.55';
+    }else if(!habis && label){ label.remove(); baris.style.opacity='1'; }
+  });
+
+  // QRIS + tombol asli disembunyiin sampe langkah 2
+  var kandidatQris=[].slice.call(box.querySelectorAll('div')).filter(function(d){
+    return d.textContent.indexOf('SCAN QRIS')>-1 && d.querySelector('img');
+  }).sort(function(a,b){return a.textContent.length-b.textContent.length;});
+  var kotakQris=kandidatQris[0];
+  var btnAsli=[].slice.call(box.querySelectorAll('button')).filter(function(b){
+   return /PESAN|PEDIR|ORDER|BAYAR|PAGAR|PAY|CHECKOUT/i.test(b.textContent) && b.id!='btnLangkahBayar'; 
+  })[0];
+  if(kotakQris) kotakQris.style.display=langkahBayar==2?'block':'none';
+  if(btnAsli) btnAsli.style.display='none';
+
+  // tombol langkah
+  var btn=document.getElementById('btnLangkahBayar');
+  if(!btn){
+    var totalEl=[].slice.call(box.querySelectorAll('div,p,span')).filter(function(d){
+      return /Total Bayar|Pago Total|Total Payment/.test(d.textContent);
+    }).sort(function(a,b){return a.textContent.length-b.textContent.length;})[0];
+    if(!totalEl) return;
+    btn=document.createElement('button');
+    btn.id='btnLangkahBayar'; btn.className='btn-pay';
+    btn.style.cssText='width:100%;margin-top:16px;padding:16px;font-size:16px';
+    box.insertBefore(btn,box.querySelector('.btn-close'));
+    btn.onclick=function(){
+      if(langkahBayar==1){
+        var inputs=box.querySelectorAll('input');
+        if(!/Hapus|Eliminar|Delete/i.test(box.textContent)) return toast('Keranjang kosong');
+        if(inputs[0] && !inputs[0].value.trim()) return toast('Isi nama / ID game terlebih dahulu!');
+        if(inputs[1] && !inputs[1].value.trim()) return toast('Isi nomor WhatsApp terlebih dahulu!');
+        langkahBayar=2;
+        if(kotakQris){ kotakQris.style.display='block'; kotakQris.scrollIntoView({behavior:'smooth'}); }
+        btn.innerText=' SAYA SUDAH BAYAR, KIRIM BUKTI TF';
+        btn.style.background='#16a34a';
+      }else{
+        if(btnAsli) btnAsli.click();
+        else toast('Tombol pesan tidak ditemukan');
+      }
+    };
+  }
+  if(langkahBayar==1)
+    btn.innerText=sudahLogin()?'LANJUT BAYAR →':'🔒 MASUK TERLEBIH DAHULU UNTUK CHECKOUT';
+},500);
+
+document.addEventListener('click',function(e){
+
+  if(e.target.id!='btnLangkahBayar') return;
+  // wajib login buat checkout
+  if(!sudahLogin()){
+    e.stopImmediatePropagation(); e.preventDefault();
+    toast('Login terlebih dahulu untuk chekcout');
+    bukaAkun();
+    return;
+  }
+  // stok habis = diblokir
+  if(adaYangHabis()){
+    e.stopImmediatePropagation(); e.preventDefault();
+    toast('Ada produk yang stoknya habis, hapus dulu dari keranjang 🙏');
+    return;
+  }
+  // udah bayar = troli dikosongin
+  if(/SUDAH BAYAR|YA PAGUÉ|I HAVE PAID/i.test(e.target.textContent)){
+    setTimeout(function(){
+      var troli=ambilTroli();
+      if(troli) troli.length=0;
+      troliTerakhir='[]';
+      localStorage.removeItem('movazz_troli');
+      gambarUlangTroli();
+    },1500);
+  }
+},true);
+</script>
+  <script>
+// ==== SESI 2x24 JAM + VOUCHER SAYA + SPIN WAJIB LOGIN + BENERIN TOMBOL ====
+
+// --- sesi login awet 48 jam sejak terakhir buka ---
+(function(){
+  var BATAS=48*60*60*1000;
+  var terakhir=Number(localStorage.getItem('movazz_terakhir_buka')||0);
+  var sekarang=Date.now();
+  if(terakhir && sekarang-terakhir>BATAS){
+    var pernahLogin=false;
+    try{ pernahLogin=sudahLogin(); }catch(e){}
+    if(pernahLogin){
+      var keluar=false;
+      ['logoutAkun','logout','keluarAkun','prosesLogout'].forEach(function(f){
+        try{ if(!keluar && typeof eval(f)=='function'){ eval(f+'()'); keluar=true; } }catch(e){}
+      });
+      if(!keluar){
+        for(var i=localStorage.length-1;i>=0;i--){
+          var k=localStorage.key(i);
+          if(/akun|login|sesi|session|token/i.test(k) && !/troli|promo|voucher/i.test(k))
+            localStorage.removeItem(k);
+        }
+      }
+      setTimeout(function(){ try{toast('Sesi berakhir,silahkan login kembali 🔒');}catch(e){} },800);
+    }
+  }
+  localStorage.setItem('movazz_terakhir_buka',String(sekarang));
+  var capTerakhir=sekarang;
+  ['click','keydown','touchstart'].forEach(function(ev){
+    document.addEventListener(ev,function(){
+      if(Date.now()-capTerakhir>60000){
+        capTerakhir=Date.now();
+        localStorage.setItem('movazz_terakhir_buka',String(capTerakhir));
+      }
+    },{passive:true});
+  });
+})();
+
+// --- spin dikunci kalo belum login ---
+['putarRoda','spinRoda','mulaiSpin','putar','spin'].forEach(function(nama){
+  try{
+    if(typeof eval(nama)=='function' && !eval(nama+'.__dikunci')){
+      var asli=eval(nama);
+      var penjaga=function(){
+        if(!sudahLogin()){
+          toast('Login atau daftar terlebih dahulu');
+          bukaAkun();
+          return;
+        }
+        return asli.apply(this,arguments);
+      };
+      penjaga.__dikunci=true;
+      eval(nama+'=penjaga');
+    }
+  }catch(e){}
+});
+document.addEventListener('click',function(e){
+  var t=(e.target.textContent||'').trim();
+  if(!sudahLogin() && /^(SPIN|PUTAR)/i.test(t) && !e.target.closest('#bannerMemberFix')){
+    e.stopImmediatePropagation(); e.preventDefault();
+    toast('Login atau daftar terlebih dahulu');
+    bukaAkun();
+  }
+},true);
+</script>
+  <script>
+// ==== SEMUA LEMBAR: GRADASI + POLA JARING MOVAZZ ====
+function gayaMovazz(el){
+  if(!el) return;
+  el.style.backgroundImage=
+    'radial-gradient(circle, rgba(124,58,237,0.16) 1px, transparent 1.4px),'
+    +'repeating-linear-gradient(45deg, rgba(124,58,237,0.05) 0 1px, transparent 1px 18px),'
+    +'repeating-linear-gradient(-45deg, rgba(124,58,237,0.05) 0 1px, transparent 1px 18px),'
+    +'linear-gradient(165deg,#ffffff 0%,#f3f4f6 38%,#ede9fe 72%,#ddd6fe 100%)';
+  el.style.backgroundSize='18px 18px, 18px 18px, 18px 18px, 100% 100%';
+  // latar putih polos di dalamnya dibikin bening biar polanya tembus
+  [].slice.call(el.querySelectorAll('div,li,a')).forEach(function(d){
+    var bg=getComputedStyle(d).backgroundColor;
+    if(bg=='rgb(255, 255, 255)' && !d.querySelector('input'))
+      d.style.backgroundColor='transparent';
+  });
+  [].slice.call(el.querySelectorAll('input')).forEach(function(inp){
+    inp.style.background='rgba(255,255,255,0.75)';
+    inp.style.border='1px solid #e5e7eb';
+  });
+}
+setInterval(function(){
+  // semua popup: checkout, akun, lacak, roda, dll
+  [].slice.call(document.querySelectorAll('.modal-box')).forEach(gayaMovazz);
+  // menu samping
+  var kandidat=[].slice.call(document.querySelectorAll('div,aside,nav')).filter(function(d){
+    return d.textContent.indexOf('Hubungi Admin')>-1
+      && d.textContent.indexOf('KATEGORI')>-1
+      && d.offsetWidth>200 && d.offsetWidth<460
+      && d.offsetHeight>500;
+  }).sort(function(a,b){return a.offsetWidth*a.offsetHeight-b.offsetWidth*b.offsetHeight;});
+  gayaMovazz(kandidat[0]);
+  // buang tulisan nyasar di checkout
+  var inputPromo=document.getElementById('inputPromo');
+  if(inputPromo){
+    var box=inputPromo.closest('.modal-box');
+    if(box && /[A-Z]{5}[0-9]{2}/.test(box.textContent)){
+      [].slice.call(box.querySelectorAll('div,p,span')).forEach(function(el){
+        if(el.children.length===0 && /Belum ada voucher|Login dulu buat lihat/.test(el.textContent))
+          el.style.display='none';
+      });
+    }
+  }
+},1000);
+</script>
+  <script>
+// ==== MENU SAMPING: PAKSA BENING BIAR POLA TEMBUS ====
+setInterval(function(){
+  var kandidat=[].slice.call(document.querySelectorAll('div,aside,nav')).filter(function(d){
+    return d.textContent.indexOf('Hubungi Admin')>-1
+      && d.textContent.indexOf('KATEGORI')>-1
+      && d.offsetWidth>200 && d.offsetWidth<460
+      && d.offsetHeight>500;
+  }).sort(function(a,b){return a.offsetWidth*a.offsetHeight-b.offsetWidth*b.offsetHeight;});
+  var menu=kandidat[0];
+  if(!menu) return;
+  menu.style.backgroundImage=
+    'radial-gradient(circle, rgba(124,58,237,0.16) 1px, transparent 1.4px),'
+    +'repeating-linear-gradient(45deg, rgba(124,58,237,0.05) 0 1px, transparent 1px 18px),'
+    +'repeating-linear-gradient(-45deg, rgba(124,58,237,0.05) 0 1px, transparent 1px 18px),'
+    +'linear-gradient(165deg,#ffffff 0%,#f3f4f6 38%,#ede9fe 72%,#ddd6fe 100%)';
+  menu.style.backgroundSize='18px 18px, 18px 18px, 18px 18px, 100% 100%';
+  [].slice.call(menu.querySelectorAll('*')).forEach(function(d){
+    if(d.tagName=='INPUT') return;
+    var bg=getComputedStyle(d).backgroundColor;
+    var angka=bg.match(/\d+/g);
+    if(!angka) return;
+    var r=+angka[0], g=+angka[1], b=+angka[2];
+    var a=angka[3]===undefined?1:+angka[3];
+    // putih / abu sangat muda = dibeningin paksa
+    if(a>0 && r>238 && g>238 && b>238)
+      d.style.setProperty('background-color','transparent','important');
+  });
+},1000);
+</script>
+  <script>
+// ==== MENU FULL POLA + PRODUK NGEBUT (CACHE) ====
+function polaMovazz(el){
+  if(!el) return;
+  el.style.backgroundImage=
+    'radial-gradient(circle, rgba(124,58,237,0.16) 1px, transparent 1.4px),'
+    +'repeating-linear-gradient(45deg, rgba(124,58,237,0.05) 0 1px, transparent 1px 18px),'
+    +'repeating-linear-gradient(-45deg, rgba(124,58,237,0.05) 0 1px, transparent 1px 18px),'
+    +'linear-gradient(165deg,#ffffff 0%,#f3f4f6 38%,#ede9fe 72%,#ddd6fe 100%)';
+  el.style.backgroundSize='18px 18px, 18px 18px, 18px 18px, 100% 100%';
+}
+function beningin(el){
+  [].slice.call(el.querySelectorAll('*')).forEach(function(d){
+    if(d.tagName=='INPUT') return;
+    var angka=getComputedStyle(d).backgroundColor.match(/\d+/g);
+    if(!angka) return;
+    if(+angka[0]>238 && +angka[1]>238 && +angka[2]>238)
+      d.style.setProperty('background-color','transparent','important');
+  });
+}
+
+// --- cari wadah produk ---
+function wadahProduk(){
+  var id=['daftarProduk','produkGrid','gridProduk','listProduk','produkList','containerProduk'];
+  for(var i=0;i<id.length;i++){
+    var el=document.getElementById(id[i]);
+    if(el) return el;
+  }
+  var grid=[].slice.call(document.querySelectorAll('div')).filter(function(d){
+    return /grid/i.test(d.className) && d.querySelectorAll('img').length>2;
+  })[0];
+  return grid||null;
+}
+// tampilin cache dulu biar gak kosong
+(function(){
+  var wadah=wadahProduk();
+  var cache=localStorage.getItem('movazz_cache_produk');
+  if(wadah && cache && wadah.children.length===0){
+    wadah.innerHTML=cache;
+  }
+  // sambung duluan ke server gambar biar gak nunggu jabat tangan
+  if(cache){
+    var cocok=cache.match(/https?:\/\/[^"'\s]+/g)||[];
+    var host={};
+    cocok.forEach(function(u){ try{host[new URL(u).origin]=1;}catch(e){} });
+    Object.keys(host).forEach(function(h){
+      var link=document.createElement('link');
+      link.rel='preconnect'; link.href=h; link.crossOrigin='anonymous';
+      document.head.appendChild(link);
+    });
+  }
+})();
+
+var cacheTerakhir='';
+setInterval(function(){
+  // strip bawah menu samping difullin
+  [].slice.call(document.querySelectorAll('div')).forEach(function(d){
+    if(d.children.length===0 && /Transaksi Aman/.test(d.textContent)){
+      var strip=d.parentElement.parentElement;
+      polaMovazz(strip); beningin(strip);
+    }
+    if(d.children.length===0 && /^ID - IDR/.test(d.textContent.trim())){
+      var baris=d.parentElement.parentElement;
+      polaMovazz(baris); beningin(baris);
+    }
+  });
+  // simpan tampilan produk buat kunjungan berikutnya
+  var wadah=wadahProduk();
+  if(wadah && wadah.children.length>2 && /Rp/.test(wadah.textContent)){
+    var isi=wadah.innerHTML;
+    if(isi!=cacheTerakhir && isi.length<450000){
+      cacheTerakhir=isi;
+      try{ localStorage.setItem('movazz_cache_produk',isi); }catch(e){}
+    }
+  }
+  // gambar: 4 pertama prioritas, sisanya nyusul pas discroll
+  [].slice.call(document.querySelectorAll('img')).forEach(function(img,i){
+    if(img.dataset.ngebut) return;
+    img.dataset.ngebut='1';
+    img.decoding='async';
+    if(i<4){ img.loading='eager'; img.fetchPriority='high'; }
+    else img.loading='lazy';
+  });
+},700);
+</script>
+  <script>
+// ==== FOOTER COPYRIGHT V2 ====
+var NAMA_PEMILIK='Madan'; // <-- ganti nama lu di sini bro
+setInterval(function(){
+  if(document.getElementById('footerMovazz')) return;
+  // cari nav bawah: wadah yang isinya Beranda + Checkout + Saya
+  var nav=[].slice.call(document.querySelectorAll('div,nav')).filter(function(d){
+    return d.textContent.indexOf('Beranda')>-1
+      && d.textContent.indexOf('Checkout')>-1
+      && d.textContent.indexOf('Saya')>-1
+      && d.offsetHeight>0 && d.offsetHeight<140
+      && d.offsetWidth>300;
+  }).sort(function(a,b){return a.offsetHeight-b.offsetHeight;})[0];
+  var footer=document.createElement('div');
+  footer.id='footerMovazz';
+  footer.style.cssText='margin:28px 14px 110px;padding:26px 20px;border-radius:20px;text-align:center;'
+    +'background-image:radial-gradient(circle, rgba(124,58,237,0.16) 1px, transparent 1.4px),'
+    +'repeating-linear-gradient(45deg, rgba(124,58,237,0.05) 0 1px, transparent 1px 18px),'
+    +'repeating-linear-gradient(-45deg, rgba(124,58,237,0.05) 0 1px, transparent 1px 18px),'
+    +'linear-gradient(165deg,#ffffff 0%,#f3f4f6 38%,#ede9fe 72%,#ddd6fe 100%);'
+    +'background-size:18px 18px,18px 18px,18px 18px,100% 100%;border:1px solid #e9d5ff';
+  footer.innerHTML=
+    '<div style="font-size:20px;font-weight:900;color:#111827">MOVAZZ <span style="color:#7c3aed">STORE</span></div>'
+    +'<div style="font-size:12px;color:#6b7280;margin-top:6px">Isi ulang RSS murah, aman, dan terpercaya hanya di sini🔥</div>'
+    +'<div style="height:1px;background:#ddd6fe;margin:16px 30px"></div>'
+    +'<div style="font-size:12px;color:#6b7280">© '+new Date().getFullYear()+' Movazz Store. All rights reserved.</div>'
+    +'<div style="font-size:12px;color:#6b7280;margin-top:4px"> POWERED BY <b style="color:#7c3aed">'+NAMA_PEMILIK+'</b></div>';
+  if(nav && nav.parentNode) nav.parentNode.insertBefore(footer,nav);
+  else document.body.appendChild(footer);
+},700);
+</script>
+<script>
+// ===== CEK PROMO CARA BARU: NANYA SATU KODE KE SERVER =====
+async function cekPromo(){
+  let kode = document.getElementById('inputPromo').value.trim().toUpperCase();
+  let info = document.getElementById('infoPromo');
+  if(!kode){ info.innerHTML = "⚠️ Ketik kode promo terlebih dahulu!"; return; }
+  info.innerHTML = "⏳ Ngecek kode...";
+  info.style.color = "";
+  try{
+    let res = await fetch(URL_API + "?type=cekPromo&kode=" + encodeURIComponent(kode));
+    let data = await res.json();
+    if(!data.valid){
+      info.innerHTML = data.alasan == 'kedaluwarsa'
+        ? "❌ Kode " + kode + " sudah kadaluwarsa!"
+        : "❌ Kode promo salah!";
+      info.style.color = "red";
+      promoAktif = null; updateCart(); return;
+    }
+    daftarPromo[kode] = { potongan: data.potongan };
+    promoAktif = kode;
+    info.innerHTML = "✅ Promo " + kode + " berhasil! Diskon " + data.potongan + "%";
+    info.style.color = "green";
+    updateCart();
+  }catch(e){
+    info.innerHTML = "❌ Gagal memeriksa, coba lagi!";
+    info.style.color = "red";
+  }
+}
+</script>
+  <script>
+// ===== ALUR BAYAR BARU: PILIH QRIS + KONFIRMASI + HALAMAN QR =====
+var METODE_QRIS=[
+ {nama:'QRIS 1', ket:'DANA • a.n. Movazz Store', img:'https://i.ibb.co.com/wFTZm02c/qr-ID1026665859579-18-12-26-1797567753-1797567753991.jpg'},
+ {nama:'QRIS 2', ket:'GoPay • a.n. Movazz Store', img:'https://i.ibb.co.com/Myhpmnzz/1797567786069.png'}
+];
+var metodePilih=0, timerBayar=null;
+
+function overlayBayar(isi){
+  var o=document.getElementById('overlayBayar');
+  if(!o){o=document.createElement('div');o.id='overlayBayar';
+    o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:flex-end;justify-content:center';
+    document.body.appendChild(o);}
+  o.innerHTML='<div style="background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;font-family:sans-serif">'+isi+'</div>';
+  o.style.display='flex';
+}
+function tutupOverlayBayar(){var o=document.getElementById('overlayBayar');if(o)o.style.display='none';clearInterval(timerBayar);}
+
+function hitungTotal(){
+  var awal=cart.reduce(function(a,b){return a+b.harga},0);
+  var diskon=hitungDiskon(awal);
+  return {awal:awal,diskon:diskon,total:awal-diskon};
+}
+
+function tampilKonfirmasi(){
+  var t=hitungTotal();
+  var items=cart.map(function(c){return '<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px"><span>'+c.nama+'</span><b>'+rupiah(c.harga)+'</b></div>'}).join('');
+  var metode=METODE_QRIS.map(function(m,i){
+    return '<button onclick="metodePilih='+i+';tampilKonfirmasi()" style="width:100%;text-align:left;padding:14px;margin:6px 0;border-radius:12px;border:2px solid '+(metodePilih==i?'#8822c5':'#ddd')+';background:'+(metodePilih==i?'#f5eafd':'#fff')+'"><b>'+m.nama+'</b> '+(metodePilih==i?'✅':'')+'<br><small>'+m.ket+'</small></button>';
+  }).join('');
+  overlayBayar(
+   '<h3 style="margin:0 0 4px">Konfirmasi Pembelian</h3>'
+  +'<p style="font-size:13px;color:#666;margin:0 0 12px">periksa terlebih dahulu pesanannya, lalu pilih metode bayar</p>'
+  +items
+  +'<hr style="border:none;border-top:1px dashed #ccc;margin:10px 0">'
+  +'<div style="display:flex;justify-content:space-between;font-size:14px"><span>Subtotal</span><span>'+rupiah(t.awal)+'</span></div>'
+  +(t.diskon?'<div style="display:flex;justify-content:space-between;font-size:14px;color:#16a34a"><span>Diskon '+(promoAktif||'')+'</span><span>-'+rupiah(t.diskon)+'</span></div>':'')
+  +'<div style="display:flex;justify-content:space-between;font-size:16px;margin-top:6px"><b>Total</b><b style="color:#16a34a">'+rupiah(t.total)+'</b></div>'
+  +'<p style="font-weight:800;margin:16px 0 4px">Metode Pembayaran</p>'+metode
+  +'<button onclick="tampilQR()" style="width:100%;padding:16px;margin-top:14px;border:none;border-radius:12px;background:#8822c5;color:#fff;font-weight:900;font-size:16px">BAYAR SEKARANG</button>'
+  +'<button onclick="tutupOverlayBayar()" style="width:100%;padding:12px;margin-top:8px;border:none;border-radius:12px;background:#eee;font-weight:700">Kembali</button>');
+}
+
+function sudahBayar(totalAkhir){
+  var nama=document.getElementById('namaPembeli').value;
+  var wa=document.getElementById('waPembeli').value.trim();
+  var id='TGL-'+Math.floor(1000+Math.random()*9000);
+  var item=cart.map(function(c){return c.nama}).join(', ');
+  try{fetch(URL_TULIS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'tambah',id:id,nama:nama,wa:wa,item:item,total:totalAkhir,status:0})});}catch(e){}
+  var pesan=encodeURIComponent('Halo Admin! Saya sudah bayar...\nID Pesanan: '+id+'\nNama: '+nama+'\nItem: '+item+'\nMetode: '+METODE_QRIS[metodePilih].nama+'\nTotal: '+rupiah(totalAkhir)+'\n\nBukti transfer saya kirim di bawah ini ya kak 🙏');
+  toast('Pesanan dicatat bro!\nID Pesanan lu: '+id+'\nTotal: '+rupiah(totalAkhir));
+  tutupOverlayBayar(); tutupCart();
+  cart=[]; localStorage.removeItem('movazz_troli'); updateCart();
+  window.open('https://wa.me/6283186587710?text='+pesan);
+}
+
+document.addEventListener('click',function(e){
+  if(e.target.id!='btnLangkahBayar') return;
+  e.preventDefault(); e.stopPropagation();
+  if(!sudahLogin()){toast('Login terlebih dahulu untuk checkout');bukaAkun();return;}
+  if(!cart.length) return toast('Keranjang kosong');
+  if(!document.getElementById('namaPembeli').value.trim()) return toast('Isi nama / ID game terlebih dahulu!');
+  if(!document.getElementById('waPembeli').value.trim()) return toast('Isi nomor WhatsApp terlebih dahulu!');
+  tampilKonfirmasi();
+},true);
+</script>
+  <script>
+// ===== FIX BANNER MEMBER: BALIKIN LATAR GELAP =====
+setInterval(function(){
+  var kartu=document.getElementById('bannerMemberFix');
+  if(!kartu) return;
+  kartu.style.backgroundImage=
+    'radial-gradient(circle, rgba(250,204,21,0.18) 1px, transparent 1.4px),'
+    +'linear-gradient(135deg,#111827 0%,#3b0764 70%,#581c87 100%)';
+  kartu.style.backgroundSize='18px 18px, 100% 100%';
+  kartu.style.backgroundColor='#111827';
+  kartu.style.position='relative';
+  kartu.style.zIndex='5';
+  kartu.style.margin='12px 14px 4px';
+},1000);
+</script>
+  <script>
+// ==== QRIS NOMINAL OTOMATIS DANA + GOPAY ====
+METODE_QRIS[0].img='https://i.ibb.co.com/ksR4Mt4k/qr-ID1026665859579-18-12-26-1797567753-1797567753991.jpg';
+METODE_QRIS[1].img='https://i.ibb.co.com/ymdQdxzN/null-20261218-WA0089.jpg';
+METODE_QRIS[0].payload='00020101021126570011ID.DANA.WWW011893600915303806044102090380604410303UMI51440014ID.CO.QRIS.WWW0215ID10266658595790303UMI5204594553033605802ID5920Movazz Store, Mainan6015Indragiri Hilir6105292746304E149';
+METODE_QRIS[1].payload='00020101021126610014COM.GO-JEK.WWW01189360091438821658430210G8821658430303UMI51440014ID.CO.QRIS.WWW0215ID10253709478690303UMI5204581653033605802ID5920Movazz Store, Gaming6015INDRAGIRI HILIR61052927462070703A016304445A';
+function qrCrc(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF;}}return ('0000'+c.toString(16).toUpperCase()).slice(-4);}
+function qrBikin(payload,nominal){
+ var s=payload.slice(0,-8).replace('010211','010212');
+ var a=String(nominal);
+ s=s.replace('53033605802ID','530336054'+(a.length<10?'0':'')+a.length+a+'5802ID');
+ s+='6304'; return s+qrCrc(s);
+}
+function tampilQR(){
+  var t=hitungTotal();
+  var unik=Math.floor(100+Math.random()*900);
+  var totalAkhir=t.total+unik;
+  var m=METODE_QRIS[metodePilih];
+  var sisa=30*60;
+  var qrImg='https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=16&data='+encodeURIComponent(qrBikin(m.payload,totalAkhir));
+  overlayBayar(
+   '<h3 style="margin:0 0 4px;text-align:center">Scan '+m.nama+' untuk pembayaran</h3>'
+  +'<p style="text-align:center;font-size:13px;color:#666;margin:0">'+m.ket+'</p>'
+  +'<p style="text-align:center;margin:10px 0 0">Selesaikan dalam <b id="timerBayar" style="color:#dc2626">30:00</b></p>'
+  +'<img id="qrBayarImg" src="'+qrImg+'" style="width:100%;max-width:300px;display:block;margin:14px auto;border-radius:14px">'
+  +'<p style="text-align:center;margin:0;font-size:14px">Nominal sudah terisi otomatis sejumlah</p>'
+  +'<p style="text-align:center;margin:4px 0;font-size:26px;font-weight:900;color:#16a34a">'+rupiah(totalAkhir)+'</p>'
+  +'<p style="text-align:center;font-size:12px;color:#666;margin:0">Tinggal scan dan bayar, nominalnya tidak bisa diubah. 3 digit terakhir itu kode unik agar admin mudah memeriksa pembayaran kamu</p>'
+  +'<p style="text-align:center;margin:10px 0 0"><a href="#" onclick="document.getElementById(\'qrBayarImg\').src=\''+m.img+'\';return false" style="font-size:12px;color:#8822c5">QR bermasalah? Pakai QR biasa</a></p>'
+  +'<button onclick="sudahBayar('+totalAkhir+')" style="width:100%;padding:16px;margin-top:16px;border:none;border-radius:12px;background:#16a34a;color:#fff;font-weight:900;font-size:16px">✅ SAYA SUDAH BAYAR</button>'
+  +'<button onclick="tampilKonfirmasi()" style="width:100%;padding:12px;margin-top:8px;border:none;border-radius:12px;background:#eee;font-weight:700">Ganti Metode</button>');
+  clearInterval(timerBayar);
+  timerBayar=setInterval(function(){
+    sisa--; var el=document.getElementById('timerBayar'); if(!el){clearInterval(timerBayar);return;}
+    if(sisa<=0){clearInterval(timerBayar);el.innerText='WAKTU HABIS';return;}
+    el.innerText=Math.floor(sisa/60)+':'+('0'+(sisa%60)).slice(-2);
+  },1000);
+}
+</script>
+  <script>
+// ==== DETEKSI LUNAS OTOMATIS ====
+var idPesananAktif=null, intervalCekLunas=null, pesananLunas=false, totalPesananAktif=0;
+
+var tampilQRLama=tampilQR;
+tampilQR=function(){
+  tampilQRLama();
+  pesananLunas=false;
+  var teks=document.getElementById('overlayBayar').innerText;
+  var m=teks.match(/Rp\s([\d.]+)/);
+  totalPesananAktif=m?Number(m[1].replace(/\./g,'')):0;
+  idPesananAktif='TGL-'+Math.floor(1000+Math.random()*9000);
+  var nama=document.getElementById('namaPembeli').value;
+  var wa=document.getElementById('waPembeli').value.trim();
+  var item=cart.map(function(c){return c.nama}).join(', ');
+  try{fetch(URL_TULIS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'tambah',id:idPesananAktif,nama:nama,wa:wa,item:item,total:totalPesananAktif,status:'Menunggu Bayar',totalBayar:totalPesananAktif,metode:METODE_QRIS[metodePilih].nama+' '+METODE_QRIS[metodePilih].ket})});}catch(e){}
+  clearInterval(intervalCekLunas);
+  intervalCekLunas=setInterval(cekLunas,3000);
+};
+
+async function cekLunas(){
+  if(!idPesananAktif||pesananLunas) return;
+  try{
+    var res=await fetch(URL_API+'?type=cekStatus&id='+encodeURIComponent(idPesananAktif));
+    var data=await res.json();
+    if(data.status=='Lunas'){
+            pesananLunas=true;
+      try{kirimKurangiStok();}catch(e){}
+      clearInterval(intervalCekLunas); clearInterval(timerBayar);
+      overlayBayar(
+       '<div style="text-align:center;padding:20px 0">'
+      +'<div style="font-size:64px">✅</div>'
+      +'<h3 style="margin:8px 0 4px">Pesanan Telah Dibayar!</h3>'
+      +'<p style="font-size:14px;color:#555;margin:0">ID Pesanan: <b>'+idPesananAktif+'</b><br>Total: <b>'+rupiah(totalPesananAktif)+'</b></p>'
+      +'<p style="font-size:14px;color:#555">Pembayaran kamu sudah kami terima. Silakan tunggu, item kamu sedang diproses pengiriman oleh admin 🙏</p>'
+      +'<button onclick="sudahBayar('+totalPesananAktif+')" style="width:100%;padding:16px;margin-top:14px;border:none;border-radius:12px;background:#16a34a;color:#fff;font-weight:900;font-size:16px">💬 CHAT ADMIN AGAR CEPAT DIPROSES</button>'
+      +'<button onclick="tutupOverlayBayar()" style="width:100%;padding:12px;margin-top:8px;border:none;border-radius:12px;background:#eee;font-weight:700">Tutup</button>'
+      +'</div>');
+    }
+  }catch(e){}
+}
+
+var sudahBayarLama=sudahBayar;
+sudahBayar=function(totalAkhir){
+  if(!idPesananAktif){ sudahBayarLama(totalAkhir); return; }
+  clearInterval(intervalCekLunas);
+    if(!pesananLunas){
+    try{kirimKurangiStok();}catch(e){}
+    try{fetch(URL_TULIS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:'updateStatus',id:idPesananAktif,status:'Sudah Bayar (manual)'})});}catch(e){}
+  }
+  var nama=document.getElementById('namaPembeli').value;
+  var item=cart.map(function(c){return c.nama}).join(', ');
+  var nomor=(sudahBayarLama.toString().match(/wa\.me\/(\d+)/)||[])[1]||'';
+  var pesan=encodeURIComponent('Halo Admin! Saya sudah bayar...\nID Pesanan: '+idPesananAktif+'\nNama: '+nama+'\nItem: '+item+'\nMetode: '+METODE_QRIS[metodePilih].nama+'\nTotal: '+rupiah(totalAkhir)+(pesananLunas?'\nStatus: LUNAS (terdeteksi otomatis) ✅':'\n\nBukti transfer saya kirim di bawah ini ya kak 🙏'));
+  toast('Pesanan dicatat bro!\nID Pesanan lu: '+idPesananAktif+'\nTotal: '+rupiah(totalAkhir));
+  tutupOverlayBayar(); tutupCart();
+  cart=[]; localStorage.removeItem('movazz_troli'); updateCart();
+  if(nomor) window.open('https://wa.me/'+nomor+'?text='+pesan);
+};
+</script>
+  <script>
+// ===== STEPPER BAYAR -> DIPROSES -> SELESAI =====
+(function(){
+  function stepper(tahap){
+    // tahap 1 = bayar, 2 = nunggu pembayaran masuk, 3 = selesai
+    var warna = function(n){
+      if(tahap === 3) return '#22c55e';
+      return n <= tahap ? '#ba00ff' : '#ddd';
+    };
+    var ikon = ['💳','⏳','✔'];
+    var label = ['Bayar','Diproses','Selesai'];
+    var html = '<div style="display:flex;align-items:flex-start;text-align:center;font-size:13px;padding:2px 6px 10px">';
+    for(var i=0;i<3;i++){
+      if(i>0) html += '<div style="flex:1;height:3px;background:'+(tahap===3?'#22c55e':'#ddd')+';margin-top:18px"></div>';
+      html += '<div style="flex:1">'
+        + '<div id="titikStep'+(i+1)+'" style="width:38px;height:38px;margin:auto;border-radius:50%;background:'+warna(i+1)+';color:#fff;line-height:38px;font-size:18px">'+ikon[i]+'</div>'
+        + (i+1===tahap || tahap===3 ? '<b>'+label[i]+'</b>' : label[i])
+        + '</div>';
+    }
+    html += '</div>';
+    if(tahap === 2) html += '<div style="text-align:center;font-weight:800;color:#9b00ff;margin-bottom:10px">MENUNGGU PEMBAYARAN MASUK...</div>';
+    if(tahap === 3) html += '<div style="text-align:center;font-weight:800;color:#22c55e;margin-bottom:4px"> PEMBAYARAN BERHASIL!</div>';
+    return html;
+  }
+
+  var overlayBayarAsli = overlayBayar;
+  overlayBayar = function(isi){
+    var tahap = 0;
+    if(isi.indexOf('Pesanan Telah Dibayar') >= 0) tahap = 3;
+    else if(isi.indexOf('Pembayaran') >= 0) tahap = 2;
+    else if(isi.indexOf('BAYAR SEKARANG') >= 0) tahap = 1;
+
+    overlayBayarAsli(tahap ? stepper(tahap) + isi : isi);
+
+    if(tahap === 2){
+      var t2 = document.getElementById('titikStep2');
+      if(t2) t2.animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:1200,iterations:Infinity});
+    }
+    if(tahap === 3){
+      // tombol chat admin diganti nama jadi konfirmasi pesanan
+      document.querySelectorAll('#overlayBayar button').forEach(function(b){
+        if(b.textContent.indexOf('CHAT ADMIN') >= 0){
+          b.textContent = ' KONFIRMASI PESANAN KE ADMIN';
+          b.style.background = '#9325d3';
+        }
+      });
+    }
+  };
+})();
+</script>
+  <script>
+// ===== RANGKUMAN V3: PROMO RODA + KODE UNIK + STOK + BERANDA =====
+(function(){
+  var hariIni = new Date().toDateString();
+  var kebakar = {};        // kode unik ketikan: permanen
+  var hakRoda = null;      // {kode, tanggal} dari kemenangan roda, sekali pakai
+  try { kebakar = JSON.parse(localStorage.getItem('kodeUnikKebakar') || '{}'); } catch(e){}
+  try { hakRoda = JSON.parse(localStorage.getItem('hakVoucherRoda') || 'null'); } catch(e){}
+  var promoAktif = null, sudahLunas = false, itemCheckout = [];
+
+  function simpan(){ 
+    localStorage.setItem('kodeUnikKebakar', JSON.stringify(kebakar));
+    localStorage.setItem('hakVoucherRoda', JSON.stringify(hakRoda));
+  }
+  function kodeDariInput(){
+    var inp = document.querySelectorAll('input');
+    for (var i=0;i<inp.length;i++){
+      var v = (inp[i].value||'').trim().toUpperCase();
+      if (/^[A-Z0-9]{5,}$/.test(v) && !/^\d+$/.test(v)) return v;
+    }
+    return null;
+  }
+  function bersihkanKeranjang(){
+    try {
+      Object.keys(localStorage).forEach(function(k){
+                if (/cart|keranjang|troli/i.test(k)) localStorage.removeItem(k);
+      });
+      cart.length=0;
+      if(typeof updateCart=='function')updateCart();
+    } catch(e){}
+  }
+  function pulangKeBeranda(){
+    bersihkanKeranjang();
+    sessionStorage.removeItem('pulangDariWA');
+    location.href = 'index.html';
+  }
+
+  // ---- tangkap kemenangan roda: kasih hak pakai sekali ----
+  function tangkapKemenanganRoda(){
+    document.querySelectorAll('*').forEach(function(el){
+      if (el.children.length > 3) return;
+      var teks = el.innerText || '';
+      if (!/selamat|mendapatkan|kamu dapat/i.test(teks)) return;
+      var m = teks.toUpperCase().match(/GMN[A-Z0-9]+/);
+      if (!m) return;
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return; // pop up lagi sembunyi
+      if (!hakRoda || hakRoda.kode !== m[0] || hakRoda.tanggal !== hariIni){
+        hakRoda = {kode: m[0], tanggal: hariIni};
+        simpan();
+      }
+    });
+  }
+
+  // ---- cek boleh pakai kode ini atau tidak ----
+  function bolehPakai(kode){
+    if (/^GMN/.test(kode)){
+      return (hakRoda && hakRoda.kode === kode)
+        ? {ok:true}
+        : {ok:false, pesan:'Voucher ini cuma bisa dipakai kalau dapat dari Roda Keberuntungan.'};
+    }
+    return kebakar[kode]
+      ? {ok:false, pesan:'Kode ini sudah pernah dipakai.'}
+      : {ok:true};
+  }
+
+  function catatItem(){
+    itemCheckout = [];
+    document.querySelectorAll('button').forEach(function(b){
+      if (!/^(Hapus|Eliminar|Delete)$/.test((b.textContent||'').trim())) return;
+      var el = b;
+      for (var i=0;i<5 && el.parentElement;i++) el = el.parentElement;
+      var baris = (el.innerText||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+      var nama = baris.find(function(s){ return !/^Rp/i.test(s) && s !== 'Hapus' && !/^\d+$/.test(s); });
+      var qty = 1, m = (el.innerText||'').match(/[x×]\s*(\d+)/i);
+      if (m) qty = parseInt(m[1]);
+      if (nama) itemCheckout.push({nama:nama, qty:qty});
+    });
+    if (itemCheckout.length) localStorage.setItem('itemCheckoutTerakhir', JSON.stringify(itemCheckout));
+  }
+
+  function kurangiStok(idPesanan){
+    var sudah = {};
+    try { sudah = JSON.parse(localStorage.getItem('stokSudahDikurangi') || '{}'); } catch(e){}
+    if (idPesanan && sudah[idPesanan]) return;
+    var items = itemCheckout;
+    if (!items.length){
+      try { items = JSON.parse(localStorage.getItem('itemCheckoutTerakhir') || '[]'); } catch(e){}
+    }
+    var kurang = {};
+    try { kurang = JSON.parse(localStorage.getItem('stokBerkurang') || '{}'); } catch(e){}
+    items.forEach(function(it){ kurang[it.nama] = (kurang[it.nama]||0) + it.qty; });
+    localStorage.setItem('stokBerkurang', JSON.stringify(kurang));
+    if (idPesanan){ sudah[idPesanan] = 1; localStorage.setItem('stokSudahDikurangi', JSON.stringify(sudah)); }
+    terapkanStok();
+  }
+
+  function terapkanStok(){
+    var kurang = {};
+    try { kurang = JSON.parse(localStorage.getItem('stokBerkurang') || '{}'); } catch(e){}
+    Object.keys(kurang).forEach(function(nama){
+      document.querySelectorAll('*').forEach(function(el){
+        if (el.children.length || el.dataset.stokDiatur) return;
+        var m = (el.textContent||'').match(/stok[:\s]*(\d+)/i);
+        if (!m) return;
+        var wadah = el, ketemu = false;
+        for (var i=0;i<6 && wadah.parentElement;i++){
+          wadah = wadah.parentElement;
+          if ((wadah.innerText||'').indexOf(nama) >= 0){ ketemu = true; break; }
+        }
+        if (!ketemu) return;
+        var sisa = Math.max(0, parseInt(m[1]) - kurang[nama]);
+        el.textContent = el.textContent.replace(/stok[:\s]*\d+/i, 'Stok: ' + sisa);
+        el.dataset.stokDiatur = '1';
+      });
+    });
+  }
+
+  new MutationObserver(function(){
+    tangkapKemenanganRoda();
+    if (sudahLunas) return;
+    var teks = document.body.innerText || '';
+    if (/PEMBAYARAN BERHASIL|Pesanan Telah Dibayar/i.test(teks)){
+      sudahLunas = true;
+      var m = teks.match(/ID Pesanan:\s*(\S+)/i);
+      kurangiStok(m ? m[1] : null);
+      bersihkanKeranjang();
+    }
+  }).observe(document.body, {childList:true, subtree:true});
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('button, a, .voucher, [class*=voucher], [class*=promo]');
+    var teks = t ? (t.textContent||'').trim().toUpperCase() : '';
+
+    if (teks === 'PAKAI'){
+      var kode = kodeDariInput();
+      if (!kode) return;
+            if (promoAktif && promoAktif !== kode){
+        e.preventDefault(); e.stopPropagation();
+        alert('Satu checkout cuma boleh satu promo');
+        return;
+      }
+      var cek = bolehPakai(kode);
+      if (!cek.ok){
+        e.preventDefault(); e.stopPropagation();
+        alert(cek.pesan);
+        return;
+      }
+      promoAktif = kode;
+    }
+
+    // chip voucher di checkout: sama aturannya, bukan jalan pintas
+    if (/^[A-Z0-9]{6,}$/.test(teks) && t && t.tagName !== 'BUTTON'){
+            if (promoAktif && promoAktif !== teks){
+        e.preventDefault(); e.stopPropagation();
+        alert('Satu checkout cuma boleh satu promo');
+        return;
+      }
+      var cek2 = bolehPakai(teks);
+      if (!cek2.ok){
+        e.preventDefault(); e.stopPropagation();
+        alert(cek2.pesan);
+        return;
+      }
+      promoAktif = teks;
+    }
+
+    if (teks.indexOf('LANJUT BAYAR') >= 0){
+      catatItem();
+      var kb = promoAktif || kodeDariInput();
+      if (kb){
+        if (/^GMN/.test(kb)) hakRoda = null;   // hak roda hangus sekali pakai
+        else kebakar[kb] = hariIni;            // kode unik diblokir permanen
+        simpan();
+      }
+    }
+
+    if (!sudahLunas) return;
+    if (teks.indexOf('KONFIRMASI PESANAN') >= 0){
+      sessionStorage.setItem('pulangDariWA', '1');
+      return;
+    }
+    if (teks === 'TUTUP'){
+      e.preventDefault(); e.stopPropagation();
+      pulangKeBeranda();
+      return;
+    }
+    if (e.target === document.body || /overlay|modal|backdrop/i.test(e.target.className||'')){
+      pulangKeBeranda();
+    }
+  }, true);
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && sessionStorage.getItem('pulangDariWA')) pulangKeBeranda();
+  });
+  window.addEventListener('pageshow', function(){
+    if (sessionStorage.getItem('pulangDariWA')) pulangKeBeranda();
+  });
+
+  terapkanStok();
+  setTimeout(terapkanStok, 800);
+})();
+</script>
+  <script>
+// ===== BAKAR KODE VOUCHER KETIKAN (GLOBAL) V2 =====
+(function(){
+  var API = 'https://firestore.googleapis.com/v1/projects/movazz-store/databases/(default)/documents/kodeKebakar';
+  var lolos = null;
+  var sudahLunas = false;
+  var kodePending = localStorage.getItem('kodePendingBakar') || '';
+
+  function inputKode(){
+    var semua = document.querySelectorAll('input');
+    for (var i=0;i<semua.length;i++){
+      var ph = (semua[i].placeholder||'').toLowerCase();
+      if (/voucher|promo|kode/.test(ph)) return semua[i];
+    }
+    for (var j=0;j<semua.length;j++){
+      var v = (semua[j].value||'').trim().toUpperCase();
+      if (/^[A-Z0-9]{5,}$/.test(v) && !/^\d+$/.test(v)) return semua[j];
+    }
+    return null;
+  }
+  function ambilKode(){
+    var inp = inputKode();
+    return inp ? inp.value.trim().toUpperCase() : '';
+  }
+  async function sudahKebakar(kode){
+    try {
+      var r = await fetch(API + '/' + encodeURIComponent(kode));
+      return r.status === 200;
+    } catch(e){ return false; }
+  }
+  function bakarPending(){
+    if (!kodePending) return;
+    var kode = kodePending;
+    kodePending = '';
+    localStorage.removeItem('kodePendingBakar');
+    fetch(API + '?documentId=' + encodeURIComponent(kode), {
+      method: 'POST',
+      keepalive: true,
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({fields:{tanggal:{stringValue:new Date().toISOString()}}})
+    }).catch(function(){});
+  }
+
+  // tandai kalo pembayaran udah berhasil
+  new MutationObserver(function(){
+    if (/PEMBAYARAN BERHASIL|Pesanan Telah Dibayar/i.test(document.body.innerText || '')){
+      sudahLunas = true;
+    }
+  }).observe(document.body, {childList:true, subtree:true});
+
+  document.addEventListener('click', async function(e){
+    var t = e.target.closest('button, a');
+    if (!t) return;
+    var teks = (t.textContent||'').trim().toUpperCase();
+
+    if (teks === 'PAKAI'){
+      var kode = ambilKode();
+      if (!kode || /^GMN/.test(kode)) return;
+      if (lolos === kode){ lolos = null; return; }
+      e.preventDefault(); e.stopPropagation();
+      if (await sudahKebakar(kode)){
+        toast('Kode ini sudah pernah dipakai.');
+        var inp = inputKode(); if (inp) inp.value = '';
+        return;
+      }
+      lolos = kode;
+      t.click();
+    }
+
+    if (teks.indexOf('LANJUT BAYAR') >= 0){
+      var kb = ambilKode();
+      if (kb && !/^GMN/.test(kb)){
+        kodePending = kb; // dicatet dulu, belum dibakar
+        localStorage.setItem('kodePendingBakar', kb);
+      }
+    }
+
+    // udah lunas + chat WA / tutup checkout = bakar sekarang
+    if (sudahLunas && (teks.indexOf('KONFIRMASI PESANAN') >= 0 || teks === 'TUTUP')){
+      bakarPending();
+    }
+  }, true);
+
+  // udah lunas terus halaman ditutup langsung = tetep kebakar
+  window.addEventListener('pagehide', function(){
+    if (sudahLunas) bakarPending();
+  });
+})();
+</script>
+  <script>
+// ===== TOAST TUNGGAL: NUTUPIN TOAST V2 + V3 =====
+(function(){
+  var toastAsli = toast;
+  var terakhir = '', waktuTerakhir = 0;
+
+  toast = function(pesan){
+    var teks = String(pesan);
+    // samain teks kode gak fresh dari V2 dan V3
+    if (teks.indexOf('sudah pernah dipakai') >= 0)
+      teks = 'Kode sudah tidak bisa digunakan';
+    // toast yang sama dalam 2 detik = tahan, jangan tampil dobel
+    var sekarang = Date.now();
+    if (teks === terakhir && sekarang - waktuTerakhir < 2000) return;
+    terakhir = teks; waktuTerakhir = sekarang;
+    toastAsli(teks);
+  };
+
+  // kode fresh berhasil: infoPromo hijau -> toast berhasil
+  var info = document.getElementById('infoPromo');
+  if (info){
+    new MutationObserver(function(){
+      if (info.textContent.indexOf('berhasil') >= 0)
+        toast('Kode berhasil digunakan');
+    }).observe(info, {childList:true, characterData:true, subtree:true});
+  }
+  // semua alert lama dialihkan ke toast tunggal
+  window.alert = function(pesan){ toast(pesan); };
+})();
+</script>
+  <script>
+// ===== TOMBOL PAKAI: SEMBUNYI KALO VOUCHER UDAH KEPAKAI =====
+setInterval(function(){
+  var inp = document.getElementById('inputPromo');
+  var info = document.getElementById('infoPromo');
+  if (!inp || !info) return;
+  var tombol = null;
+  document.querySelectorAll('button').forEach(function(b){
+   if (/^(Pakai|Usar|Apply)$/.test((b.textContent||'').trim())) tombol = b;
+  });
+  if (!tombol) return;
+  var m = info.textContent.match(/Promo ([A-Z0-9]+) berhasil/);
+  var kodeAktif = m ? m[1] : null;
+  var isiInput = inp.value.trim().toUpperCase();
+  // voucher udah kepakai dan isi input masih kode itu = sembunyiin
+  // user ngetik kode lain = muncul lagi
+  tombol.style.display = (kodeAktif && isiInput === kodeAktif) ? 'none' : '';
+}, 700);
+</script>
+  <script>
+// ===== KODE RODA: PISAH DARI KODE UNIK =====
+var KODE_RODA = ['HVGTR39','GMNVT29','KGKAH74','TMVCY74','OKZXCY45'];
+setInterval(function(){
+  // jangan sampe kode roda kebakar global gara-gara blok V2
+  var pending = localStorage.getItem('kodePendingBakar');
+  if (pending && KODE_RODA.indexOf(pending) >= 0)
+    localStorage.removeItem('kodePendingBakar');
+  // jangan sampe kode roda kebakar lokal gara-gara blok V3
+  try {
+    var kb = JSON.parse(localStorage.getItem('kodeUnikKebakar') || '{}');
+    var berubah = false;
+    KODE_RODA.forEach(function(k){ if (kb[k]){ delete kb[k]; berubah = true; } });
+    if (berubah) localStorage.setItem('kodeUnikKebakar', JSON.stringify(kb));
+  } catch(e){}
+}, 500);
+</script>
+  <script>
+// ===== KODE RODA TAHAP 2: HAK PER AKUN =====
+(function(){
+  var API_HAK = 'https://firestore.googleapis.com/v1/projects/movazz-store/databases/(default)/documents/hakRoda';
+  function waAkun(){
+    if (!sudahLogin()) return '';
+    return String(akunTersimpan().wa || '').replace(/\D/g,'');
+  }
+  function idHak(kode){ return waAkun() + '_' + kode; }
+  function setHak(kode, status){
+    if (!waAkun()) return;
+    fetch(API_HAK + '/' + encodeURIComponent(idHak(kode)), {
+      method: 'PATCH',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({fields:{
+        wa:{stringValue:waAkun()},
+        kode:{stringValue:kode},
+        status:{stringValue:status}
+      }})
+    }).catch(function(){});
+  }
+
+  // menang roda = hak hidup buat akun ini, sekali catat per hari spin
+  setInterval(function(){
+    var el = document.getElementById('hasilRoda');
+    if (!el || !waAkun()) return;
+    var m = el.innerText.match(/[A-Z]{5,}\d{2}/);
+    if (!m || KODE_RODA.indexOf(m[0]) < 0) return;
+    var kunci = waAkun() + '_' + m[0] + '_' + (localStorage.getItem('rodaTerakhir') || '');
+    if (localStorage.getItem('hakRodaDicatat') === kunci) return;
+    localStorage.setItem('hakRodaDicatat', kunci);
+    setHak(m[0], 'hidup');
+  }, 1000);
+
+  // pakai kode roda = cek hak akun ini dulu
+  var cekPromoSebelumRoda = cekPromo;
+  cekPromo = async function(){
+    var kode = document.getElementById('inputPromo').value.trim().toUpperCase();
+    if (KODE_RODA.indexOf(kode) < 0) return cekPromoSebelumRoda();
+    var info = document.getElementById('infoPromo');
+    if (!waAkun()){
+      info.innerHTML = '❌ Masuk terlebih dahulu untuk pakai voucher roda!';
+      info.style.color = 'red'; return;
+    }
+    info.innerHTML = '⏳ Memeriksa voucher Anda...'; info.style.color = '';
+    try {
+      var r = await fetch(API_HAK + '/' + encodeURIComponent(idHak(kode)));
+      var d = await r.json();
+      var hidup = r.status === 200 && d.fields && d.fields.status
+        && d.fields.status.stringValue === 'hidup';
+      if (!hidup){
+        info.innerHTML = '❌ Voucher ini bukan punya akun kamu, putar terlebih dahulu!';
+        info.style.color = 'red';
+        promoAktif = null; updateCart(); return;
+      }
+      cekPromoSebelumRoda();
+    } catch(e){
+      info.innerHTML = '❌ Gagal memeriksa, coba lagi!';
+      info.style.color = 'red';
+    }
+  };
+
+  // checkout berhasil pake kode roda = hak mati
+  var toastSebelumRoda = toast;
+    var hakSudahDimatikan = '';
+  function matikanHak(){
+    if (promoAktif && KODE_RODA.indexOf(promoAktif) >= 0
+        && hakSudahDimatikan !== promoAktif + waAkun()){
+      hakSudahDimatikan = promoAktif + waAkun();
+      setHak(promoAktif, 'mati');
+    }
+  }
+  toast = function(msg){
+    if (/TGL-\d+|PEMBAYARAN BERHASIL/i.test(String(msg))) matikanHak();
+    toastSebelumRoda(msg);
+  };
+  new MutationObserver(function(){
+    if (/PEMBAYARAN BERHASIL/i.test(document.body.innerText || '')) matikanHak();
+  }).observe(document.body, {childList:true, subtree:true, characterData:true});
+})();
+</script>
+  <script>
+// ===== STOK: KURANGI OTOMATIS PAS CHECKOUT SELESAI =====
+var URL_STOK = 'https://script.google.com/macros/s/AKfycbyZHueih6gu0SIEN0bjEnYC_SRqZIy6tY_Lxqm0f9g6WqnNfvPED8zvDIJ151NlHrGKKA/exec';
+var stokTerakhirKirim = '';
+var stokWaktuKirim = 0;
+
+function ambilItemKeranjang() {
+  var hasil = [];
+  cart.forEach(function(c){ if(hasil.indexOf(c.nama)<0) hasil.push(c.nama); });
+  if (!hasil.length) {
+    try {
+      JSON.parse(localStorage.getItem('itemCheckoutTerakhir') || '[]').forEach(function(it){
+        var nama = String(it.nama || '').replace(/^\[KD[^\]]*\]\s*/i, '');
+        if (nama && hasil.indexOf(nama) < 0) hasil.push(nama);
+      });
+    } catch(e) {}
+  }
+  return hasil;
+}
+
+function kirimKurangiStok() {
+  var items = ambilItemKeranjang();
+  if (!items.length) return;
+  var tanda = items.join('|');
+  if (tanda === stokTerakhirKirim && Date.now() - stokWaktuKirim < 60000) return;
+  stokTerakhirKirim = tanda;
+  stokWaktuKirim = Date.now();
+  fetch(URL_STOK, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ items: items })
+  }).catch(function(){});
+}
+
+new MutationObserver(function() {
+  var teks = document.body.innerText.toLowerCase();
+    if (teks.indexOf('pembayaran berhasil') >= 0 ||
+      teks.indexOf('pembayaran sukses') >= 0 ||
+      teks.indexOf('checkout berhasil') >= 0 ||
+      teks.indexOf('pesanan selesai') >= 0 ||
+      teks.indexOf('order recorded') >= 0 ||
+      teks.indexOf('pesanan dicatat') >= 0) {
+    kirimKurangiStok();
+  }
+}).observe(document.body, { childList: true, subtree: true, characterData: true });
+</script>
+  <script>
+// ===== KODE RODA TAHAP 3: BEBASIN DARI BLOK LAMA + CHIP BERSIH =====
+(function(){
+  var API_HAK3 = 'https://firestore.googleapis.com/v1/projects/movazz-store/databases/(default)/documents/hakRoda';
+  function wa3(){
+    if (!sudahLogin()) return '';
+    return String(akunTersimpan().wa || '').replace(/\D/g,'');
+  }
+
+  // 1) catatan "terpakai hari ini" buat kode roda dibersihin terus
+  setInterval(function(){
+    try {
+      var t = JSON.parse(localStorage.getItem('movazzVoucherTerpakai') || '[]');
+      var sisa = t.filter(function(v){ return KODE_RODA.indexOf(v.kode) < 0; });
+      if (sisa.length !== t.length)
+        localStorage.setItem('movazzVoucherTerpakai', JSON.stringify(sisa));
+    } catch(e){}
+  }, 500);
+
+  // 2) tombol Pakai + kode roda: jangan lewat V2/V3, langsung cek hak tahap 2
+  window.addEventListener('click', function(e){
+    var t = e.target.closest('button, a');
+    if (!t || !/^(PAKAI|USAR|APPLY)$/.test((t.textContent||'').trim().toUpperCase())) return;
+    var kode = document.getElementById('inputPromo').value.trim().toUpperCase();
+    if (KODE_RODA.indexOf(kode) < 0) return;
+    e.preventDefault(); e.stopPropagation();
+    cekPromo();
+  }, true);
+  // 3) chip kode roda cuma tampil kalo hak akun ini hidup
+  var cacheHak = {};
+  setInterval(function(){
+    var wadah = document.getElementById('wadahVoucher');
+    if (!wadah) return;
+    wadah.querySelectorAll('button').forEach(function(b){
+      var m = b.textContent.toUpperCase().match(/[A-Z]{5,}\d{2}/);
+      if (!m || KODE_RODA.indexOf(m[0]) < 0) return;
+      var kode = m[0], wa = wa3();
+      if (!wa){ b.style.display = 'none'; return; }
+      var kunci = wa + '_' + kode;
+      if (cacheHak[kunci] === undefined){
+        cacheHak[kunci] = 'cek';
+        fetch(API_HAK3 + '/' + encodeURIComponent(kunci))
+          .then(function(r){ return r.json().then(function(d){ return {s:r.status, d:d}; }); })
+          .then(function(x){
+            cacheHak[kunci] = (x.s === 200 && x.d.fields && x.d.fields.status
+              && x.d.fields.status.stringValue === 'hidup');
+          })
+          .catch(function(){ cacheHak[kunci] = undefined; });
+      }
+      b.style.display = (cacheHak[kunci] === true) ? '' : 'none';
+    });
+  }, 700);
+})();
+</script>
+  <script>
+// ===== KODE RODA TAHAP 5: HAK PINDAH KE SHEET =====
+(function(){
+  var URL_HAK = 'https://script.google.com/macros/s/AKfycbz5S-Z1vYPTv0PRrGhEdyzKoUoiD196w-bHCOfBvxG-kvz601qq4233pW9K2I4jp8RLxA/exec';
+  var fetchAsli = window.fetch;
+  function keSheet(aksi, wa, kode){
+    return fetchAsli(URL_HAK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ aksi: aksi, wa: wa, kode: kode })
+    }).then(function(r){ return r.json(); }).catch(function(){ return { ok:false }; });
+  }
+  window.fetch = function(url, opsi){
+    var u = String(url && url.url ? url.url : url);
+    if (u.indexOf('/hakRoda/') < 0) return fetchAsli.apply(this, arguments);
+    var dokumen = decodeURIComponent(u.split('/hakRoda/')[1].split('?')[0]);
+    var pisah = dokumen.lastIndexOf('_');
+    var wa = dokumen.slice(0, pisah), kode = dokumen.slice(pisah + 1);
+    var metode = ((opsi && opsi.method) || 'GET').toUpperCase();
+    if (metode === 'GET'){
+      return keSheet('cek', wa, kode).then(function(hasil){
+        return new Response(JSON.stringify({
+          fields: { status: { stringValue: hasil.hidup ? 'hidup' : 'mati' } }
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      });
+    }
+    var status = 'hidup';
+    try { status = JSON.parse(opsi.body).fields.status.stringValue; } catch(e){}
+    return keSheet(status === 'mati' ? 'pakai' : 'catat', wa, kode).then(function(){
+      return new Response(JSON.stringify({ fields: { status: { stringValue: status } } }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } });
+    });
+  };
+})();
+</script>
+  <style>
+/* FIX PANEL KERANJANG KEJEPIT */
+#modalCart{align-items:flex-end;justify-content:center}
+#modalCart .modal-box{width:100%!important;max-width:500px;flex:0 0 auto;margin:0 auto;box-sizing:border-box}
+#btnLangkahBayar{width:100%!important;display:block;box-sizing:border-box}
+#modalCart .qris-box{display:none}
+</style>
+  <script>
+(function(){
+function svg(p){return '<svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.2em;display:inline-block">'+p+'</svg>';}
+var P={
+'🎡':svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.6 5.6l4.6 4.6M13.8 13.8l4.6 4.6M18.4 5.6l-4.6 4.6M10.2 13.8l-4.6 4.6"/>'),
+'🛒':svg('<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/>'),
+'📷':svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
+'🔍':svg('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
+'💡':svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>'),
+'✅':svg('<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'),
+'✔':svg('<path d="M4 12.5l5 5L20 6.5"/>'),
+'⚠':svg('<path d="M12 3L2.5 20h19z"/><path d="M12 10v4M12 17.5v.1"/>'),
+'🔄':svg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/>'),
+'❌':svg('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'),
+'🎉':svg('<path d="M4 20L7 10l7 7z"/><path d="M15 4v3M19 6l-2 2M20 12h-3"/>'),
+'🔴':'<span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#dc2626;vertical-align:middle"></span>',
+'🟢':'<span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#16a34a;vertical-align:middle"></span>',
+'⏱':svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),
+'⏳':svg('<path d="M6 3h12M6 21h12M7 3v5l5 4 5-4V3M7 21v-5l5-4 5 4v5"/>'),
+'📦':svg('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
+'🆔':svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 17c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h5M14 14h5"/>'),
+'💬':svg('<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/>'),
+'🏠':svg('<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'),
+'🗂':svg('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'),
+'👤':svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>'),
+'🎟':svg('<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13 6v2M13 11v2M13 16v2"/>'),
+'📱':svg('<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>'),
+'🧾':svg('<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>'),
+'👁':svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+'👑':svg('<path d="M3 18h18M4 18L3 8l5.5 4L12 5l3.5 7L21 8l-1 10z"/>'),
+'🔥':svg('<path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 1.5 2.5 3 3-.5-2.5 0-5 0-7z"/>'),
+'🔒':svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+'🙏':'',
+'💳':svg('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'),
+'⬜':svg('<rect x="5" y="5" width="14" height="14" rx="3"/>'),
+'🇮🇩':'<span style="display:inline-block;width:1.2em;height:.85em;border:1px solid #ccc;vertical-align:-0.1em;background:linear-gradient(#e11d48 50%,#fff 50%)"></span>',
+'🇺🇸':'<span style="display:inline-block;width:1.2em;height:.85em;border-radius:2px;vertical-align:-.1em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);background:linear-gradient(#c8102e,#c8102e) center/100% 20% no-repeat,linear-gradient(#c8102e,#c8102e) center/16% 100% no-repeat,linear-gradient(#fff,#fff) center/100% 34% no-repeat,linear-gradient(#fff,#fff) center/28% 100% no-repeat,linear-gradient(to top right,transparent 44%,#c8102e 44% 50%,#fff 50% 58%,transparent 58%),linear-gradient(to bottom right,transparent 44%,#c8102e 44% 50%,#fff 50% 58%,transparent 58%),#012169"></span>',
+'🇪🇸':'<span style="display:inline-block;width:1.2em;height:.85em;border-radius:2px;vertical-align:-.1em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);background:linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)"></span>',
+'❤':'<svg viewBox="0 0 24 24" fill="#e11d48" style="width:1em;height:1em;vertical-align:-0.12em"><path d="M12 21s-7.5-4.7-10-9C.4 8.9 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.3 5 18.3 5c3.4 0 5.3 3.9 3.7 7-2.5 4.3-10 9-10 9z" transform="scale(0.92) translate(1,0)"/></svg>',
+'🤍':svg('<path d="M12 20.5s-7-4.4-9.3-8.4C1.2 9.2 3 5.5 6.2 5.5c1.9 0 3.2 1 4 2.2h3.6c.8-1.2 2.1-2.2 4-2.2 3.2 0 5 3.7 3.5 6.6C19 16.1 12 20.5 12 20.5z"/>'),
+'🚪':svg('<path d="M13 4h6v16h-6"/><path d="M3 12h11M10 8l4 4-4 4"/>'),
+'🌐':svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>'),
+'☰':svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+'✕':svg('<path d="M6 6l12 12M18 6L6 18"/>')
+};
+var kunci=Object.keys(P);
+function ganti(node){
+ if(!node||node.nodeType!==1)return;
+ if(['SCRIPT','STYLE','TEXTAREA','INPUT'].indexOf(node.tagName)>=0)return;
+ var jalan=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+ var daftar=[];
+ while(jalan.nextNode())daftar.push(jalan.currentNode);
+ daftar.forEach(function(t){
+  var s=t.nodeValue.replace(/️/g,'');
+  if(!kunci.some(function(k){return s.indexOf(k)>=0;}))return;
+  var span=document.createElement('span');
+  var html=s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  kunci.forEach(function(k){html=html.split(k).join(P[k]);});
+  span.innerHTML=html;
+  t.parentNode.replaceChild(span,t);
+ });
+}
+ganti(document.body);
+new MutationObserver(function(ms){
+ ms.forEach(function(m){
+  m.addedNodes.forEach(function(n){ganti(n.nodeType===1?n:n.parentNode);});
+  if(m.type==='characterData')ganti(m.target.parentNode);
+ });
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<style>
+.grid{grid-template-columns:1fr 1fr 1fr!important;gap:8px!important;padding:0 10px!important}
+.card{border-radius:12px!important}
+.card .img{height:82px!important}
+.card .info{padding:8px!important}
+.card .info h3{font-size:12px!important;min-height:30px!important}
+.card .info .harga-coret{font-size:10px!important}
+.card .info .harga{font-size:13px!important}
+.card .info .terjual{font-size:10px!important}
+.card .info button{padding:8px 4px!important;font-size:11px!important;border-radius:8px!important}
+.diskon{font-size:10px!important;padding:3px 6px!important}
+.game-tag{background:#facc15!important;color:#111!important;font-weight:900;font-size:10px!important;padding:3px 6px!important}
+#barServer{position:sticky;top:112px;z-index:15;display:flex;gap:8px;align-items:flex-start;padding:8px 10px;background:rgba(45,13,76,.97)}
+#barServer .filter{flex:1;padding:0!important}
+#barServer .filter button{padding:10px 14px!important;font-size:13px!important;flex-shrink:0}
+#wadahServer{position:relative;flex-shrink:0}
+#btnServer{background:#111827;color:#fff;border:2px solid #facc15;padding:9px 12px;border-radius:25px;font-weight:900;font-size:13px;white-space:nowrap}
+#menuServer{display:none;position:absolute;top:48px;left:0;width:230px;background:#fff;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,.35);overflow:hidden;z-index:60}
+#menuServer button{display:block;width:100%;text-align:left;padding:12px 14px;background:#fff;border-bottom:1px solid #eee;font-size:14px}
+#menuServer button.aktif{background:#f5eafd;font-weight:900}
+#menuServer button.mati{color:#aaa}
+#menuServer small{display:block;color:#888;font-size:11px;margin-top:2px}
+#panahServer{position:absolute;top:52px;left:8px;background:#facc15;color:#111;font-weight:900;font-size:12px;padding:8px 10px;border-radius:10px;white-space:nowrap;z-index:55;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:goyangServer 1s infinite alternate}
+#panahServer:before{content:'';position:absolute;top:-7px;left:26px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #facc15}
+@keyframes goyangServer{from{transform:translateY(0)}to{transform:translateY(5px)}}
+</style>
+<script>
+// ===== TAHAP 1: SERVER KD + DROPDOWN + 3 KOLOM =====
+(function(){
+var DAFTAR=[
+ {kd:'KD 1945',info:'Indonesia • QRIS',aktif:true},
+ {kd:'KD 1092',info:'English • Revolut',aktif:true},
+ {kd:'KD 3888',info:'Indonesia • QRIS',aktif:true},
+ {kd:'KD 3889',info:'Segera Hadir',aktif:false},
+ {kd:'KD 2924',info:'Segera Hadir',aktif:false}
+];
+var URUT={'KD 1945':1,'KD 1092':2,'KD 3888':3,'KD 3889':4,'KD 2924':5};
+var serverPilih=localStorage.getItem('movazz_server')||'';
+var pernahPilih=localStorage.getItem('movazz_pernah_pilih_server')==='1';
+
+var filterBtn=document.getElementById('filterBtn');
+var bar=document.createElement('div');bar.id='barServer';
+filterBtn.parentNode.insertBefore(bar,filterBtn);
+var wadah=document.createElement('div');wadah.id='wadahServer';
+wadah.innerHTML='<button id="btnServer"></button><div id="menuServer"></div><div id="panahServer">Pilih server kamu di sini</div>';
+bar.appendChild(wadah);bar.appendChild(filterBtn);
+var btn=document.getElementById('btnServer'),menu=document.getElementById('menuServer'),panah=document.getElementById('panahServer');
+
+function gambarTombol(){
+ btn.textContent='Server: '+(serverPilih||'Semua')+' ▾';
+ panah.style.display=pernahPilih?'none':'block';
+ var isi='<button data-kd="" class="'+(!serverPilih?'aktif':'')+'">Semua Server<small>Lihat semua produk dan harga</small></button>';
+ DAFTAR.forEach(function(s){
+  isi+='<button data-kd="'+s.kd+'" class="'+(serverPilih===s.kd?'aktif':'')+(s.aktif?'':' mati')+'">'+s.kd+(serverPilih===s.kd?' ✓':'')+'<small>'+s.info+'</small></button>';
+ });
+ menu.innerHTML=isi;
+ [].slice.call(menu.querySelectorAll('button')).forEach(function(b){
+  b.onclick=function(){
+   var kd=b.dataset.kd;
+   var data=DAFTAR.filter(function(s){return s.kd===kd})[0];
+   if(data&&!data.aktif){toast(kd+' segera hadir');return;}
+   serverPilih=kd;pernahPilih=true;
+   localStorage.setItem('movazz_server',kd);
+   localStorage.setItem('movazz_pernah_pilih_server','1');
+   menu.style.display='none';gambarTombol();render();
+  };
+ });
+}
+btn.onclick=function(e){e.stopPropagation();menu.style.display=menu.style.display==='block'?'none':'block';};
+document.addEventListener('click',function(){menu.style.display='none';});
+
+render=function(){
+ var q=document.getElementById('search').value.toLowerCase();
+ var list=products.filter(function(p){
+  return (filterAktif==='Semua'||p.game===filterAktif)
+   &&(!serverPilih||(p.server||'KD 1945')===serverPilih)
+   &&p.nama.toLowerCase().includes(q);
+ });
+ list.sort(function(a,b){return (URUT[a.server]||9)-(URUT[b.server]||9);});
+ document.getElementById('countText').innerText='Menampilkan '+list.length+' item • '+(serverPilih||'Semua Server')+' • '+(filterAktif==='Semua'?'Semua Kategori':filterAktif);
+ document.getElementById('list').innerHTML=list.map(function(p){
+  var disc=p.asli>p.harga?Math.round((1-p.harga/p.asli)*100):0;
+  var idx=products.indexOf(p);
+  return '<div class="card"><div class="img"><img src="'+(IMG[p.game]||IMG.FOOD)+'">'
+   +(disc?'<span class="diskon">-'+disc+'%</span>':'')
+   +'<span class="game-tag">'+(p.server||'KD 1945')+'</span></div>'
+   +'<div class="info"><h3>'+p.nama+'</h3><div class="harga-coret">'+rupiah(p.asli)+'</div>'
+   +'<div class="harga">'+rupiah(p.harga)+'</div>'
+   +'<div class="terjual">Terjual '+formatTerjual(p.terjual)+' • '+(p.stok>=999?'Stok tersedia':p.stok>0?'Sisa stok '+p.stok:'Stok habis')+'</div>'
+   +'<button '+(p.stok===0?'disabled style="background:#ccc"':'')+' onclick="tambah('+idx+')">'+(p.stok===0?'Habis':'+ Keranjang')+'</button></div></div>';
+ }).join('');
+};
+
+tambah=function(i){
+ if(!sudahLogin()){
+  var b=document.getElementById('mvBox2'); if(b)b.parentNode.style.display='none';
+  var d=document.getElementById('mvDetailBox'); if(d)d.parentNode.style.display='none';
+  document.body.style.overflow='';
+  toast('Silakan masuk atau daftar akun terlebih dahulu');
+  bukaAkun();
+  return;
+ }
+ var p=products[i],kd=p.server||'KD 1945';
+ var serverCart=cart.length?(cart[0].server||'KD 1945'):'';
+ if(serverCart&&serverCart!==kd){
+  if(!confirm('Keranjang kamu berisi item '+serverCart+'. Ganti ke '+kd+'? Item sebelumnya akan dihapus.'))return;
+  cart.length=0;
+ }
+ var diCart=cart.filter(function(c){return c.nama===p.nama&&(c.server||'KD 1945')===kd;}).length;
+ if(diCart>=p.stok)return toast('Maaf stok '+p.nama+' '+kd+' saat ini hanya tersisa '+p.stok+' kali pembelian saja');
+ cart.push(p);updateCart();
+ if(!serverPilih){
+  serverPilih=kd;pernahPilih=true;
+  localStorage.setItem('movazz_server',kd);
+  localStorage.setItem('movazz_pernah_pilih_server','1');
+  gambarTombol();render();
+  toast(p.nama+' masuk keranjang • Server '+kd+' dipilih');
+ }else{
+  toast(p.nama+' masuk keranjang');
+ }
+};
+
+fetch(URL_PRODUK).then(function(r){return r.text();}).then(function(t){
+ var rows=parseCSV(t),hasil=[];
+ for(var i=1;i<rows.length;i++){
+  if(!rows[i][0])continue;
+  var game=(rows[i][1]||'FOOD').toUpperCase().replace(/\s/g,'');
+  ['FOOD','WOOD','STONE','GOLD','FWSG','MIX'].forEach(function(k){if(game.includes(k))game=k;});
+  var angka=String(rows[i][8]||'').replace(/[^0-9]/g,'');
+  hasil.push({
+   nama:rows[i][0],game:game,
+   asli:parseInt(String(rows[i][2]||'0').replace(/[^0-9]/g,''))||0,
+   harga:parseInt(String(rows[i][3]||'0').replace(/[^0-9]/g,''))||0,
+   terjual:parseInt(String(rows[i][4]||'0').replace(/[^0-9]/g,''))||0,
+   stok:(rows[i][5]===''||rows[i][5]==null)?999:(parseInt(String(rows[i][5]).replace(/[^0-9]/g,''))||0),
+   server:angka?'KD '+angka:'KD 1945'
+  });
+ }
+ if(hasil.length){products.length=0;hasil.forEach(function(p){products.push(p);});}
+ gambarTombol();render();
+}).catch(function(){gambarTombol();render();});
+gambarTombol();render();
+})();
+</script>  
+ <style>
+.grid{min-height:0!important;align-content:start!important}
+.card{align-self:start!important}
+.card .info .terjual{font-size:7px!important;white-space:nowrap}
+</style> 
+  <style>
+#btnServer{border-color:#a855f7!important;background:#2d0d4c!important}
+.game-tag{background:#7c3aed!important;color:#fff!important;font-size:8px!important;padding:1px 5px!important}
+#panahServer{background:#7c3aed!important;color:#fff!important}
+#panahServer:before{border-bottom-color:#7c3aed!important}
+#countText{padding-top:10px!important}
+</style>
+  <script>
+// ===== TAHAP 2A: PEMBAYARAN PER SERVER (QRIS / REVOLUT) =====
+(function(){
+var SERVER_REVOLUT=['KD 1092','KD 3889','KD 2924'];
+function serverCart(){return cart.length?(cart[0].server||'KD 1945'):'KD 1945';}
+function pakaiRevolut(){return SERVER_REVOLUT.indexOf(serverCart())>=0;}
+
+// label server otomatis nempel di catatan pesanan Sheet
+var fetchAsli=window.fetch;
+window.fetch=function(url,opsi){
+ try{
+  if(opsi&&opsi.method==='POST'&&opsi.body&&String(url).indexOf('script.google.com')>=0){
+   var b=JSON.parse(opsi.body);
+   if(b.action==='tambah'&&b.item&&b.item.indexOf('[KD')!==0){
+    b.item='['+serverCart()+'] '+b.item;
+    if(pakaiRevolut())b.metode='Revolut';
+    opsi.body=JSON.stringify(b);
+   }
+  }
+ }catch(e){}
+ return fetchAsli.apply(this,arguments);
+};
+
+window.salinID=function(id){
+ if(navigator.clipboard)navigator.clipboard.writeText(id);
+ toast('Order ID copied: '+id);
+};
+
+window.tampilRevolut=function(){
+ var t=hitungTotal();
+ idPesananAktif='TGL-'+Math.floor(1000+Math.random()*9000);
+ totalPesananAktif=t.total;pesananLunas=false;
+ var nama=document.getElementById('namaPembeli').value;
+ var wa=document.getElementById('waPembeli').value.trim();
+ var item=cart.map(function(c){return c.nama}).join(', ');
+ try{fetch(URL_TULIS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+  body:JSON.stringify({action:'tambah',id:idPesananAktif,nama:nama,wa:wa,item:item,total:t.total,status:'Menunggu Bayar',totalBayar:t.total,metode:'Revolut'})});}catch(e){}
+ overlayBayar(
+  '<h3 style="margin:0 0 4px;text-align:center">Transfer Revolut untuk pembayaran</h3>'
+ +'<p style="text-align:center;font-size:13px;color:#666;margin:0">'+serverCart()+' • Revolut</p>'
+ +'<p style="text-align:center;margin:16px 0 0;font-size:14px">Please transfer the total amount below via Revolut to the usual account:</p>'
+ +'<p style="text-align:center;margin:6px 0;font-size:28px;font-weight:900;color:#16a34a">'+rupiah(t.total)+'</p>'
+ +'<div style="background:#f5eafd;border:2px dashed #8822c5;border-radius:14px;padding:14px;text-align:center;margin:14px 0">'
+ +'<div style="font-size:12px;color:#666">Write this Order ID in the transfer reference / note:</div>'
+ +'<div style="font-size:24px;font-weight:900;margin:4px 0">'+idPesananAktif+'</div>'
+ +'<button onclick="salinID(\''+idPesananAktif+'\')" style="padding:8px 16px;border:none;border-radius:10px;background:#8822c5;color:#fff;font-weight:800">Copy Order ID</button></div>'
+ +'<p style="text-align:center;font-size:12px;color:#666;margin:0">Without the Order ID in the note, we cannot match your payment.</p>'
+ +'<button onclick="sudahBayar('+t.total+')" style="width:100%;padding:16px;margin-top:16px;border:none;border-radius:12px;background:#16a34a;color:#fff;font-weight:900;font-size:16px">I HAVE TRANSFERRED</button>'
+ +'<button onclick="tampilKonfirmasi()" style="width:100%;padding:12px;margin-top:8px;border:none;border-radius:12px;background:#eee;font-weight:700">Back</button>');
+};
+
+var konfirmasiLama=tampilKonfirmasi;
+tampilKonfirmasi=function(){
+ if(!pakaiRevolut()){
+  konfirmasiLama();
+  var box=document.querySelector('#overlayBayar > div');
+  if(box)box.insertAdjacentHTML('afterbegin','<div style="background:#2d0d4c;color:#fff;font-weight:900;text-align:center;padding:8px;border-radius:10px;margin-bottom:12px">'+serverCart()+' • QRIS</div>');
+  return;
+ }
+ var t=hitungTotal();
+ var items=cart.map(function(c){return '<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px"><span>'+c.nama+'</span><b>'+rupiah(c.harga)+'</b></div>'}).join('');
+ overlayBayar(
+  '<div style="background:#2d0d4c;color:#fff;font-weight:900;text-align:center;padding:8px;border-radius:10px;margin-bottom:12px">'+serverCart()+' • Revolut</div>'
+ +'<h3 style="margin:0 0 4px">Order Confirmation</h3>'
+ +'<p style="font-size:13px;color:#666;margin:0 0 12px">Please check your order before payment</p>'
+ +items
+ +'<hr style="border:none;border-top:1px dashed #ccc;margin:10px 0">'
+ +'<div style="display:flex;justify-content:space-between;font-size:14px"><span>Subtotal</span><span>'+rupiah(t.awal)+'</span></div>'
+ +(t.diskon?'<div style="display:flex;justify-content:space-between;font-size:14px;color:#16a34a"><span>Discount '+(promoAktif||'')+'</span><span>-'+rupiah(t.diskon)+'</span></div>':'')
+ +'<div style="display:flex;justify-content:space-between;font-size:16px;margin-top:6px"><b>Total</b><b style="color:#16a34a">'+rupiah(t.total)+'</b></div>'
+ +'<p style="font-weight:800;margin:16px 0 4px">Payment Method</p>'
+ +'<button style="width:100%;text-align:left;padding:14px;margin:6px 0;border-radius:12px;border:2px solid #8822c5;background:#f5eafd"><b>Revolut</b> ✓<br><small>Transfer to the usual account</small></button>'
+ +'<button onclick="tampilRevolut()" style="width:100%;padding:16px;margin-top:14px;border:none;border-radius:12px;background:#8822c5;color:#fff;font-weight:900;font-size:16px">BAYAR SEKARANG</button>'
+ +'<button onclick="tutupOverlayBayar()" style="width:100%;padding:12px;margin-top:8px;border:none;border-radius:12px;background:#eee;font-weight:700">Back</button>');
+};
+
+var sudahBayarSebelumnya=sudahBayar;
+sudahBayar=function(totalAkhir){
+ if(!pakaiRevolut()||!idPesananAktif){sudahBayarSebelumnya(totalAkhir);return;}
+ clearInterval(intervalCekLunas);
+ try{fetch(URL_TULIS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+  body:JSON.stringify({action:'updateStatus',id:idPesananAktif,status:'Sudah Bayar (manual)'})});}catch(e){}
+ var nama=document.getElementById('namaPembeli').value;
+ var item=cart.map(function(c){return c.nama}).join(', ');
+ var pesan=encodeURIComponent('Hello Admin! I have transferred via Revolut...\nOrder ID: '+idPesananAktif+'\nServer: '+serverCart()+'\nName: '+nama+'\nItem: '+item+'\nMethod: Revolut\nTotal: '+rupiah(totalAkhir)+'\n\nI will send the transfer proof below');
+ toast('Order recorded!\nOrder ID: '+idPesananAktif+'\nTotal: '+rupiah(totalAkhir));
+ tutupOverlayBayar();tutupCart();
+ cart.length=0;localStorage.removeItem('movazz_troli');updateCart();
+ window.open('https://wa.me/6283186587710?text='+pesan);
+};
+})();
+</script>
+  <script>
+// ===== STOK REVOLUT: KURANGI LANGSUNG PAS KLIK SUDAH TRANSFER =====
+(function(){
+ var sudahBayarStok=sudahBayar;
+ sudahBayar=function(totalAkhir){
+  try{
+   var srv=cart.length?(cart[0].server||''):'';
+   if(['KD 1092','KD 3889','KD 2924'].indexOf(srv)>=0 && cart.length){
+    var items=cart.map(function(c){return c.nama;});
+    fetch(URL_STOK,{method:'POST',headers:{'Content-Type':'text/plain'},
+     body:JSON.stringify({items:items})}).catch(function(){});
+   }
+  }catch(e){}
+  sudahBayarStok(totalAkhir);
+ };
+})();
+</script>
+  <script>
+// ===== BAHASA BARU: SATU SCRIPT, ID / EN / ES =====
+var KAMUS=[
+['Beranda','Home','Inicio'],['Kategori','Category','Categoría'],['Roda','Wheel','Ruleta'],['Lacak','Track','Rastrear'],['Akun','Account','Cuenta'],
+['Semua Kategori','All Categories','Todas las categorías'],['Semua Server','All Servers','Todos los servidores'],['Semua','All','Todos'],
+['Pilih server kamu di sini','Pick your server here','Elige tu servidor aquí'],['Menampilkan','Showing','Mostrando'],
+['Terjual','Sold','Vendidos'],['Stok tersedia','In stock','En stock'],['Sisa stok','Stock left','Quedan'],['Stok habis','Out of stock','Agotado'],
+['+ Keranjang','+ Cart','+ Carrito'],['Habis','Sold Out','Agotado'],['FAQ / Cara Order','FAQ / How to Order','FAQ / Cómo Pedir'],
+['Hubungi Admin','Contact Admin','Contactar Admin'],['KATEGORI','CATEGORIES','CATEGORÍAS'],['Baru','New','Nuevo'],
+['Transaksi Aman','Safe Transaction','Transacción Segura'],['Garansi 100%','100% Guarantee','Garantía 100%'],['Bantuan Admin via WhatsApp','Admin Help via WhatsApp','Ayuda del Admin por WhatsApp'],
+['Keranjang Kamu','Your Cart','Tu Carrito'],['Total Bayar','Total Payment','Pago Total'],['Pakai','Apply','Usar'],['Tutup','Close','Cerrar'],
+['Lacak Pesanan','Track Order','Rastrear Pedido'],['Masukkan ID Pesanan','Enter Order ID','Ingresa el ID del pedido'],['LACAK SEKARANG','TRACK NOW','RASTREAR AHORA'],
+['Cari item....','Search item....','Buscar artículo....'],['Nama / ID Game Kamu (wajib)','Your Name / Game ID (required)','Tu Nombre / ID de Juego (obligatorio)'],
+['No. WA Kamu','Your WhatsApp Number','Tu Número de WhatsApp'],['Contoh: TGL-1234','Example: TGL-1234','Ejemplo: TGL-1234'],
+['item di keranjang','item in cart','artículo en el carrito'],['Checkout NOW→','Checkout NOW→','Pagar AHORA→']
+];
+KAMUS.push(
+['Terakhir Dilihat','Recently Viewed','Vistos Recientemente'],
+['Produk tidak ditemukan','Product not found','Producto no encontrado'],['SCAN QRIS INI UNTUK BAYAR','SCAN THIS QRIS TO PAY','ESCANEA ESTE QRIS PARA PAGAR'],
+['SCAN QRIS UNTUK MELAKUKAN PEMBAYARAN MENGGUNAKAN E-WALLET/BANK','SCAN QRIS TO MAKE PAYMENT USING E-WALLET/BANK','ESCANEA QRIS PARA PAGAR CON E-WALLET/BANCO'],
+['SELESAIKAN PEMBAYARAN SESUAI TOTAL BAYAR LALU KLIK PESAN DAN BUKTI PEMBAYARAN KE ADMIN','COMPLETE THE PAYMENT ACCORDING TO THE TOTAL THEN CLICK ORDER AND SEND PAYMENT PROOF TO ADMIN','COMPLETA EL PAGO SEGÚN EL TOTAL Y LUEGO HAZ CLIC EN PEDIR Y ENVÍA EL COMPROBANTE AL ADMIN'],
+['PESAN DAN KIRIM BUKTI PEMBAYARAN KE ADMIN','ORDER AND SEND PAYMENT PROOF TO ADMIN','PEDIR Y ENVIAR COMPROBANTE AL ADMIN'],
+['Kode Promo (contoh: MOVAZZXYU)','Promo Code (example: MOVAZZXYU)','Código Promo (ejemplo: MOVAZZXYU)'],
+['bagaimana cara ordernya?','how do I order?','¿cómo hago un pedido?'],
+['Berapa lama prosesnya?','How long does it take?','¿Cuánto tarda el proceso?'],
+['Kenapa stoknya kosong?','Why is the stock empty?','¿Por qué no hay stock?'],
+['Takut salah username / ID, bagaimana?','Afraid of wrong username / ID, what then?','¿Miedo a equivocarte de usuario / ID, qué pasa?'],
+['Pilih item yang ingin dibeli, pencet','Choose the item you want to buy, press','Elige el artículo que quieres comprar, presiona'],
+['Isi Username sesuai dengan nick game kamu,masukkan kode voucher,kamu bisa mendapatkannya dengan melakukan putaran roda keberuntungan,ada di pojok kanan atas sebelah troli,masukin voucher dihalaman checkout supaya dapet diskon potongan harga yaaah.','Fill in the Username according to your game nick, enter the voucher code, you can get it by spinning the wheel of fortune at the top right corner next to the cart, enter the voucher on the checkout page to get a discount.','Completa el usuario según tu nick del juego, ingresa el código del cupón, puedes obtenerlo girando la ruleta de la fortuna en la esquina superior derecha junto al carrito, ingresa el cupón en la página de pago para obtener un descuento.'],
+['Estimasi ±5 menit per 1B. Contoh 4B sekitar 20 menit, makin banyak order makin lama tapi aman sampai selesai. jika lagi antre bisa lebih lama sedikit.','Estimated ±5 minutes per 1B. Example 4B around 20 minutes, the more orders the longer but safe until done. If there is a queue it can take a bit longer.','Estimado ±5 minutos por 1B. Ejemplo 4B unos 20 minutos, cuantos más pedidos más tarda pero es seguro hasta terminar. Si hay cola puede tardar un poco más.'],
+['Stok terbatas, kadang udah dibeli duluan oleh pembeli lain. Sabar ya, stok akan pulih lagi tapi butuh waktu untuk farming dulu,atau jika kamu mau PO juga bisa hubungi adminnya langsung','Stock is limited, sometimes it has been bought first by other buyers. Please be patient, stock will recover but it takes time to farm first, or if you want to pre-order you can contact the admin directly','El stock es limitado, a veces ya lo compraron otros compradores. Ten paciencia, el stock se recuperará pero toma tiempo farmear primero, o si quieres hacer un pedido anticipado puedes contactar al admin directamente'],
+['Tenang saja, admin selalu cek username dan ID secara berkala sebelum kirim, agar aman dari kesalahan kirim.','Do not worry, the admin always checks username and ID regularly before sending, to avoid delivery mistakes.','No te preocupes, el admin siempre revisa el usuario y el ID periódicamente antes de enviar, para evitar errores de envío.'],
+['Akun Kamu','Your Account','Tu Cuenta'],
+['Isi sekali, checkout berikutnya otomatis keisi. Data kesimpen di HP kamu sendiri.','Fill it once, the next checkout is filled automatically. Data is saved on your own phone.','Complétalo una vez, el próximo pago se completa automáticamente. Los datos se guardan en tu propio teléfono.'],
+['Nama / ID Game Kamu','Your Name / Game ID','Tu Nombre / ID de Juego'],
+['No. WA Kamu (08xxxx)','Your WhatsApp Number (08xxxx)','Tu Número de WhatsApp (08xxxx)'],
+['SIMPAN AKUN','SAVE ACCOUNT','GUARDAR CUENTA'],['Hapus Akun','Delete Account','Eliminar Cuenta'],
+['Isi ulang RSS murah, aman, dan terpercaya hanya di sini','Cheap, safe, and trusted RSS top up only here','Recarga RSS barata, segura y confiable solo aquí'],
+['Konfirmasi Pembelian','Purchase Confirmation','Confirmación de Compra'],
+['periksa terlebih dahulu pesanannya, lalu pilih metode bayar','check your order first, then choose a payment method','revisa tu pedido primero, luego elige un método de pago'],
+['Diskon','Discount','Descuento'],['Metode Pembayaran','Payment Method','Método de Pago'],
+['BAYAR SEKARANG','PAY NOW','PAGAR AHORA'],['Kembali','Back','Volver'],
+['LANJUT BAYAR','CONTINUE PAYMENT','CONTINUAR PAGO'],
+['MASUK TERLEBIH DAHULU UNTUK CHECKOUT','LOGIN FIRST TO CHECKOUT','INICIA SESIÓN PARA PAGAR'],
+['SAYA SUDAH BAYAR, KIRIM BUKTI TF','I HAVE PAID, SEND TRANSFER PROOF','YA PAGUÉ, ENVIAR COMPROBANTE'],
+['SAYA SUDAH BAYAR','I HAVE PAID','YA PAGUÉ'],
+['Nominal sudah terisi otomatis sejumlah','The amount is filled automatically in the amount of','El monto se completa automáticamente por'],
+['Pembayaran kamu sudah kami terima. Silakan tunggu, item kamu sedang diproses pengiriman oleh admin','We have received your payment. Please wait, your item is being processed for delivery by the admin','Hemos recibido tu pago. Espera, tu artículo está siendo procesado para entrega por el admin'],
+['TOKO TUTUP — Buka kembali pukul 05.30 WIB','STORE CLOSED — Opens again at 05.30 WIB','TIENDA CERRADA — Abre de nuevo a las 05.30 WIB'],
+['Toko sedang tutup, buka kembali nanti pukul 05.30 WIB','The store is closed, opens again later at 05.30 WIB','La tienda está cerrada, abre de nuevo más tarde a las 05.30 WIB'],
+['SUDAH PUTAR HARI INI','ALREADY SPUN TODAY','YA GIRASTE HOY'],
+['Belum beruntung, silakan coba lagi besok!','Not lucky yet, please try again tomorrow!','Aún sin suerte, ¡inténtalo de nuevo mañana!'],
+['SELAMAT! Kode voucher Anda:','CONGRATULATIONS! Your voucher code:','¡FELICIDADES! Tu código de cupón:'],
+['Pengecekan Dana','Funds Checking','Verificación de Fondos'],['Belum Dibayar','Not Paid Yet','Aún No Pagado'],
+['Sudah Dibayar','Paid','Pagado'],['Diproses','Processing','Procesando'],['Dikirim','Delivered','Entregado'],['SELESAI','DONE','COMPLETADO'],
+['TIDAK DITEMUKAN!','NOT FOUND!','¡NO ENCONTRADO!'],
+['Periksa kembali ID-nya, atau pesanan belum masuk ke sistem.','Check the ID again, or the order has not entered the system yet.','Revisa el ID de nuevo, o el pedido aún no entró al sistema.'],
+['Pesanan dicatat!','Order recorded!','¡Pedido registrado!'],['Pesanan dicatat bro!','Order recorded, bro!','¡Pedido registrado, bro!'],
+['ID Pesanan Anda:','Your Order ID:','Tu ID de Pedido:'],['ID Pesanan lu:','Your Order ID:','Tu ID de Pedido:'],
+['Simpan ID-nya untuk melacak pesanan!','Save the ID to track your order!','¡Guarda el ID para rastrear tu pedido!'],
+['Isi Nama / ID Game terlebih dahulu!','Fill in Name / Game ID first!','¡Completa el Nombre / ID de Juego primero!'],
+['Fitur akun sedang disiapkan','Account feature is being prepared','La función de cuenta se está preparando'],
+['Akun kesimpen, halo','Account saved, hello','Cuenta guardada, hola'],
+['Akun dihapus dari HP ini','Account deleted from this phone','Cuenta eliminada de este teléfono'],
+['Spin ke-reset bro, gas putar lagi','Spin reset, bro, spin again','Giro reiniciado, bro, gira de nuevo'],
+['Voucher Anda, klik untuk menggunakan:','Your voucher, tap to use:','Tu cupón, toca para usar:'],
+['sudah pernah digunakan, putar lagi besok ya!','has been used before, spin again tomorrow!','ya fue usado antes, ¡gira de nuevo mañana!'],
+['Gagal terhubung ke server, periksa koneksi internet','Failed to connect to server, check internet connection','Error al conectar con el servidor, revisa tu conexión a internet'],
+['Belum ada akun di perangkat ini, silakan daftar terlebih dahulu!','No account on this device yet, please register first!','Aún no hay cuenta en este dispositivo, ¡regístrate primero!'],
+['Isi nama terlebih dahulu!','Fill in your name first!','¡Completa tu nombre primero!'],
+['Isi nomor WhatsApp terlebih dahulu!','Fill in WhatsApp number first!','¡Completa el número de WhatsApp primero!'],
+['Ada produk yang stoknya habis, silakan hapus terlebih dahulu dari keranjang','There is a product that is out of stock, please remove it from the cart first','Hay un producto sin stock, elimínalo primero del carrito'],
+['Ketik kode promo terlebih dahulu!','Type the promo code first!','¡Escribe el código promo primero!'],
+['sudah kedaluwarsa!','has expired!','¡ha vencido!'],
+['Gagal memeriksa, silakan coba lagi!','Failed to check, please try again!','Error al verificar, ¡inténtalo de nuevo!'],
+['Ngecek kode...','Checking code...','Verificando código...'],
+['Masuk terlebih dahulu untuk menggunakan voucher roda!','Login first to use the wheel voucher!','¡Inicia sesión para usar el cupón de la ruleta!'],
+['Memeriksa voucher Anda...','Checking your voucher...','Verificando tu cupón...'],
+['Voucher ini bukan milik akun Anda, silakan putar roda terlebih dahulu!','This voucher does not belong to your account, please spin the wheel first!','Este cupón no pertenece a tu cuenta, ¡gira la ruleta primero!'],
+['Gagal memuat riwayat, periksa koneksi internet.','Failed to load history, check internet connection.','Error al cargar el historial, revisa tu conexión a internet.'],
+['Masukkan ID!','Enter the ID!','¡Ingresa el ID!'],['Riwayat Pesanan','Order History','Historial de Pedidos'],
+['Log Out','Log Out','Cerrar Sesión'],
+['Total Belanja','Total Spent','Total Gastado'],
+['Memuat riwayat pesanan...','Loading order history...','Cargando historial...'],
+['TOKO TUTUP','STORE CLOSED','TIENDA CERRADA'],
+['buka kembali jam','reopens at','abre de nuevo a las'],['Belum ada pesanan atas nama akun ini.','No orders under this account yet.','Aún no hay pedidos en esta cuenta.'],
+['Gagal memuat riwayat.','Failed to load history.','Error al cargar el historial.'],
+['Memuat produk...','Loading products...','Cargando productos...'],['Halo,','Hello,','Hola,'],['Jangan lupa spin harian untuk coba keberuntungan','Do not forget your daily spin to try your luck','No olvides tu giro diario para probar tu suerte'],['Lihat semua produk dan harga','See all products and prices','Ver todos los productos y precios'],
+['Segera Hadir','Coming Soon','Próximamente'],
+['Semua Game','All Games','Todos los Juegos'],['Beli Lagi','Buy Again','Comprar de Nuevo'],
+['Produk tersebut sudah tidak tersedia','That product is no longer available','Ese producto ya no está disponible'],
+);
+KAMUS.push(
+['COBA KEBERUNTUNGANMU! MENANGKAN VOUCHER S/D 15%','TRY YOUR LUCK! WIN VOUCHERS UP TO 15%','¡PRUEBA TU SUERTE! GANA CUPONES DE HASTA 15%'],
+['PUTAR SEKARANG!','SPIN NOW!','¡GIRAR AHORA!'],
+['Masuk Akun','Account Login','Iniciar Sesión'],['MASUK','LOGIN','ENTRAR'],['Masuk','Login','Entrar'],
+['Daftar','Register','Registrarse'],['Sandi','Password','Contraseña'],
+['Keranjang masih kosong','Your cart is empty','Tu carrito está vacío'],
+['KODE PROMO (CONTOH: MOVAZZXYU)','PROMO CODE (EXAMPLE: MOVAZZXYU)','CÓDIGO PROMO (EJEMPLO: MOVAZZXYU)'],
+['Ketik','Type','Escribe'],['sesuaikan dengan ID pesanan Anda, lalu klik','match it with your order ID, then tap','ajústalo con tu ID de pedido, luego toca'],
+['maka akan muncul status pesanan Anda.','and your order status will appear.','y aparecerá el estado de tu pedido.']
+);
+    KAMUS.push(
+['Isi Nama / ID Game terlebih dahulu','Please enter your Name / Game ID first','Ingresa tu Nombre / ID de Juego primero'],
+['Isi nama / ID game terlebih dahulu','Please enter your name / game ID first','Ingresa tu nombre / ID de juego primero'],
+['Isi nama terlebih dahulu','Please enter your name first','Ingresa tu nombre primero'],
+['Isi nomor WhatsApp terlebih dahulu','Please enter your WhatsApp number first','Ingresa tu número de WhatsApp primero'],
+['Sandi minimal 4 karakter','Password must be at least 4 characters','La contraseña debe tener al menos 4 caracteres'],
+['Toko sedang tutup, buka kembali nanti jam','Store is closed, reopening at','La tienda está cerrada, reabre a las'],
+['Pesanan Anda dicatat','Your order has been recorded','Tu pedido ha sido registrado'],
+['Pesanan dicatat bro','Order recorded','Pedido registrado'],
+['ID Pesanan Anda','Your Order ID','Tu ID de Pedido'],
+['ID Pesanan lu','Your Order ID','Tu ID de Pedido'],
+['Simpan ID-nya untuk lacak ya','Save the ID to track it','Guarda el ID para rastrearlo'],
+['Kode ini sudah pernah dipakai.','This code has already been used.','Este código ya fue utilizado.'],
+['Item sebelumnya akan dihapus.','The previous items will be removed.','Los artículos anteriores se eliminarán.'],
+['Belum ada favorit, klik produk lalu pencet hati','No favorites yet, open a product and tap the heart','Aún no hay favoritos, abre un producto y toca el corazón'],
+['Login dulu buat simpan wishlist','Log in first to save your wishlist','Inicia sesión primero para guardar tu lista de deseos'],
+['Link produk tersalin','Product link copied','Enlace del producto copiado'],
+['Mencari','Searching','Buscando'],
+['Promo dari Sheet','Promo from Sheet','Promo de la hoja'],['Keranjang','Cart','Carrito'],
+['Gagal load promo','Failed to load promo','Error al cargar la promo']
+);
+KAMUS.push(
+['masuk keranjang','added to cart','añadido al carrito'],['dipilih','selected','seleccionado'],
+['dihapus dari keranjang','removed from cart','eliminado del caranjang'],
+['Keranjang kamu berisi item','Your cart contains items from','Tu carrito contiene artículos de'],
+['Ganti ke','Switch to','Cambiar a'],
+['Item sebelumnya akan dihapus.','Previous items will be removed.','Los artículos anteriores se eliminarán.'],
+['Maaf stok','Sorry, stock of','Lo siento, el stock de'],
+['BERPUTAR...','SPINNING...','GIRANDO...'],
+['Belum beruntung ,silakan coba lagi besok!','Not lucky yet, please try again tomorrow!','Aún sin suerte, ¡inténtalo de nuevo mañana!'],
+['SELAMAT! Kode voucher Anda:','CONGRATULATIONS! Your voucher code:','¡FELICIDADES! Tu código de cupón:'],
+['TOKO TUTUP — sedang tutup,buka kembali nanti jam 05.30 WIB','STORE CLOSED — currently closed, opens again at 05.30 WIB','TIENDA CERRADA — cerrada ahora, abre de nuevo a las 05.30 WIB'],
+['TOKO BUKA — Silakan order','STORE OPEN — Please order','TIENDA ABIERTA — Haz tu pedido'],
+['Toko sedang tutup, buka kembali nanti jam 05.30 WIB','The store is closed, opens again at 05.30 WIB','La tienda está cerrada, abre de nuevo a las 05.30 WIB'],
+['Fitur akun sedang disiapkan','Account feature is being prepared','La función de cuenta se está preparando'],
+['LACAK PESANAN','TRACK ORDER','RASTREAR PEDIDO'],
+['Masukan ID!','Enter the ID!','¡Ingresa el ID!'],['Mencari','Searching','Buscando'],
+['Pesanan','Order','Pedido'],['DITEMUKAN!','FOUND!','¡ENCONTRADO!'],
+['Periksa kembali ID-nya, atau pesanan belum masuk Sheet.','Check the ID again, or the order has not entered the Sheet yet.','Revisa el ID de nuevo, o el pedido aún no entró a la hoja.'],
+['Nama:','Name:','Nombre:'],['Status:','Status:','Estado:'],
+['Daftar Akun','Register Account','Crear Cuenta'],['DAFTAR SEKARANG','REGISTER NOW','REGISTRARSE AHORA'],
+['Sandi minimal 4 karakter!','Password minimum 4 characters!','¡Contraseña mínimo 4 caracteres!'],
+['Akun berhasil dibuat, halo','Account created successfully, hello','Cuenta creada con éxito, hola'],
+['Belum ada akun, silakan daftar terlebih dahulu!','No account yet, please register first!','Aún no hay cuenta, ¡regístrate primero!'],
+['Nama atau sandi salah!','Wrong name or password!','¡Nombre o contraseña incorrectos!'],
+['Isi nama dan kata sandi terlebih dahulu','Fill in name and password first','Completa el nombre y la contraseña primero'],
+['Pesanan terakhir:','Last order:','Último pedido:'],['belum ada','none yet','aún ninguno'],
+['Voucher kamu, klik untuk menggunakan:','Your voucher, tap to use:','Tu cupón, toca para usar:'],
+['STOK HABIS','OUT OF STOCK','SIN STOCK'],['Keranjang kosong','Cart is empty','Carrito vacío'],
+['Isi nama / ID game terlebih dahulu!','Fill in name / game ID first!','¡Completa el nombre / ID de juego primero!'],
+['Tombol pesan tidak ditemukan','Order button not found','Botón de pedido no encontrado'],
+['Login terlebih dahulu untuk chekcout','Login first to checkout','Inicia sesión para pagar'],
+['Login terlebih dahulu untuk checkout','Login first to checkout','Inicia sesión para pagar'],
+['Ada produk yang stoknya habis, hapus dulu dari keranjang','There is a product out of stock, remove it from the cart first','Hay un producto sin stock, elimínalo primero del carrito'],
+['Login atau daftar terlebih dahulu','Login or register first','Inicia sesión o regístrate primero'],
+['WAKTU HABIS','TIME UP','TIEMPO AGOTADO'],['Menunggu Bayar','Waiting for Payment','Esperando Pago'],
+['Sudah Bayar (manual)','Paid (manual)','Pagado (manual)'],['Selesai','Done','Completado'],
+['Pesanan Telah Dibayar','Order Has Been Paid','Pedido Pagado'],
+['CHAT ADMIN AGAR CEPAT DIPROSES','CHAT ADMIN FOR FASTER PROCESSING','CHATEA CON EL ADMIN PARA PROCESAR RÁPIDO'],
+['KONFIRMASI PESANAN KE ADMIN','CONFIRM ORDER TO ADMIN','CONFIRMAR PEDIDO AL ADMIN'],
+['KONFIRMASI PESANAN','ORDER CONFIRMATION','CONFIRMACIÓN DE PEDIDO'],
+['MENUNGGU PEMBAYARAN MASUK...','WAITING FOR PAYMENT...','ESPERANDO EL PAGO...'],
+['PEMBAYARAN BERHASIL!','PAYMENT SUCCESSFUL!','¡PAGO EXITOSO!'],
+['Voucher ini cuma bisa dipakai kalau dapat dari Roda Keberuntungan.','This voucher can only be used if obtained from the Wheel of Fortune.','Este cupón solo se puede usar si se obtuvo de la Ruleta de la Fortuna.'],
+['Kode ini sudah pernah dipakai.','This code has been used before.','Este código ya fue usado antes.'],
+['Satu checkout cuma boleh satu promo','One checkout can only use one promo','Un pago solo puede usar una promo'],
+['sudah pernah dipakai','has been used before','ya fue usado antes'],
+['Kode sudah tidak bisa digunakan','Code can no longer be used','El código ya no se puede usar'],
+['Kode berhasil digunakan','Code applied successfully','Código aplicado con éxito'],
+['Masuk terlebih dahulu untuk pakai voucher roda!','Login first to use the wheel voucher!','¡Inicia sesión para usar el cupón de la ruleta!'],
+['Voucher ini bukan punya akun kamu, putar terlebih dahulu!','This voucher does not belong to your account, spin first!','Este cupón no pertenece a tu cuenta, ¡gira primero!'],
+['Gagal memeriksa, coba lagi!','Failed to check, try again!','Error al verificar, ¡inténtalo de nuevo!'],
+['untuk pembayaran','for payment','para el pago'],['Selesaikan dalam','Complete within','Completa en'],
+['Tinggal scan dan bayar, nominalnya tidak bisa diubah. 3 digit terakhir itu kode unik agar admin mudah memeriksa pembayaran kamu','Just scan and pay, the amount cannot be changed. The last 3 digits are a unique code so the admin can easily check your payment','Solo escanea y paga, el monto no se puede cambiar. Los últimos 3 dígitos son un código único para que el admin verifique tu pago fácilmente'],
+['QR bermasalah? Pakai QR biasa','QR problem? Use the regular QR','¿Problema con el QR? Usa el QR normal'],
+['Ganti Metode','Change Method','Cambiar Método'],
+['Memuat riwayat pesanan...','Loading order history...','Cargando historial de pedidos...'],
+['Belum ada pesanan atas nama akun ini.','No orders under this account yet.','Aún no hay pedidos en esta cuenta.'],
+['Total Checkout','Total Checkouts','Total de Compras'],['Total Belanja','Total Spending','Gasto Total'],
+['Pesanan Saya','My Orders','Mis Pedidos'],['Menu','Menu','Menú'],
+['ISI RSS MURAH DI SINI','CHEAP RSS TOP UP HERE','RECARGA RSS BARATA AQUÍ'],['Nama atau sandi salah','Wrong name or password','Nombre o contraseña incorrectos'],
+);
+ KAMUS.push(
+['Diskon','Discount','Descuento'],
+['Klik buat salin','Tap to copy','Toca para copiar'],
+['disalin','copied','copiado'],['Bagikan Produk','Share Product','Compartir Producto'],
+['Bagikan produk','Share product','Compartir producto'],
+['Belum ada produk yang dilihat.','No products viewed yet.','Aún no hay productos vistos.'],['Salin Link','Copy Link','Copiar Enlace'],
+['Simpan Foto','Save Photo','Guardar Foto'],
+['Silakan masuk terlebih dahulu','Please log in first','Inicia sesión primero'],
+['Produk telah dihapus dari daftar favorit','Product removed from favorites','Producto eliminado de favoritos'],
+['Produk telah ditambahkan ke daftar favorit','Product added to favorites','Producto añadido a favoritos'],
+['Tautan telah disalin, silakan tempel di pesan','Link copied, please paste it in the message','Enlace copiado, pégalo en el mensaje'],
+['Tautan produk telah disalin','Product link copied','Enlace del producto copiado'],
+['Favorit Kamu','Your Favorites','Tus Favoritos'],
+['Wishlist','Wishlist','Favoritos'],
+['Stok Habis','Out of Stock','Agotado'],['Silakan masuk atau daftar akun terlebih dahulu','Please log in or create an account first','Inicia sesión o crea una cuenta primero'],
+['Stok ','Stock ','Stock ']
+);   
+KAMUS.push(
+['saat ini hanya tersisa','currently only','actualmente solo quedan'],
+['kali pembelian saja','purchases left','compras disponibles'],
+['Keranjang masih kosong!','Your cart is still empty!','¡Tu carrito sigue vacío!'],
+['Pesanan Anda dicatat!','Your order has been recorded!','¡Tu pedido ha sido registrado!'],
+['Simpan ID-nya untuk lacak ya!','Save the ID to track it!','¡Guarda el ID para rastrearlo!'],
+['No. WhatsApp Kamu (08xxxx)','Your WhatsApp Number (08xxxx)','Tu Número de WhatsApp (08xxxx)'],
+['Sebentar...','One moment...','Un momento...'],
+['Sesi berakhir,silahkan login kembali','Session expired, please login again','Sesión expirada, inicia sesión de nuevo'],
+['Ketik kode promo terlebih dahulu!','Type the promo code first!','¡Escribe el código promo primero!'],
+['sudah kadaluwarsa!','has expired!','¡ha vencido!'],
+['Kode promo salah!','Wrong promo code!','¡Código promo incorrecto!'],
+['DISKON SAMPAI','DISCOUNT UP TO','DESCUENTO HASTA'],
+['PEMBAYARAN VIA QRIS','PAYMENT VIA QRIS','PAGO VÍA QRIS'],['berhasil! Diskon','applied! Discount','aplicado! Descuento'],
+['Lunas','Paid','Pagado'],['PAKAI','USE','USAR'],
+['Transfer Revolut untuk pembayaran','Revolut transfer for payment','Transferencia Revolut para el pago'],
+['Please transfer the total amount below via Revolut to the usual account:','Please transfer the total amount below via Revolut to the usual account:','Transfiere el monto total de abajo vía Revolut a la cuenta habitual:'],
+['Write this Order ID in the transfer reference / note:','Write this Order ID in the transfer reference / note:','Escribe este ID de Pedido en la referencia / nota de la transferencia:'],
+['Copy Order ID','Copy Order ID','Copiar ID de Pedido'],
+['Without the Order ID in the note, we cannot match your payment.','Without the Order ID in the note, we cannot match your payment.','Sin el ID de Pedido en la nota, no podemos identificar tu pago.'],
+['Order Confirmation','Purchase Confirmation','Confirmación de Compra'],
+['Please check your order before payment','Please check your order before payment','Revisa tu pedido antes de pagar'],
+['Payment Method','Payment Method','Método de Pago'],
+['Transfer to the usual account','Transfer to the usual account','Transferir a la cuenta habitual'],
+['Order ID copied:','Order ID copied:','ID de Pedido copiado:'],
+['Food, Wood, Stone, Gold, FWSG & Mix murah, proses cepat via QRIS. Gas order bro!','Cheap Food, Wood, Stone, Gold, FWSG & Mix, fast process via QRIS. Order now, bro!','Food, Wood, Stone, Gold, FWSG y Mix baratos, proceso rápido vía QRIS. ¡Pide ahora, bro!'],['Hapus','Delete','Eliminar'],['I HAVE TRANSFERRED','I HAVE TRANSFERRED','YA TRANSFERÍ'],['GANTI BAHASA','CHANGE LANGUAGE','CAMBIAR IDIOMA']
+);
+KAMUS.sort(function(a,b){return Math.max(b[0].length,b[1].length,b[2].length)-Math.max(a[0].length,a[1].length,a[2].length);});
+    var BAHASA='id';
+function terapkanBahasa(){
+  var idx={id:0,en:1,es:2}[BAHASA];
+  var jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var daftar=[];
+  while(jalan.nextNode()) daftar.push(jalan.currentNode);
+  daftar.forEach(function(t){
+    var induk=t.parentNode;
+    if(!induk||['SCRIPT','STYLE','TEXTAREA'].indexOf(induk.tagName)>=0) return;
+    var s=t.nodeValue;
+    KAMUS.forEach(function(k){
+      for(var i=0;i<3;i++){ if(i!==idx&&k[i]&&s.indexOf(k[i])>=0) s=s.split(k[i]).join(k[idx]); }
+    });
+    if(s!==t.nodeValue) t.nodeValue=s;
+  });
+  document.querySelectorAll('input[placeholder]').forEach(function(inp){
+    KAMUS.forEach(function(k){
+      for(var i=0;i<3;i++){ if(i!==idx&&inp.placeholder===k[i]) inp.placeholder=k[idx]; }
+    });
+  });
+  document.title=trTeks(document.title);
+}
+function trTeks(s){
+var idx={id:0,en:1,es:2}[BAHASA];
+KAMUS.forEach(function(k){
+for(var i=0;i<3;i++){ if(i!==idx&&k[i]&&s.indexOf(k[i])>=0) s=s.split(k[i]).join(k[idx]); }
+});
+return s;
+}
+var alertAsli=window.alert, confirmAsli=window.confirm;
+window.alert=function(p){ alertAsli(trTeks(String(p))); };
+window.confirm=function(p){ return confirmAsli(trTeks(String(p))); };
+var toastAsli=toast;
+toast=function(m){ toastAsli(trTeks(String(m))); };
+var pengamat=new MutationObserver(function(){
+pengamat.disconnect(); terapkanBahasa(); pengamat.observe(document.body,{childList:true,subtree:true,characterData:true});
+});
+function tandaiBahasa(){
+document.querySelectorAll('.radioBahasa').forEach(function(r){
+var aktif=r.getAttribute('data-b')===BAHASA;
+r.innerHTML='<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="#111" stroke-width="2"/>'+(aktif?'<circle cx="11" cy="11" r="5" fill="#111"/>':'')+'</svg>';
+});
+}
+    function setLang(b){
+  BAHASA=b;
+  tandaiBahasa();
+  terapkanBahasa();
+  localStorage.setItem('bahasaWebBaru',b);
+  if(typeof tutupDrawer==='function') tutupDrawer();
+  if(typeof render==='function') render();
+  setTimeout(terapkanBahasa,60);
+}
+BAHASA=localStorage.getItem('bahasaWebBaru')||'id';
+tandaiBahasa();    
+terapkanBahasa();
+pengamat.observe(document.body,{childList:true,subtree:true,characterData:true});
+</script>
+  <script>
+// ===== KERANJANG PER AKUN =====
+(function(){
+function waSekarang(){
+ try{return String((JSON.parse(localStorage.getItem('movazzAkun'))||{}).wa||'').replace(/\D/g,'');}catch(e){return '';}
+}
+var pemilik=localStorage.getItem('movazz_troli_pemilik');
+var waTerakhir=waSekarang();
+if(pemilik===null){ pemilik=waTerakhir; localStorage.setItem('movazz_troli_pemilik',pemilik); }
+setInterval(function(){
+ var wa=waSekarang();
+ if(wa===waTerakhir) return;
+ // simpan keranjang akun lama
+ try{ localStorage.setItem('movazz_troli_'+(waTerakhir||'tamu'), JSON.stringify(cart)); }catch(e){}
+ // muat keranjang akun baru
+ var isi=[];
+ try{ isi=JSON.parse(localStorage.getItem('movazz_troli_'+(wa||'tamu')))||[]; }catch(e){}
+ cart.length=0;
+ isi.forEach(function(x){ cart.push(x); });
+ localStorage.setItem('movazz_troli', JSON.stringify(cart));
+ localStorage.setItem('movazz_troli_pemilik', wa);
+ if(typeof troliTerakhir!=='undefined') troliTerakhir=JSON.stringify(cart);
+ waTerakhir=wa;
+ // form nama + WA ikut akun yang aktif
+ var akun={};
+ try{ akun=JSON.parse(localStorage.getItem('movazzAkun'))||{}; }catch(e){}
+ var inNama=document.getElementById('namaPembeli');
+ var inWa=document.getElementById('waPembeli');
+ if(inNama) inNama.value=akun.nama||'';
+ if(inWa) inWa.value=akun.wa||'';
+ if(typeof updateCart==='function') updateCart();
+ if(typeof gambarUlangTroli==='function') gambarUlangTroli();
+},400);
+})();
+</script>
+  <script>
+// ==== DETAIL PRODUK + WISHLIST PER AKUN (tempelan, hapus = balik semula) ====
+(function(){
+var fav=[];
+var akunTerakhir=null;
+function waAktif(){
+  if(sessionStorage.getItem('movazzLogin')!='1') return '';
+  try{ return String((JSON.parse(localStorage.getItem('movazzAkun'))||{}).wa||'').replace(/\D/g,''); }catch(e){ return ''; }
+}
+function muatFav(){
+  var wa=waAktif();
+  akunTerakhir=wa;
+  fav=[];
+  if(wa){
+    try{ fav=JSON.parse(localStorage.getItem('movazz_wishlist_'+wa))||[]; }catch(e){}
+  }
+  gambarFav();
+}
+function kunci(p){ return p.nama+'|'+(p.server||'KD 1945'); }
+function simpan(){
+  var wa=waAktif();
+  if(wa) localStorage.setItem('movazz_wishlist_'+wa,JSON.stringify(fav));
+  gambarFav();
+}
+function cariIdx(card){
+  var nama=card.querySelector('h3').textContent.trim();
+  var tag=card.querySelector('.game-tag');
+  var server=tag?tag.textContent.trim():'KD 1945';
+  for(var i=0;i<products.length;i++){
+    if(products[i].nama===nama && (products[i].server||'KD 1945')===server) return i;
+  }
+  return -1;
+}
+var pop=document.createElement('div');
+pop.style='display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:flex-end;justify-content:center';
+pop.innerHTML='<div id="mvDetailBox" style="background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;max-height:88vh;overflow:auto"></div>';
+document.body.appendChild(pop);
+pop.onclick=function(e){ if(e.target===pop) pop.style.display='none'; };
+var idxAktif=-1, qty=1;
+window.mvDetail=function(idx){
+  var p=products[idx]; if(!p) return;
+  idxAktif=idx; qty=1;
+  var isFav=fav.indexOf(kunci(p))>-1;
+  document.getElementById('mvDetailBox').innerHTML=
+    '<img src="'+(IMG[p.game]||IMG.FOOD)+'" style="width:100%;height:220px;object-fit:cover;border-radius:16px">'
+    +'<div style="display:flex;justify-content:space-between;align-items:start;margin-top:12px">'
+    +'<h3 style="margin:0;font-size:20px">'+p.nama+'</h3>'
+    +'<button onclick="mvFav('+idx+')" style="border:none;background:#f3e8ff;border-radius:50%;width:42px;height:42px;font-size:20px">'+(isFav?'❤️':'🤍')+'</button></div>'
+    +'<div style="color:#888;font-size:13px">'+(p.server||'KD 1945')+' • Terjual '+formatTerjual(p.terjual)+' • '+(p.stok>=999?'Stok tersedia':p.stok>0?'Sisa stok '+p.stok:'Stok habis')+'</div>'
+    +'<div style="text-decoration:line-through;color:#aaa;margin-top:8px">'+rupiah(p.asli)+'</div>'
+    +'<div style="font-size:24px;font-weight:900;color:#7c3aed">'+rupiah(p.harga)+'</div>'
+    +'<div style="display:flex;align-items:center;gap:14px;margin:16px 0">'
+    +'<button onclick="mvQty(-1)" style="width:38px;height:38px;border-radius:10px;border:1px solid #ddd;background:#fff;font-size:18px">−</button>'
+    +'<b id="mvQtyAngka" style="font-size:17px">1</b>'
+    +'<button onclick="mvQty(1)" style="width:38px;height:38px;border-radius:10px;border:1px solid #ddd;background:#fff;font-size:18px">+</button></div>'
+    +'<button '+(p.stok===0?'disabled style="background:#ccc"':'')+' onclick="mvMasuk()" style="width:100%;padding:14px;border:none;border-radius:13px;background:#8822c5;color:#fff;font-weight:900;font-size:15px">'+(p.stok===0?'Stok Habis':'+ Keranjang')+'</button>'
+    +'<button onclick="mvBagikan()" style="width:100%;padding:12px;margin-top:9px;border:1px solid #ddd;border-radius:13px;background:#fff;font-weight:800">Bagikan Produk</button>';
+  pop.style.display='flex';
+};
+window.mvQty=function(d){
+  var p=products[idxAktif];
+  qty=Math.max(1,Math.min(qty+d, p.stok>=999?99:p.stok));
+  document.getElementById('mvQtyAngka').textContent=qty;
+};
+window.mvMasuk=function(){
+  for(var i=0;i<qty;i++) tambah(idxAktif);
+  pop.style.display='none';
+};
+window.mvFav=function(idx){
+  if(!waAktif()){
+    toast('Login dulu buat simpan wishlist ❤️');
+    pop.style.display='none';
+    if(typeof bukaAkun==='function') bukaAkun();
+    return;
+  }
+  var k=kunci(products[idx]), pos=fav.indexOf(k);
+  if(pos>-1) fav.splice(pos,1); else fav.push(k);
+  simpan(); mvDetail(idx);
+};
+window.mvBagikan=function(){
+  var p=products[idxAktif];
+  var teks=p.nama+' ('+(p.server||'KD 1945')+') cuma '+rupiah(p.harga)+' di Movazz Store: '+location.href.split('?')[0];
+  if(navigator.share){ navigator.share({title:p.nama,text:teks}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(teks); toast('Link produk tersalin'); }
+};
+document.getElementById('list').addEventListener('click',function(e){
+  if(e.target.closest('button')) return;
+  var card=e.target.closest('.card'); if(!card) return;
+  var idx=cariIdx(card); if(idx>-1) mvDetail(idx);
+});
+var btnFav=document.createElement('button');
+btnFav.id='btnFavAkun';
+btnFav.style='position:absolute;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:none;background:#f3e8ff;font-size:22px;z-index:5';
+btnFav.onclick=function(){
+  if(!fav.length){ toast('Belum ada favorit, klik produk lalu pencet hati'); return; }
+  var html='<h3 style="margin:0 0 12px">❤️ Favorit Kamu</h3>';
+  fav.forEach(function(k){
+    var nama=k.split('|')[0], server=k.split('|')[1];
+    for(var i=0;i<products.length;i++){
+      if(products[i].nama===nama && (products[i].server||'KD 1945')===server){
+        html+='<div onclick="mvDetail('+i+')" style="display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #eee;cursor:pointer"><span><b>'+nama+'</b><br><small style="color:#888">'+server+'</small></span><b style="color:#7c3aed">'+rupiah(products[i].harga)+'</b></div>';
+      }
+    }
+  });
+  document.getElementById('mvDetailBox').innerHTML=html;
+  pop.style.display='flex';
+};
+function gambarFav(){
+  btnFav.innerHTML='❤️'+(fav.length?'<span style="position:absolute;top:-5px;right:-5px;background:#e70011;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:1px 6px">'+fav.length+'</span>':'');
+  var nav=document.getElementById('navAkun');
+  if(nav){
+    nav.style.position='relative';
+    var badge=document.getElementById('mvNavBadge');
+    if(!badge){
+      badge=document.createElement('span');
+      badge.id='mvNavBadge';
+      badge.style='position:absolute;top:-2px;right:calc(50% - 22px);background:#e70011;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:1px 6px;z-index:5';
+      nav.appendChild(badge);
+    }
+    badge.textContent=fav.length;
+    badge.style.display=fav.length?'block':'none';
+  }
+}
+muatFav();
+setInterval(function(){
+  if(waAktif()!==akunTerakhir) muatFav();
+  var judul=[].slice.call(document.querySelectorAll('h2')).filter(function(h){return /Halo,|Hola,|Hello,/.test(h.textContent);})[0];
+  if(!judul) return;
+  var box=judul.parentNode;
+  if(btnFav.parentNode!==box){ box.style.position='relative'; box.appendChild(btnFav); }
+},700);
+})();
+</script>
+  <script>
+// ===== AKUN: RIWAYAT + WISHLIST + LOGOUT LINGKARAN V2 =====
+(function(){
+ function labelStatus(s){
+  s=String(s||'').toLowerCase();
+  if(s.includes('selesai'))return 'SELESAI';
+  if(s.includes('dikirim'))return 'Dikirim';
+  if(s.includes('diproses')||s.includes('proses'))return 'Diproses';
+  if(s.includes('lunas')||s.includes('sudah bayar'))return 'Sudah Dibayar';
+  if(s.includes('menunggu')||s.includes('belum'))return 'Belum Dibayar';
+  return 'Pengecekan Dana';
+ }
+ function sudahDibayar(s){
+  s=String(s||'').toLowerCase();
+  return s.includes('selesai')||s.includes('dikirim')||s.includes('diproses')||s.includes('lunas')||s.includes('sudah bayar');
+ }
+ window.toggleRiwayat=function(){
+  var isi=document.getElementById('isiRiwayat');
+  if(!isi)return;
+  isi.style.display=isi.style.display!=='block'?'block':'none';
+ };
+ window.bukaWishlistSaya=function(){
+  var tombol=document.querySelectorAll('#modalAkun button');
+  for(var i=0;i<tombol.length;i++){
+  if(tombol[i].id=='btnFavAkun'){tombol[i].click();return;} 
+  }
+  toast('Belum ada favorit, klik produk lalu pencet hati');
+ };
+ function lingkaran(ikon,label,klik,warna){
+  return '<div onclick="'+klik+'" style="flex:1;text-align:center;cursor:pointer">'
+   +'<div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:'+warna+';display:flex;align-items:center;justify-content:center;font-size:26px">'+ikon+'</div>'
+   +'<div style="font-size:12px;font-weight:700;color:#444;margin-top:6px">'+label+'</div></div>';
+ }
+ function muatRiwayat(nama){
+  fetch(URL_PESANAN).then(function(r){return r.text();}).then(function(t){
+   var rows=parseCSV(t),punya=[];
+   for(var i=1;i<rows.length;i++){
+    if(String(rows[i][1]||'').trim().toLowerCase()===nama.trim().toLowerCase())punya.push(rows[i]);
+   }
+   var isi=document.getElementById('isiRiwayat');
+   if(!isi)return;
+   if(!punya.length){isi.innerHTML='<p style="font-size:13px;color:#666">Belum ada pesanan atas nama akun ini.</p>';return;}
+   var totalBelanja=0;
+   punya.forEach(function(row){if(sudahDibayar(row[4]))totalBelanja+=Number(String(row[3]).replace(/[^0-9]/g,''))||0;});
+   var html='<div style="display:flex;gap:8px;margin:12px 0">'
+    +'<div style="flex:1;background:#f5eafd;border-radius:12px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:900;color:#7c3aed">'+punya.length+'x</div><div style="font-size:11px;color:#666">Total Checkout</div></div>'
+    +'<div style="flex:1;background:#dcfce7;border-radius:12px;padding:12px;text-align:center"><div style="font-size:16px;font-weight:900;color:#16a34a">'+rupiah(totalBelanja)+'</div><div style="font-size:11px;color:#666">Total Belanja</div></div></div>'
+    +'<div style="max-height:260px;overflow-y:auto">';
+   punya.slice().reverse().slice(0,20).forEach(function(row){
+    var total=Number(String(row[3]).replace(/[^0-9]/g,''))||0;
+    html+='<div style="border:1px solid #eee;border-radius:12px;padding:10px 12px;margin:6px 0;text-align:left">'
+     +'<div style="display:flex;justify-content:space-between;font-size:13px"><b>'+row[0]+'</b><span style="font-weight:800;color:#7c3aed">'+labelStatus(row[4])+'</span></div>'
+     +'<div style="font-size:13px;margin:2px 0">'+(row[2]||'')+'</div>'
+     +'<div style="display:flex;justify-content:space-between;font-size:12px;color:#666"><span>'+(row[5]||'')+'</span><b style="color:#16a34a">'+rupiah(total)+'</b></div></div>';
+   });
+   isi.innerHTML=html+'</div>';
+  }).catch(function(){
+   var isi=document.getElementById('isiRiwayat');
+   if(isi)isi.innerHTML='<p style="font-size:13px;color:#b91c1c">Gagal memuat riwayat.</p>';
+  });
+ }
+ setInterval(function(){
+ var judul=[].slice.call(document.querySelectorAll('h2')).filter(function(h){return /Halo,|Hola,|Hello,/.test(h.textContent);})[0]; 
+  if(!judul)return;
+  if(document.getElementById('riwayatAkun')){
+   return;
+  }
+  var box=judul.parentNode;
+  var wadah=document.createElement('div');
+  wadah.id='riwayatAkun';
+  wadah.innerHTML='<div style="display:flex;gap:8px;margin:18px 0 6px">'
+   +lingkaran('🧾','Riwayat Pesanan','toggleRiwayat()','#f3e8ff')
+   +lingkaran('❤️','Wishlist','bukaWishlistSaya()','#fff1f2')
+   +lingkaran('🚪','Log Out','logoutAkun()','#fee2e2')
+   +'</div><div id="isiRiwayat" style="display:none"><p style="font-size:13px;color:#666">Memuat riwayat pesanan...</p></div>';
+  var tombolLogout=box.querySelector('button[onclick*="logoutAkun"]');
+  if(tombolLogout){tombolLogout.style.display='none';box.insertBefore(wadah,tombolLogout);}
+  else box.appendChild(wadah);
+  muatRiwayat(judul.textContent.replace(/.*(?:Halo|Hola|Hello),\s*/,'').replace('!',''));
+ },700);
+})();
+</script>
+<script>
+// ===== SEMBUNYIKAN HATI ATAS, PINDAH BADGE KE WISHLIST BAWAH =====
+setInterval(function(){
+ var atas=[].slice.call(document.querySelectorAll('#modalAkun button'))
+  .filter(function(b){return b.id=='btnFavAkun';})[0];
+ if(atas)atas.style.display='none';
+ var item=document.querySelectorAll('#riwayatAkun > div > div')[1];
+ if(!item||!atas)return;
+ var angka=(atas.textContent.match(/\d+/)||[''])[0];
+ var badge=document.getElementById('badgeWish');
+ if(!badge){
+  badge=document.createElement('span');
+  badge.id='badgeWish';
+  badge.style.cssText='position:absolute;top:0;right:22px;background:#e11d48;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;z-index:2';
+  item.style.position='relative';
+  item.appendChild(badge);
+ }
+ badge.textContent=angka;
+ badge.style.display=(angka&&angka!=='0')?'flex':'none';
+},500);
+</script>
+<script>
+// ===== FIX DETAIL PRODUK MANDIRI =====
+(function(){
+ var pop=document.createElement('div');
+ pop.style='display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;align-items:flex-end;justify-content:center';
+  pop.innerHTML='<div id="mvBox2" style="background-color:#f8f6ff;background-image:radial-gradient(rgba(124,58,237,.14) 1px,transparent 1px);background-size:14px 14px;color:#111;width:100%;max-width:480px;box-sizing:border-box;border-radius:22px 22px 0 0;padding:20px;max-height:88vh;overflow:auto"></div>';
+ document.body.appendChild(pop);
+ pop.onclick=function(e){ if(e.target===pop) pop.style.display='none'; };
+ window.mvFav=function(idx){
+  var p=products[idx];
+  var wa='';
+  try{ wa=String((JSON.parse(localStorage.getItem('movazzAkun'))||{}).wa||'').replace(/\D/g,''); }catch(e){}
+  if(!wa){ toast('Silakan masuk terlebih dahulu'); return; }
+  var fav=[];
+  try{ fav=JSON.parse(localStorage.getItem('movazz_wishlist_'+wa))||[]; }catch(e){}
+  var k=p.nama+'|'+(p.server||'KD 1945');
+  var pos=fav.indexOf(k);
+  if(pos>-1){ fav.splice(pos,1); toast('Produk telah dihapus dari daftar favorit'); }
+  else{ fav.push(k); toast('Produk telah ditambahkan ke daftar favorit ❤️'); }
+  localStorage.setItem('movazz_wishlist_'+wa,JSON.stringify(fav));
+ };
+ window.mvBagikan2=function(idx){
+ var p=products[idx];
+ var teks=encodeURIComponent(p.nama+' ('+(p.server||'KD 1945')+') - Rp '+Number(p.harga).toLocaleString('id-ID')+' di MOVAZZ STORE');
+ var url=encodeURIComponent(location.href);
+ window.mvSalinBuka=function(scheme,t){
+  navigator.clipboard.writeText(decodeURIComponent(t)+' '+location.href);
+  toast('Tautan telah disalin, silakan tempel di pesan');
+  setTimeout(function(){location.href=scheme;},700);
+  return false;
+ };
+ function ikon(href,bg,logo,label){
+  return '<a href="'+href+'" target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#222;text-decoration:none;font-size:11px;min-width:0"><span style="width:44px;height:44px;border-radius:50%;background:'+bg+';display:flex;align-items:center;justify-content:center;flex:none"><img src="https://cdn.simpleicons.org/'+logo+'/ffffff" style="width:20px;height:20px"></span><small style="white-space:nowrap">'+label+'</small></a>';
+ }
+ function ikonKlik(scheme,bg,logo,label){
+  return '<a href="#" onclick="return mvSalinBuka(\''+scheme+'\',\''+teks+'\')" style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#222;text-decoration:none;font-size:11px;min-width:0"><span style="width:44px;height:44px;border-radius:50%;background:'+bg+';display:flex;align-items:center;justify-content:center;flex:none"><img src="https://cdn.simpleicons.org/'+logo+'/ffffff" style="width:20px;height:20px"></span><small style="white-space:nowrap">'+label+'</small></a>';
+ }
+ var svgLink='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.42"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.33-1.32"/></svg>';
+ var svgUnduh='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
+ function ikonPutih(onclick,svg,label){
+  return '<a href="#" onclick="'+onclick+'" style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#222;text-decoration:none;font-size:11px;min-width:0"><span style="width:44px;height:44px;border-radius:50%;background:#ede9fe;display:flex;align-items:center;justify-content:center;flex:none">'+svg+'</span><small style="white-space:nowrap">'+label+'</small></a>';
+ }
+ var s=document.createElement('div');
+ s.id='mvShare';
+ s.style='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100000;display:flex;align-items:flex-end';
+ s.innerHTML='<div style="background-color:#f8f6ff;background-image:radial-gradient(rgba(124,58,237,.14) 1px,transparent 1px);background-size:14px 14px;color:#111;width:100%;box-sizing:border-box;border-radius:22px 22px 0 0;padding:18px 16px 24px">'
+  +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><b style="font-size:17px">Bagikan produk</b><span onclick="document.getElementById(\'mvShare\').remove()" style="font-size:22px;line-height:1;cursor:pointer;color:#111">✕</span></div>'
+  +'<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center">'
+  +ikon('whatsapp://send?text='+teks+'%20'+url,'#25d366','whatsapp','WhatsApp')
+  +ikonKlik('instagram://direct-inbox','#e1306c','instagram','Instagram')
+  +ikon('https://t.me/share/url?url='+url+'&text='+teks,'#229ed9','telegram','Telegram')
+  +ikon('https://www.facebook.com/sharer/sharer.php?u='+url,'#1877f2','facebook','Facebook')
+  +ikonKlik('fb-messenger://','#a033ff','messenger','Messenger')
+  +ikon('https://line.me/R/msg/text/?'+teks+'%20'+url,'#06c755','line','Line')
+  +'</div><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center;margin-top:16px">'
+  +ikonKlik('discord://-/channels/@me','#5865f2','discord','Discord')
+  +ikonPutih('navigator.clipboard.writeText(decodeURIComponent(\''+teks+'\')+\' \'+location.href);document.getElementById(\'mvShare\').remove();document.getElementById(\'mvBox2\').parentNode.style.display=\'none\';document.body.style.overflow=\'\';toast(\'Tautan produk telah disalin\');return false;',svgLink,'Salin Link')
+  +'<a href="'+IMG[p.game]+'" download target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#222;text-decoration:none;font-size:11px;min-width:0"><span style="width:44px;height:44px;border-radius:50%;background:#ede9fe;display:flex;align-items:center;justify-content:center;flex:none">'+svgUnduh+'</span><small style="white-space:nowrap">Simpan Foto</small></a>'
+  +'</div></div>';
+ document.body.appendChild(s);
+ s.onclick=function(e){if(e.target===s)s.remove();};
+};  
+ window.mvDetail=function(idx){
+  var p=products[idx]; if(!p) return;
+   document.getElementById('mvBox2').innerHTML=
+    '<img src="'+(IMG[p.game]||IMG.FOOD)+'" style="width:100%;height:180px;object-fit:cover;border-radius:16px">'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><h3 style="margin:0;font-size:20px">'+p.nama+'</h3><button onclick="mvFav('+idx+')" style="border:none;background:#f3e8ff;border-radius:50%;width:42px;height:42px;font-size:20px">🤍</button></div>'
+   +'<div style="color:#888;font-size:13px;margin-top:4px">'+(p.server||'KD 1945')+' • Stok '+p.stok+'</div>'
+   +'<div style="font-size:24px;font-weight:900;color:#7c3aed;margin:10px 0 14px">Rp '+Number(p.harga).toLocaleString('id-ID')+'</div>'
+   +'<button onclick="tambah('+idx+')" style="width:100%;padding:14px;border:none;border-radius:13px;background:#7c3aed;color:#fff;font-weight:900;font-size:16px">+ Keranjang</button>'
+   +'<button onclick="mvBagikan2('+idx+')" style="width:100%;padding:12px;margin-top:9px;border:1px solid #ddd;border-radius:13px;background:#fff;font-weight:800">Bagikan Produk</button>';
+  pop.style.display='flex';
+ };
+
+ document.addEventListener('click',function(e){
+  if(e.target.closest('button'))return;
+  var card=e.target.closest('.card'); if(!card)return;
+  var nama=card.querySelector('h3').textContent.trim();
+  var tag=card.querySelector('.game-tag');
+  var server=tag?tag.textContent.trim():'KD 1945';
+  for(var i=0;i<products.length;i++){
+   if(products[i].nama===nama && (products[i].server||'KD 1945')===server){
+    window.mvDetail(i); return;
+   }
+  }
+ },true);
+})();
+</script>
+  <script>
+// ===== BELI LAGI DARI RIWAYAT PESANAN =====
+window.beliLagi=function(btn){
+ var teks=btn.parentNode.textContent;
+ var cocok=null,idx=-1;
+ products.forEach(function(p,i){
+  if(teks.indexOf(p.nama)>=0&&(!cocok||p.nama.length>cocok.nama.length)){cocok=p;idx=i;}
+ });
+ if(idx<0){toast('Produk tersebut sudah tidak tersedia');return;}
+ var m=teks.match(/x\s*(\d+)/i),jml=m?Math.min(parseInt(m[1]),10):1;
+ for(var n=0;n<jml;n++)tambah(idx);
+};
+setInterval(function(){
+ document.querySelectorAll('#isiRiwayat div[style*="border:1px solid #eee"]').forEach(function(kotak){
+  if(kotak.querySelector('.btnBeliLagi'))return;
+  var b=document.createElement('button');
+  b.className='btnBeliLagi';
+  b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg> Beli Lagi';
+  b.style='margin-top:8px;width:100%;padding:9px;border:none;border-radius:10px;background:#7c3aed;color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px';
+  b.onclick=function(){beliLagi(b);};
+  kotak.appendChild(b);
+ });
+},700);
+</script>
+ <script>
+// ==== TERAKHIR DILIHAT DI MENU AKUN ====
+function ambilDilihat(){
+  try{return JSON.parse(localStorage.getItem('movazzDilihat')||'[]');}catch(e){return [];}
+}
+function renderDilihat(){
+  var isi=document.getElementById('isiDilihat');
+  if(!isi)return;
+  var daftar=ambilDilihat();
+  if(!daftar.length){
+    isi.innerHTML='<p style="font-size:13px;color:#666">Belum ada produk yang dilihat.</p>';
+    return;
+  }
+  var html='<div style="display:flex;gap:8px;overflow-x:auto;padding:4px 0">';
+  daftar.forEach(function(d){
+    html+='<button onclick="beliDilihat(\''+d.nama.replace(/'/g,"\\'")+'\',\''+(d.server||'')+'\')" '
+      +'style="flex:0 0 auto;width:110px;text-align:left;border:1px solid #e9d5ff;background:#faf5ff;border-radius:12px;padding:10px;cursor:pointer">'
+      +'<div style="font-weight:700;font-size:13px">'+d.nama+'</div>'
+      +'<div style="font-size:11px;color:#6b7280">'+(d.server||'')+'</div>'
+      +'<div style="font-size:12px;color:#7c3aed;font-weight:700;margin-top:4px">'+rupiah(d.harga)+'</div>'
+      +'</button>';
+  });
+  isi.innerHTML=html+'</div>';
+  if(typeof terapkanBahasa==='function')terapkanBahasa();
+}
+window.toggleDilihat=function(){
+  var isi=document.getElementById('isiDilihat');
+  if(!isi)return;
+  var buka=isi.style.display!=='block';
+  isi.style.display=buka?'block':'none';
+  if(buka)renderDilihat();
+};
+function beliDilihat(nama,server){
+  var idx=-1;
+  products.forEach(function(p,i){
+    if(p.nama===nama&&(p.server||'KD 1945')===server)idx=i;
+  });
+  if(idx<0){toast('Produk tidak ditemukan');return;}
+  tambah(idx);
+}
+// suntik lingkaran keempat di menu akun
+setInterval(function(){
+  var wadah=document.getElementById('riwayatAkun');
+  if(!wadah||document.getElementById('btnDilihat'))return;
+  var baris=wadah.querySelector('div');
+  if(!baris)return;
+  var btn=document.createElement('div');
+  btn.id='btnDilihat';
+  btn.setAttribute('onclick','toggleDilihat()');
+  btn.style.cssText='flex:1;text-align:center;cursor:pointer';
+  btn.innerHTML='<div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:26px">👁️</div>'
+    +'<div style="font-size:12px;font-weight:700;color:#444;margin-top:6px">Terakhir Dilihat</div>';
+  baris.appendChild(btn);
+  var isi=document.createElement('div');
+  isi.id='isiDilihat';
+  isi.style.display='none';
+  wadah.appendChild(isi);
+  if(typeof terapkanBahasa==='function')terapkanBahasa();
+},700);
+var tambahAsliDilihat=tambah;
+tambah=function(i){
+  var p=products[i];
+  if(p){
+    var daftar=ambilDilihat().filter(function(d){
+      return !(d.nama===p.nama&&(d.server||'')===(p.server||'KD 1945'));
+    });
+    daftar.unshift({nama:p.nama,server:p.server||'KD 1945',harga:p.harga});
+    localStorage.setItem('movazzDilihat',JSON.stringify(daftar.slice(0,6)));
+  }
+  tambahAsliDilihat(i);
+};
+</script> 
+  <style>
+/* ==== KECILIN IKON MENU AKUN ==== */
+#riwayatAkun>div:first-child>div>div:first-child{
+  width:52px!important;
+  height:52px!important;
+  font-size:22px!important;
+}
+#riwayatAkun>div:first-child>div>div:first-child svg{
+  width:22px!important;
+  height:22px!important;
+}
+#riwayatAkun>div:first-child>div>div:last-child{
+  font-size:11px!important;
+  margin-top:5px!important;
+}
+</style>
+ <style>
+/* ==== SKELETON LOADING PRODUK ==== */
+.skel{background:linear-gradient(100deg,#ececec 40%,#f7f7f7 50%,#ececec 60%);background-size:200% 100%;animation:skelGeser 1.2s infinite linear;border-radius:8px}
+@keyframes skelGeser{from{background-position:180% 0}to{background-position:-20% 0}}
+.skel-img{height:150px;border-radius:0}
+.skel-bar{height:14px;margin:10px 12px 0}
+.skel-bar.pendek{width:55%}
+.skel-bar.harga{height:20px;width:70%}
+.skel-btn{height:38px;margin:12px;border-radius:10px}
+</style>
+<script>
+// ==== SKELETON: tampil sampai produk dari Sheet datang ====
+(function(){
+  var list=document.getElementById('list');
+  if(!list)return;
+  var kartu='<div class="card"><div class="skel skel-img"></div>'
+    +'<div class="skel skel-bar"></div>'
+    +'<div class="skel skel-bar pendek"></div>'
+    +'<div class="skel skel-bar harga"></div>'
+    +'<div class="skel skel-btn"></div></div>';
+  list.innerHTML=kartu+kartu+kartu+kartu+kartu+kartu;
+  var count=document.getElementById('countText');
+  if(count)count.innerText='Memuat produk...';
+  // render berikutnya = data Sheet datang, balikin render asli
+  var renderAsli=render;
+  render=function(){
+    render=renderAsli;
+    renderAsli();
+  };
+})();
+</script> 
+  <style>
+/* ==== SKELETON: pendekin kartu ==== */
+#list .card:has(>.skel-img){align-self:start}
+.skel-img{height:100px!important}
+</style>
+  <script>
+// ==== PENYUNTIK MATA TERAKHIR DILIHAT (ngebut) ====
+setInterval(function(){
+  var wadah=document.getElementById('riwayatAkun');
+  if(!wadah||document.getElementById('btnDilihat'))return;
+  var baris=wadah.querySelector('div');
+  if(!baris)return;
+  var btn=document.createElement('div');
+  btn.id='btnDilihat';
+  btn.setAttribute('onclick','toggleDilihat()');
+  btn.style.cssText='flex:1;text-align:center;cursor:pointer';
+  btn.innerHTML='<div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:26px">👁️</div>'
+    +'<div style="font-size:12px;font-weight:700;color:#444;margin-top:6px">Terakhir Dilihat</div>';
+  baris.appendChild(btn);
+  if(!document.getElementById('isiDilihat')){
+    var isi=document.createElement('div');
+    isi.id='isiDilihat';
+    isi.style.display='none';
+    wadah.appendChild(isi);
+  }
+  if(typeof terapkanBahasa==='function')terapkanBahasa();
+},200);   
+</script> 
+<style>
+/* ==== FOTO HEADER ==== */
+.fotoHeader{min-width:calc(100% - 30px);margin:15px;border-radius:16px;scroll-snap-align:center;aspect-ratio:16/9;object-fit:cover;box-sizing:border-box}
+</style>
+<script>
+// ==== 13 SLOT FOTO HEADER ====
+// isi link foto di antara tanda kutip, kosongin kalau nggak dipakai
+var FOTO_HEADER=[
+  'https://i.ibb.co.com/Pv73rPV5/IMG-20261219-WA0004.jpg', // header 1 (logo MOVAZZ STORE)
+  'https://i.ibb.co.com/nqq7pRnX/IMG-20261219-WA0010.jpg', // header 2 (promo)
+  '', // header 3 (spin)
+  '', // foto 4
+  '', // foto 5
+  '', // foto 6
+  '', // foto 7
+  '', // foto 8
+  '', // foto 9
+  '', // foto 10
+  '', // foto 11
+  '', // foto 12
+  '', // foto 13
+];
+(function(){
+  var slider=document.getElementById('slider');
+  if(!slider)return;
+  slider.innerHTML='';
+  FOTO_HEADER.forEach(function(link){
+    if(!link||!link.trim())return;
+    var img=document.createElement('img');
+    img.className='fotoHeader';
+    img.src=link.trim();
+    slider.appendChild(img);
+  });
+  var dots=document.getElementById('dots');
+  var total=slider.children.length;
+  if(dots){
+    dots.innerHTML='';
+    for(var i=0;i<total;i++)dots.innerHTML+='<span'+(i===0?' class="aktif"':'')+'></span>';
+  }
+  function tandaiDots(){
+    if(!dots)return;
+    [].slice.call(dots.children).forEach(function(d,x){
+      d.classList.toggle('aktif',x===slideKe);
+    });
+  }
+  function posisiBanner(i){
+    return slider.children[i].offsetLeft-15;
+  }
+  pindahSlide=function(){};
+  setInterval(function(){
+    slideKe=(slideKe+1)%total;
+    slider.scrollTo({left:posisiBanner(slideKe),behavior:'smooth'});
+    tandaiDots();
+  },4500);
+  slider.addEventListener('scroll',function(){
+    var terdekat=0,jarak=1e9;
+    for(var i=0;i<total;i++){
+      var d=Math.abs(slider.scrollLeft-posisiBanner(i));
+      if(d<jarak){jarak=d;terdekat=i;}
+    }
+    slideKe=terdekat;
+    tandaiDots();
+  });
+  slideKe=0;
+  slider.scrollLeft=0;
+  tandaiDots();
+})();
+</script>
+  <script>
+// ==== STOK DI BAWAH 3 JADI MERAH ====
+setInterval(function(){
+  document.querySelectorAll('.terjual').forEach(function(el){
+    if(el.dataset.stokMerah)return;
+    var baru=el.innerHTML.replace(/(Sisa stok|Stock left|Quedan) ([12])(?![0-9])/g,
+      '<span style="color:#ef4444;font-weight:900">🔥$1 $2</span>');
+    if(baru!==el.innerHTML){
+      el.innerHTML=baru;
+      el.dataset.stokMerah='1';
+    }
+  });
+},500);
+</script>
+      <script>
+// ==== BANNER PROMO DARI SHEET (GABUNG PER FOTO + SERVER) ====
+(function(){
+var semuaBaris=[];
+var grupBanner={};
+
+function semuaKategori(b){
+  var k=String(b.kategori||'').toUpperCase().trim();
+  return k===''||k==='SEMUA'||k==='ALL'||k==='*';
+}
+function cocok(p,b){
+  return (semuaKategori(b)||p.game===String(b.kategori||'').toUpperCase().trim())
+      && (p.server||'KD 1945')===String(b.server||'').trim();
+}
+function barisAktif(){
+  return semuaBaris.filter(function(b){return new Date(b.berakhir)>new Date();});
+}
+function terapkanDiskon(){
+  var aktif=barisAktif();
+  products.forEach(function(p){
+    if(p._promoBanner)return;
+    var diskon=0;
+    aktif.forEach(function(b){
+      if(cocok(p,b)) diskon=Math.max(diskon,Number(b.diskon)||0);
+    });
+    if(!diskon)return;
+    p._hargaAwal=p.harga; p._asliAwal=p.asli;
+    p.asli=p.harga;
+    p.harga=Math.floor(p.harga*(100-diskon)/100);
+    p._promoBanner=true;
+  });
+}
+function cabutDiskon(){
+  products.forEach(function(p){
+    if(!p._promoBanner)return;
+    p.harga=p._hargaAwal; p.asli=p._asliAwal; p._promoBanner=false;
+  });
+}
+function sisaWaktu(t){
+  var d=new Date(t)-new Date(); if(d<=0)return '';
+  var hari=Math.floor(d/864e5), jam=Math.floor(d/36e5)%24,
+      mnt=Math.floor(d/6e4)%60, dtk=Math.floor(d/1e3)%60;
+  return '⏰ Berakhir '+hari+' hari '+jam+' jam '+mnt+' mnt '+dtk+' dtk lagi';
+}
+function kunciGrup(b){
+  return String(b.gambar||'').trim()+'|'+String(b.server||'').trim();
+}
+function klikBanner(grup){
+  var btnServer=document.querySelector('#menuServer button[data-kd="'+grup.server+'"]');
+  if(btnServer)btnServer.click();
+  var cari=document.getElementById('search');
+  if(cari)cari.value='';
+  var btn=[].slice.call(document.querySelectorAll('#filterBtn button'))
+    .filter(function(x){return x.innerText.trim().toUpperCase()==='SEMUA';})[0];
+  if(btn)btn.click();
+  var daftar=products.filter(function(p){
+    return (p.server||'KD 1945')===grup.server;
+  });
+  var kartu=document.querySelectorAll('#list .card');
+  var tampil=0;
+  daftar.forEach(function(p,i){
+    if(!kartu[i])return;
+    var kena=grup.baris.some(function(b){return cocok(p,b);});
+    kartu[i].style.display=kena?'':'none';
+    if(kena)tampil++;
+  });
+  document.getElementById('countText').innerText=
+    'Menampilkan '+tampil+' item promo • '+grup.server;
+  setTimeout(function(){
+    document.getElementById('filterBtn').scrollIntoView({behavior:'smooth',block:'start'});
+  },350);
+}
+
+fetch(URL_TULIS+'?type=banner').then(function(r){return r.json();}).then(function(data){
+  semuaBaris=data||[];
+  var aktif=barisAktif();
+  if(!aktif.length)return;
+
+  aktif.forEach(function(b){
+    var k=kunciGrup(b);
+    if(!grupBanner[k]){
+      grupBanner[k]={gambar:b.gambar,server:String(b.server||'').trim(),baris:[]};
+    }
+    grupBanner[k].baris.push(b);
+  });
+
+  var slider=document.getElementById('slider');
+  var dots=slider.nextElementSibling;
+  Object.keys(grupBanner).forEach(function(k,urutan){
+    var grup=grupBanner[k];
+    var wrap=document.createElement('div');
+    wrap.dataset.promoGrup=k;
+    // ukuran dikunci: lebar full kurang margin, tinggi 150px
+    wrap.style.cssText='position:relative;flex:0 0 calc(100% - 30px);width:calc(100% - 30px);min-width:calc(100% - 30px);height:150px;margin:25px 15px 15px;border-radius:16px;scroll-snap-align:center;box-sizing:border-box;overflow:hidden';
+    wrap.innerHTML='<img src="'+grup.gambar+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);display:block;margin:0 !important">'
+      +'<div class="cdPromo" style="position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);color:#facc15;font-weight:900;font-size:12px;padding:6px 10px;border-radius:99px"></div>';
+    wrap.onclick=function(){klikBanner(grup);};
+    slider.insertBefore(wrap, slider.children[2+urutan] || null);
+    if(dots && dots.children.length){
+      var titik=dots.children[dots.children.length-1].cloneNode(true);
+      titik.classList.remove('aktif');
+      titik.dataset.promoGrup=k;
+      dots.insertBefore(titik, dots.children[2+urutan] || null);
+    }
+  });
+
+  slider.addEventListener('scroll',function(){
+    if(!dots)return;
+    var idx=Math.round(slider.scrollLeft/slider.clientWidth);
+    [].slice.call(dots.children).forEach(function(t,i){
+      t.classList.toggle('aktif', i===idx);
+    });
+  });
+
+  terapkanDiskon(); render();
+
+  var jumlahAktif=aktif.length;
+  setInterval(function(){
+    Object.keys(grupBanner).forEach(function(k){
+      var grup=grupBanner[k];
+      var hidup=grup.baris.filter(function(b){return new Date(b.berakhir)>new Date();});
+      var el=document.querySelector('[data-promo-grup="'+CSS.escape(k)+'"] .cdPromo');
+      if(el && hidup.length){
+        var terdekat=hidup.map(function(b){return b.berakhir;}).sort()[0];
+        el.innerText=sisaWaktu(terdekat);
+      }
+    });
+    var sekarang=barisAktif().length;
+    if(sekarang!==jumlahAktif){
+      jumlahAktif=sekarang;
+      cabutDiskon(); terapkanDiskon(); render();
+      Object.keys(grupBanner).forEach(function(k){
+        var grup=grupBanner[k];
+        grup.baris=grup.baris.filter(function(b){return new Date(b.berakhir)>new Date();});
+        if(grup.baris.length)return;
+        var wrap=document.querySelector('div[data-promo-grup="'+CSS.escape(k)+'"]');
+        if(wrap)wrap.remove();
+        var titik=document.querySelector('#dots span[data-promo-grup="'+CSS.escape(k)+'"]');
+        if(titik)titik.remove();
+        delete grupBanner[k];
+      });
+    }
+  },1000);
+}).catch(function(){});
+})();
+</script>
 </body>
 </html>
